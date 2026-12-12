@@ -1,9 +1,10 @@
 class AwsSdkCpp < Formula
   desc "AWS SDK for C++"
   homepage "https://github.com/aws/aws-sdk-cpp"
-  url "https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.931.tar.gz"
-  sha256 "d5d30dee82c7cf7f57e1e23dfa88b47828214831a3f3c72e832f810637e99e6c"
+  url "https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.949.tar.gz"
+  sha256 "895d34a54c834ce01aa0593319045754c9cbf3897c3b94c0880c9b520000f581"
   license "Apache-2.0"
+  revision 1
   compatibility_version 3
   head "https://github.com/aws/aws-sdk-cpp.git", branch: "main"
 
@@ -12,11 +13,12 @@ class AwsSdkCpp < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "bad4ed0b6fff613edbe32de0cd7777e8d30d8e320acde8c7233f5d2a2652d457"
-    sha256 cellar: :any, arm64_tahoe:       "c717bb05a968d12b9691289e6acf426df22cb2ad8c1a854414a3b019c1cf7bad"
-    sha256 cellar: :any, arm64_sequoia:     "2216af94013474884a5d5d107b1feff2653d49c1c269fab0943b8faf468fc933"
-    sha256 cellar: :any, arm64_linux:       "7eca28d689932eab58764a3dc6cbbd20d54d00b9c2d76ef059bd91b8029dd4c4"
-    sha256 cellar: :any, x86_64_linux:      "ffe74d4a7ea35402cc03fd1ddb35d987af612fbf177a8b62778cbc169b36c101"
+    manifest_sha256 "520cec90e1fa2bc2a1c8648f059846292767499ebf534cb5089f80d93e49a183"
+    sha256 cellar: :any, arm64_golden_gate: "d861c3aeaa85d60f878a544d7fd1d9de9838472baad24ad91315b7c9aded4ea7"
+    sha256 cellar: :any, arm64_tahoe:       "aed4b65a2ad682c4b0e84cc78df969ca3fcc8687f7a375bbd4e826cfede5078f"
+    sha256 cellar: :any, arm64_sequoia:     "eb546486fa837666762d5e94d900a24cb1d4eef852514dc4b66615c43aff77ae"
+    sha256 cellar: :any, arm64_linux:       "269f7cfcb3841dd3ec0955897ed51b5742895d9416ed011d2172327b239b321c"
+    sha256 cellar: :any, x86_64_linux:      "b429f9945d445edb109fca55e6fdf2a3683220f17bf7e7b487158730ce81f2ee"
   end
 
   depends_on "cmake" => :build

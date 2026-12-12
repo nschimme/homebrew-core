@@ -1,8 +1,8 @@
 class Openkermit < Formula
   desc "Scriptable network and serial communication for UNIX and VMS"
   homepage "https://www.openkermit.org/"
-  url "https://github.com/openkermit/ckermit/archive/refs/tags/v11.1.518.tar.gz"
-  sha256 "25a349adbdd37ce79de003a9f0b1ac16e5a3c61a55e9d03bd6e54df5a2292087"
+  url "https://github.com/openkermit/ckermit/archive/refs/tags/v11.1.524.tar.gz"
+  sha256 "77dcfa24227c65210fced11c42697285148507c59402b34580dbbad2db5b9cc1"
   license "BSD-3-Clause"
 
   livecheck do
@@ -11,15 +11,18 @@ class Openkermit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ec0af4a57e3c0974157bfd82ccee4a636088efaa335f57cdeb4787c3ae1a6b03"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cdfebb939cf66e4f66ccf08d832dbf597b3be8cf1e81716633aaa5ac56a33549"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ef4869f1e6fa8b360ed61b877ecbdf64401e01ad61018a1af6ea4de22e1df9b3"
-    sha256 cellar: :any,                 arm64_linux:       "e8e6b00964aff00c0de8b1fafdea111e0578deb1f80c232042c0b304f7ed2264"
-    sha256 cellar: :any,                 x86_64_linux:      "3cfaab508f908230294cf6c24a15510bcd5196cb6e0019aee291dc60c423b6a4"
+    manifest_sha256 "9b3ec8764ef5e1366feb73f297e696358b3f61bdca8f5de00444d795b5406357"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fb2a8db9a0799a014ce7a8e4206e91ff8234a64a53955acd3dfa18cc1f9958c5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d59230bc870091fb584c25b62fe8bf19271dd7a885bf240791f0cf08b523a99"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "90a227bb3ee1ce8c9de51eee7fcbe8a5219a22dd1285c89505955c0b4900d7ad"
+    sha256 cellar: :any,                 arm64_linux:       "da775d0841826f4b548089230285ade02c2c93a4460620d17712d71663cf590a"
+    sha256 cellar: :any,                 x86_64_linux:      "4a9e7388e6b8228ffa0cdd604f0cea027433dde2cd5bf5d6f4ece88620dbd4da"
   end
 
   uses_from_macos "libxcrypt"
   uses_from_macos "ncurses"
+
+  deny_network_access!
 
   def install
     os = OS.mac? ? "macosx" : "linux"

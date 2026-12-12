@@ -2,8 +2,8 @@ class Vim < Formula
   desc "Vi 'workalike' with many additional features"
   homepage "https://www.vim.org/"
   # vim should only be updated once a day
-  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1373.tar.gz"
-  sha256 "1530e7f53811c5c1000410b6f9831d15a3f1e258d6dc4fbd7ab3dca344fb541f"
+  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1514.tar.gz"
+  sha256 "64e9ac6cd9e3901dd52580ea813cb6e3ff4ae4ecb8eec02a291425777fac0a6b"
   license "Vim"
   compatibility_version 1
   head "https://github.com/vim/vim.git", branch: "master"
@@ -21,11 +21,12 @@ class Vim < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "71002ebd7931e26b3ee5042f1de5d44362399d280bc6930e50b3724e0aa9dbf4"
-    sha256 arm64_tahoe:       "dd9db77cb80d580c4da371ec1ba03feaf30d2d9bbdb731f47a279f9044d71f38"
-    sha256 arm64_sequoia:     "0a4ee6e1698d02ce10855c7a8f9c0f12aac9406fdbd556d77ea63f2630772333"
-    sha256 arm64_linux:       "15ed89c87d874e83b4d1702c01404043ebeffe818bfa513e9e81e31bb5d6ca0f"
-    sha256 x86_64_linux:      "0890e9b30597812a0f60fc656dc25eaa8632773c27618a2046a23dc537cf0afa"
+    manifest_sha256 "4aadcc338974329e327127e49f58f6b766041cf0f482fa7943cef43057cc13e3"
+    sha256 arm64_golden_gate: "bb7b0345b55235b7ccf4b0a3497894d3aff1825d7e088cdcbbd6c190bb672fb3"
+    sha256 arm64_tahoe:       "4fed722d8f234208a3e131ee1f885b7b06d5f5bfc9bfce28f338ba9b9a5dafcc"
+    sha256 arm64_sequoia:     "0621890af99c2e4a1006f1154a15aa6c0a9c00af8d6d26ffdff0745e5e49010a"
+    sha256 arm64_linux:       "c84b11eb61c45459bfe9a59386e510b7834aad92dc429caaf58b31ce57a52d05"
+    sha256 x86_64_linux:      "f979e2371ac3b12f600da820cbfadb687ba24276ca4b052294be60a1bc5a9780"
   end
 
   depends_on "gettext" => :build
@@ -49,7 +50,7 @@ class Vim < Formula
   conflicts_with "macvim", because: "vim and macvim both install vi* binaries"
   conflicts_with "vim-classic", because: "vim and vim-classic both install vi* binaries"
 
-  def extra_deps = deps.select { |dep| dep.build? && dep.test? }
+  def extra_deps = deps.build.select(&:test?)
 
   deny_network_access!
 
@@ -58,7 +59,7 @@ class Vim < Formula
 
     # Allow dynamically loading formulae libraries when not linked
     extra_deps.each do |dep|
-      extra_rpath = dep.to_formula.opt_lib
+      extra_rpath = dep.opt_lib
       extra_rpath = rpath(target: extra_rpath) if OS.mac? # cannot use $ORIGIN
       ENV.append "LDFLAGS", "-Wl,-rpath,#{extra_rpath}"
     end
@@ -67,6 +68,7 @@ class Vim < Formula
     # the right place (HOMEBREW_PREFIX/share/vim/{vimrc,vimfiles}) for
     # system vimscript files. We specify the normal installation prefix
     # when calling "make install".
+    perl_linkage = "=dynamic" unless OS.mac?
     system "./configure", "--prefix=#{HOMEBREW_PREFIX}",
                           "--mandir=#{man}",
                           "--enable-multibyte",
@@ -74,7 +76,7 @@ class Vim < Formula
                           "--with-compiledby=Homebrew",
                           "--enable-cscope",
                           "--enable-terminal",
-                          "--enable-perlinterp#{"=dynamic" unless OS.mac?}",
+                          "--enable-perlinterp#{perl_linkage}",
                           "--enable-python3interp=dynamic",
                           "--enable-rubyinterp=dynamic",
                           "--disable-gui",
@@ -90,7 +92,8 @@ class Vim < Formula
   end
 
   def caveats
-    "Additional features can be enabled by installing: #{extra_deps.map(&:name).join(", ")}"
+    dependency_names = extra_deps.map(&:name).join(", ")
+    "Additional features can be enabled by installing: #{dependency_names}"
   end
 
   test do

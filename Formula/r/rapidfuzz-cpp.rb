@@ -1,13 +1,14 @@
 class RapidfuzzCpp < Formula
   desc "Rapid fuzzy string matching in C++ using the Levenshtein Distance"
   homepage "https://rapidfuzz.github.io/rapidfuzz-cpp/"
-  url "https://github.com/rapidfuzz/rapidfuzz-cpp/archive/refs/tags/v3.3.4.tar.gz"
-  sha256 "a0dd2ef361cac165e12076696e7c7e8d069a2908abd9599ad4bd190de33f9881"
+  url "https://github.com/rapidfuzz/rapidfuzz-cpp/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "3a5883dfc160f8e28f9e9e8e9a43a279c13bf9ff9f40aaeb22d595e4f596c3a1"
   license "MIT"
   head "https://github.com/rapidfuzz/rapidfuzz-cpp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "6f1182f3b819bf5d41173fdc2c0f6dbbcaf2bef11913fc37f97e70b1a6d8f7a2"
+    manifest_sha256 "7452753cac86299e3f484f1499e70b0ecbb14ae47775cf0412cf3b68926a83b8"
+    sha256 cellar: :any_skip_relocation, all: "e9d16bdbe973209bbc6d079a05d59a2bc147b7c70c0e416dfc20c0746131fd18"
   end
 
   depends_on "cmake" => :build

@@ -28,6 +28,7 @@ class Rggen < Formula
   end
 
   bottle do
+    manifest_sha256 "6d8abaf64dd589efee0119fc906acc1bd688e4d9ec4eec4c58a45a606eaba31b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ca04bc1b3f42b961f3bc251304d00b0b26972d8fca9181e11e86b1647ab4f8a4"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "37f1ceb0085f6a7f03093d7cf54e998f4df5e1b25ec0dae6365c5020bbab57b1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "37f1ceb0085f6a7f03093d7cf54e998f4df5e1b25ec0dae6365c5020bbab57b1"
@@ -69,7 +70,8 @@ class Rggen < Formula
     %w[rggen-verilog rggen-veryl rggen-vhdl].each do |plugin|
       resource(plugin).stage do
         system "gem", "build", "#{plugin}.gemspec"
-        system "gem", "install", "#{plugin}-#{resource(plugin).version}.gem"
+        plugin_version = resource(plugin).version
+        system "gem", "install", "#{plugin}-#{plugin_version}.gem"
       end
     end
 

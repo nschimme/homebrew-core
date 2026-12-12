@@ -11,6 +11,7 @@ class Grails < Formula
   end
 
   bottle do
+    manifest_sha256 "2fa79015227d3eff61ea37bf29041f1c12b6c3b6baaa62f18b0367b7c9bacec8"
     sha256 cellar: :any_skip_relocation, all: "1a8d6d39b7687850f7e3f28b0b8805627249a4d2126cf2b46e10aa454459c651"
   end
 
@@ -19,6 +20,8 @@ class Grails < Formula
   def java_version
     "21"
   end
+
+  allow_network_access! :test
 
   def install
     # Remove Windows files
@@ -59,13 +62,9 @@ class Grails < Formula
       port = free_port
       ENV["JAVA_HOME"] = Language::Java.java_home(java_version)
       system "./gradlew", "--no-daemon", "assemble"
-      pid = spawn "./gradlew", "--no-daemon", "bootRun", "-Dgrails.server.port=#{port}"
-      begin
+      with_test_process("./gradlew", "--no-daemon", "bootRun", "-Dgrails.server.port=#{port}") do
         sleep 20
         assert_equal "Hello Homebrew", shell_output("curl --silent http://localhost:#{port}/greeting/index")
-      ensure
-        Process.kill "TERM", pid
-        Process.wait pid
       end
     end
   end

@@ -1,17 +1,18 @@
 class Flow < Formula
   desc "Static type checker for JavaScript"
   homepage "https://flow.org/"
-  url "https://github.com/facebook/flow/archive/refs/tags/v0.340.0.tar.gz"
-  sha256 "278ea54ca9f93a1e6636baedafc2b96b32007b13fdeb50763b787988fe59d7a6"
+  url "https://github.com/meta/flow/archive/refs/tags/v0.346.0.tar.gz"
+  sha256 "c849ee02a77de1cc3209ec1aa0ce441b875a3c386d7c3da620fd25daec4f0139"
   license "MIT"
-  head "https://github.com/facebook/flow.git", branch: "main"
+  head "https://github.com/meta/flow.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0b1b5a66524cb7561826ec8f02835662fe1e77703c452362bd2cc8a4532597b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3c18b10b8832ee75f725a09574562754b79ebf4ced6f262b784509a94e06a817"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "51f75107b8458939f3553fcd495c37e4045f7d6a4900e4eb72fec41c520ff802"
-    sha256 cellar: :any,                 arm64_linux:       "a9d97771a94430eb88bac250a419d4ba7382d3016e03351edc952e7e0e566a6f"
-    sha256 cellar: :any,                 x86_64_linux:      "84ce33d9a3b3b4f911e1584f861ad4dac809a3e688467427d105b2f2351834bd"
+    manifest_sha256 "4d82b832b60355320591e9a5d78b2a8a6370a4cc49490ea87ae345be4e1cabab"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a03ec1d7f5114677286d41140fedfca5a5c4fbcdebe0a76cad6e28e61f70a39d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "dda6919a2b4e90aed3e6696f32da360241689962435e3bef445b0b6787f73c43"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d59438bf2966fcdfabbdd81e6016c745c0c9c0c3f178891d231a5325a467af4"
+    sha256 cellar: :any,                 arm64_linux:       "61b83bd0b06b7222a4dcb971b8b0563f5d1ca9e440b1f610c0d95abdb61ab216"
+    sha256 cellar: :any,                 x86_64_linux:      "bb2b1da60b366811c15e8317e5e2cb299d72d12d4b8997e2b231b12fc472443c"
   end
 
   depends_on "rust" => :build
@@ -23,7 +24,7 @@ class Flow < Formula
     system "cargo", "install", *std_cargo_args(path: "rust_port/crates/flow_cli")
 
     # Resulting binary name is `flow_cli` but in the release artifacts it is renamed to `flow`
-    # https://github.com/facebook/flow/blob/main/.github/workflows/build_and_test.yml
+    # https://github.com/meta/flow/blob/main/.github/workflows/build_and_test.yml
     mv bin/"flow_cli", bin/"flow"
 
     bash_completion.install "resources/shell/bash-completion" => "flow-completion.bash"

@@ -1,15 +1,18 @@
 class PlaywrightCli < Formula
   desc "CLI for Playwright: record/generate code, inspect selectors, take screenshots"
   homepage "https://playwright.dev"
-  url "https://registry.npmjs.org/@playwright/cli/-/cli-0.1.24.tgz"
-  sha256 "3423d619cb25c9666f835ef5e9c9d3aad5a1969594f554e563460ff3d65d43ff"
+  url "https://registry.npmjs.org/@playwright/cli/-/cli-0.1.26.tgz"
+  sha256 "aaf7dc16be49b2edd4f0ead0ba40f9de46970fc8f583117a6399e0b9757cc0be"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "c1a82dc47820ae966ae602ac3fed5e60ea63dd874d85dc95494b203326efcd5d"
+    manifest_sha256 "9aac30ee1928afde4916f93808c7b110b7e027e6ed957a5150162f0d6aa713bd"
+    sha256 cellar: :any_skip_relocation, all: "597bede64e604b413847fc375b2865aef68f12a6c4c31c0a08f930ff7d6e62bf"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

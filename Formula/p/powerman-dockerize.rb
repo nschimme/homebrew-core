@@ -6,7 +6,16 @@ class PowermanDockerize < Formula
       revision: "c10dc89747f004c236f869f34ee371f527d68b8e"
   license "MIT"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
+    manifest_sha256 "37dc123737b75dde57e59a6c963abb87a269605e3c503c91e9573edbc4061a51"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "bf441af60946ba3b6429342c0cca568f4914640a1267ab839f132da1094153f0"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bf441af60946ba3b6429342c0cca568f4914640a1267ab839f132da1094153f0"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bf441af60946ba3b6429342c0cca568f4914640a1267ab839f132da1094153f0"

@@ -1,17 +1,18 @@
 class Getparty < Formula
   desc "Multi-part HTTP download manager"
   homepage "https://github.com/vbauerster/getparty"
-  url "https://github.com/vbauerster/getparty/archive/refs/tags/v1.29.1.tar.gz"
-  sha256 "ef51a575fe9ef544dab84559ddd3adb9450c02f919e842a1e618cea854380c10"
+  url "https://github.com/vbauerster/getparty/archive/refs/tags/v1.29.3.tar.gz"
+  sha256 "7e210c639810d3fd983bbd7382374636940de37b8dd9473e239e2ae30b0e8001"
   license "BSD-3-Clause"
   head "https://github.com/vbauerster/getparty.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cce09a11faa55c4ad043d5033b6cf55aa9a294ad649aca79e41a64678408a4b4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cce09a11faa55c4ad043d5033b6cf55aa9a294ad649aca79e41a64678408a4b4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cce09a11faa55c4ad043d5033b6cf55aa9a294ad649aca79e41a64678408a4b4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d2a746e1da6e47d9ab4f52923abee45b2543a7985f39d0e47d23998ca2dfe201"
-    sha256 cellar: :any,                 x86_64_linux:      "0bcec58e618578021128ac6f832b26d742956cfd9ecf7a8c9777c158b08cd7c3"
+    manifest_sha256 "0e5c641902dc32cf3be154f84f367babf651f80acec50a2fecb98a07af91d4a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e673d478a3666e8c0b0cab51cb52c082a63fe5a71ab13b319823b71ac86c3559"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e1f709ffdbbb731f918e14a70ad58aa6364d3551687f8b2b7fc6eb36f984d4c3"
+    sha256 cellar: :any,                 x86_64_linux:      "6df460ddfe99eeb5b2507d08fa5bd9929f5c5a16001a8117bef7563b22df7638"
   end
 
   depends_on "go" => :build

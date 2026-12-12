@@ -1,17 +1,18 @@
 class GooseLang < Formula
   desc "Systems programming language with flat, pointer-free data structures"
   homepage "https://aardappel.github.io/goose/"
-  url "https://github.com/aardappel/goose/archive/refs/tags/v2026.4.tar.gz"
-  sha256 "943d785fb191de7b52539e9cf16715701babcacd339323f786729c2132343d9b"
+  url "https://github.com/aardappel/goose/archive/refs/tags/v2026.6.tar.gz"
+  sha256 "310b99af2f80c3ec87417c8e3141dd89735492a56730366a0dee119d2910f0e9"
   license all_of: ["Apache-2.0", "LGPL-2.0-or-later"]
   head "https://github.com/aardappel/goose.git", branch: "master"
 
   bottle do
-    sha256 arm64_golden_gate: "28a9e5fee8c539aa2c7737ccfce3f5d3dac632f45a05665b3d2868fa975a28f9"
-    sha256 arm64_tahoe:       "54a2bb55837e0e800801836da97109175855e94e4dc7e5e71dc838d3bd3f429e"
-    sha256 arm64_sequoia:     "c3ab0cae845f314248cd6116f5ad49d52f9b13c5032a4ea7cd8e3b6083b17215"
-    sha256 arm64_linux:       "af6715deb202646c6e0fdaefc85526ba66270809b430fa6992d176a2b02082b7"
-    sha256 x86_64_linux:      "f3c32cd23fd97a2f097318aa18006542fa9bd0fe65c1357d1a47352f5ec89290"
+    manifest_sha256 "4187ce367d6acf91f01f4ce9069a0e5f138214347b4d99ded1924be6ceb75f0c"
+    sha256 arm64_golden_gate: "3402879491c592a7ccad5dcb8ca7197dc3fdc99384662f42791245d8b623c94e"
+    sha256 arm64_tahoe:       "3d75aa719d92d8738cf1f6b6b9a79888399ababa2c055991ddec968a0d04e219"
+    sha256 arm64_sequoia:     "7c72f3737b3a8e27115909b662fa1e67ff44556bc49af0da35ef5d368acdb540"
+    sha256 arm64_linux:       "ba4ebbc77899dafd0cf4c1fb33aa2dffefeb97321d43a20ea1ed406d6d92abc6"
+    sha256 x86_64_linux:      "7a847e48a8218928225e8b165a9f01d71f8d3d42e6c61d44d27cc87ebba9d7f7"
   end
 
   depends_on "cmake" => :build

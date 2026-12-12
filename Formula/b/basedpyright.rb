@@ -6,10 +6,13 @@ class Basedpyright < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "e93db840ae7a6edddcc305ec15a67a02b4ca219cea42ab7c31505a2107462406"
     sha256 cellar: :any_skip_relocation, all: "0bdc6e8daa8f3f14a2e91be79d7ab415fb13a4907be3b04a9418a6fd0ffc8702"
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     system "npm", "install", *std_npm_args

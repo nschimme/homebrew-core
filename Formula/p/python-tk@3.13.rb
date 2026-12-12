@@ -10,6 +10,7 @@ class PythonTkAT313 < Formula
   end
 
   bottle do
+    manifest_sha256 "79abd4fc43c020380fa7a4d06246d6606f7d20d2a7f71b0bb7c6007f47baeefb"
     sha256 cellar: :any, arm64_golden_gate: "6a91968f53233131c3bbcbc48601a6e1e0093c142f8a42100976adbb23884223"
     sha256 cellar: :any, arm64_tahoe:       "c2dec5e51459dcab01c47dc9a34131c7f558db194645b002b23ea21346609a1c"
     sha256 cellar: :any, arm64_sequoia:     "1d05b97d7ad5d7e2cf5d2270e3e9669231614f79a3cb37bba688f565ed9835af"
@@ -52,7 +53,7 @@ class PythonTkAT313 < Formula
       name = "_tkinter"
       sources = ["_tkinter.c", "tkappinit.c"]
       define-macros = [["WITH_APPINIT", "1"], ["TCL_WITH_EXTERNAL_TOMMATH", "1"]]
-      include-dirs = ["#{python_include}/internal", "#{formula_opt_include("tcl-tk")/"tcl-tk"}"]
+      include-dirs = ["#{python_include}/internal", "#{formula_opt_include("tcl-tk")}/tcl-tk"]
       libraries = ["tcl#{tcltk_version}", "tcl#{tcltk_version.major}tk#{tcltk_version}"]
       library-dirs = ["#{formula_opt_lib("tcl-tk")}"]
     TOML

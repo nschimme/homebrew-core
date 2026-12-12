@@ -12,6 +12,7 @@ class Scala < Formula
   end
 
   bottle do
+    manifest_sha256 "19391fcdfdf81b832f9088ace84fc976dc7e40ac159d2f6210da88ffd098b9b0"
     sha256 cellar: :any_skip_relocation, all: "ee2c41cfe2baf01fb6f5d1df758cdf9b7276fa620447a7794ca7b01bdefa7efe"
   end
 

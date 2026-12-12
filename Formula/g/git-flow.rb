@@ -24,6 +24,7 @@ class GitFlow < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "974b7e985227993a63037d3c266fadf9384969eb37e5fc1eb158cbc3b30b8484"
     sha256 cellar: :any_skip_relocation, all: "053355d898d7f3c171eec04b984fb2f4e06588b7ef58dd8f6024c5300933d27a"
   end
 

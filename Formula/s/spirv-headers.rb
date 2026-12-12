@@ -13,6 +13,7 @@ class SpirvHeaders < Formula
   end
 
   bottle do
+    manifest_sha256 "45c205750c0c7adf4d04967d3117a836878104e515871d832be5e43c5b806734"
     sha256 cellar: :any_skip_relocation, all: "281120edad71f06ccd2fb24cd1476382311664cfd914ee45380a336d58a4e157"
   end
 

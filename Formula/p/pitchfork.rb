@@ -1,17 +1,18 @@
 class Pitchfork < Formula
   desc "CLI for managing daemons with a focus on developer experience"
   homepage "https://pitchfork.jdx.dev"
-  url "https://github.com/jdx/pitchfork/archive/refs/tags/v2.35.0.tar.gz"
-  sha256 "522d736b87a0a2a99db698f104352e58a8fdc9e8ed76ae171ec7e3a2605f9dad"
+  url "https://github.com/jdx/pitchfork/archive/refs/tags/v2.38.0.tar.gz"
+  sha256 "845377956065e659350ccf5bf322e195c08a7d7d84ae01469c7e65b4440371c7"
   license "MIT"
   head "https://github.com/jdx/pitchfork.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0a4aab356dba00d0ad216a30057480b7ffb3d134e1b5f5d12f13dbbc299b25a6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "bc8d984f1b86ebf2d002f41903df656fa4007c184a67194abd73727ca1b4cb26"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "941043675a674a667c3b7de3ccd32b8695829cc198d9d3bcda412f2efaf67c83"
-    sha256 cellar: :any,                 arm64_linux:       "ee9749992b3f7bba51d4b304a352cea65c7c69b0688d4a1ca6ffb0ada1a720a9"
-    sha256 cellar: :any,                 x86_64_linux:      "e47dd339b37ecc1283a9a5e2ddb449432446e0c007841f5649e40bd406b47ef1"
+    manifest_sha256 "aafd4017080fb35a398cae8aecc7f88cf1259190d0bcfd72e1da87d98955f712"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5c589d5211fe8ce70a6604f8ab82c55b731ddf6523e44eedbd13caed2aa574fe"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "57d565e275fcd35db4cfbe09dc1b4b42423eadf7d3a5fe89bc509b98c35eb135"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b8be46d371608d78fbf0a19d7a9f6d56099dec54db7e7fd779f62ad2a44397c9"
+    sha256 cellar: :any,                 arm64_linux:       "a3c2ea0f94102aa34ded43c97c86764a654075fb86728301a65e257bec193a32"
+    sha256 cellar: :any,                 x86_64_linux:      "34239e9d163f09a9e6ef130992a5a8bc7e64422abd1672850ce7eb72dd35c68c"
   end
 
   depends_on "node" => :build
@@ -47,10 +48,9 @@ class Pitchfork < Formula
     assert_match 'ready_output = "brewed"', config
 
     port = free_port
-    pid = spawn bin/"pitchfork", "supervisor", "run", "--web-port", port.to_s
-    sleep 1
-    assert_match "<title>Pitchfork</title>", shell_output("curl -s http://127.0.0.1:#{port}")
-  ensure
-    Process.kill("TERM", pid) if pid
+    with_test_process(bin/"pitchfork", "supervisor", "run", "--web-port", port.to_s) do
+      sleep 1
+      assert_match "<title>Pitchfork</title>", shell_output("curl -s http://127.0.0.1:#{port}")
+    end
   end
 end

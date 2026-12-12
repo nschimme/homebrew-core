@@ -9,6 +9,7 @@ class Liblcf < Formula
   head "https://github.com/EasyRPG/liblcf.git", branch: "master"
 
   bottle do
+    manifest_sha256 "5eeb5f90ed5d0a241dc45a4f763e6063e98a4cac692403488f76dac45b3cd9cc"
     sha256 cellar: :any, arm64_golden_gate: "cfa7265ad02447a6e381dd7565e4f50235e61454771f5328af862515693b9384"
     sha256 cellar: :any, arm64_tahoe:       "8d03fd474505ff1154e6d85b1c66134dc3578ef81010475253764f3da7e6305b"
     sha256 cellar: :any, arm64_sequoia:     "b3044c38bc74dcd8126e52d44d8ac5f7210eb3cd3cc67fe53bf07d6cbd3408c7"

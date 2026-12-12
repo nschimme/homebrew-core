@@ -4,15 +4,16 @@ class OpentelemetryCpp < Formula
   url "https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v1.30.0.tar.gz"
   sha256 "85aae7a42d7b71d17e510ddebc85db622d9078cc6d29cf9fb7373014b063859f"
   license "Apache-2.0"
-  revision 1
+  revision 3
   head "https://github.com/open-telemetry/opentelemetry-cpp.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "2120d096308d719921ef4bf778b5c6d10583b5261350401868d3c4a78c5f33ea"
-    sha256 cellar: :any, arm64_tahoe:       "1260eb2fcf217371fe7a33345abff36ba03db65f6d13ee8bc1fab909ab1b1e7c"
-    sha256 cellar: :any, arm64_sequoia:     "91b5c257c2aaec469e14e7245e7dfa93911a52faa74d28d4b5bddd2e7620d46c"
-    sha256               arm64_linux:       "b487c12744f8b5b3dba5f9d7d87b1d6c5a63f942e824ba17743a59d8931c6e38"
-    sha256               x86_64_linux:      "c2838a4affea512aea3b78313cb5e22aba763ea83d49e32c7141de1eaabb453e"
+    manifest_sha256 "a8159bb593bc16582733e64d2aa7f395023aafac04a13dff757a0a975651e6c2"
+    sha256 cellar: :any, arm64_golden_gate: "4c3ab4768e8cd524d0e7ffd9b27a571127a4c5ad95ccef9d8c4e61fdafac4bf5"
+    sha256 cellar: :any, arm64_tahoe:       "33019c1e25d3b05863066e5bf2f7dac930fdcb26f7fb11633d2bb5e56fa2b8eb"
+    sha256 cellar: :any, arm64_sequoia:     "6566998fb6cbab1f3d94b8fc3606c197d9185c1ffaac2b6ff15687ce9544452d"
+    sha256               arm64_linux:       "4b979c42c00c2de1e52c6637f725c5d28eb76ade7a22cfecc71faf9dc2562f68"
+    sha256               x86_64_linux:      "ff88e63e135500d2bdc719e56a29fed61274c2e523f88ff4c5dcef35a3e85275"
   end
 
   depends_on "cmake" => :build

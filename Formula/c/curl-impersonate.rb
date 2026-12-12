@@ -3,8 +3,8 @@ class CurlImpersonate < Formula
 
   desc "Curl build that makes HTTP requests look like they came from a real browser"
   homepage "https://curl-impersonate.readthedocs.io/"
-  url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.3.2.tar.gz"
-  sha256 "027e0cc1efef9ff9587f7cd33da5a6a0df1eb285d860fbfd78bc86c8c45f7f23"
+  url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.4.2.tar.gz"
+  sha256 "9f8343a4f43f552e25bfbaee609d1d84257aec47ead58828667fd0eaa88d9bd7"
   license all_of: [
     "MIT",
     "Apache-2.0",
@@ -18,11 +18,12 @@ class CurlImpersonate < Formula
   compatibility_version 1
 
   bottle do
-    sha256 arm64_golden_gate: "5f474d82fffe482f77670bd20c35e59a5f952a5f0b0a2555fe1fa9d0733fd229"
-    sha256 arm64_tahoe:       "75b4b7479d54341f51ded9a64ca0496d762700c964f8dcdd6b14a9d71154da3c"
-    sha256 arm64_sequoia:     "df1ee235b951383a376db272081c1b181e177ff81fb9b145c28677cdbdfaa4bf"
-    sha256 arm64_linux:       "8dd1da087f977884e42124f368cfc5b154d78b3467d4fccac7a826685d30017c"
-    sha256 x86_64_linux:      "7ada8493ff09ae6864f826e11b780132b5a821143095a28bbf62a8cd9d1336f0"
+    manifest_sha256 "506844f63b96e0856e83a9745f07cd375589978140d7dc973b78e7354d5d7f6f"
+    sha256 arm64_golden_gate: "43cd9ee69cf1bff54d5053a71911bb3b7abf728fe21576eaaa16f9b6acc9798c"
+    sha256 arm64_tahoe:       "89e7c4df625c8626845f9ad7f7f4873700d015a6a8084f0a76eab3cab6e04dfd"
+    sha256 arm64_sequoia:     "ca208d8018daeebc4b5fca1fd2dc055614d774f3e4c8f7c8ebd6e224f9231433"
+    sha256 arm64_linux:       "e0597c912359eb0b0345da5fa8201012a395ee3b30eaa4cc6a234a208cb853bd"
+    sha256 x86_64_linux:      "0f7e5cae89ae7c22ebea3f8e0d88ec8f46e15d987fa851244ae72e9da60a4f12"
   end
 
   depends_on "cmake" => :build
@@ -116,8 +117,8 @@ class CurlImpersonate < Formula
   end
 
   resource "zlib" do
-    url "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz", using: :nounzip
-    sha256 "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+    url "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz", using: :nounzip
+    sha256 "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
 
     livecheck do
       url "https://raw.githubusercontent.com/lexiforest/curl-impersonate/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
@@ -126,8 +127,8 @@ class CurlImpersonate < Formula
   end
 
   resource "zstd" do
-    url "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz", using: :nounzip
-    sha256 "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3"
+    url "https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz", using: :nounzip
+    sha256 "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"
 
     livecheck do
       url "https://raw.githubusercontent.com/lexiforest/curl-impersonate/refs/tags/v#{LATEST_VERSION}/CMakeLists.txt"
@@ -150,11 +151,16 @@ class CurlImpersonate < Formula
     # Homebrew-specific workaround as brew audit doesn't allow zip urls in resources
     inreplace "CMakeLists.txt" do |s|
       s.gsub! "${BORINGSSL_COMMIT}.zip", "${BORINGSSL_COMMIT}.tar.gz"
-      s.gsub! "${BORINGSSL_URL_HASH}", "SHA256=#{resource("boringssl").checksum}"
+      boringssl_checksum = resource("boringssl").checksum
+      s.gsub! "${BORINGSSL_URL_HASH}", "SHA256=#{boringssl_checksum}"
     end
 
     resources.reject(&:test?).each do |r|
-      download_dir = (r.name == "libidn2") ? "build/deps/downloads" : "build/#{r.name}-prefix/src"
+      download_dir = if r.name == "libidn2"
+        "build/deps/downloads"
+      else
+        "build/#{r.name}-prefix/src"
+      end
       r.stage { (buildpath/download_dir).install Dir["*"].first => File.basename(r.url) }
     end
 

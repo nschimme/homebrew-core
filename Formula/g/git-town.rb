@@ -7,6 +7,7 @@ class GitTown < Formula
   head "https://github.com/git-town/git-town.git", branch: "main"
 
   bottle do
+    manifest_sha256 "91faf9c39d632429eee07512ad0e816064064945eee5a9255589b7c3575ffdb5"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6e8d0c08cc73bd1e8d3a2ce41237539c6e21df8ad691a4223882a3c45ad75c25"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6e8d0c08cc73bd1e8d3a2ce41237539c6e21df8ad691a4223882a3c45ad75c25"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6e8d0c08cc73bd1e8d3a2ce41237539c6e21df8ad691a4223882a3c45ad75c25"

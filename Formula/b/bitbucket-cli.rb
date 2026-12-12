@@ -1,17 +1,18 @@
 class BitbucketCli < Formula
   desc "CLI for Bitbucket Cloud and Data Center"
   homepage "https://github.com/avivsinai/bitbucket-cli"
-  url "https://github.com/avivsinai/bitbucket-cli/archive/refs/tags/v0.40.2.tar.gz"
-  sha256 "2a46bd417ea5362c0a118f083147beaad4a6e05e4fa6101e94997f47a27b20c5"
+  url "https://github.com/avivsinai/bitbucket-cli/archive/refs/tags/v0.42.3.tar.gz"
+  sha256 "d6f52dd2df2289500f7ed264df372b3fbcf4622f1c720fdfeebf374b67068747"
   license "MIT"
   head "https://github.com/avivsinai/bitbucket-cli.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "15eac371cdbb64eef34bbe8a525bb06bc1ada66274cd5dfd9ed73b92d67c8be7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1f903ea503be28c7e13fc31711deba6f09354314b4c495e18c72520071072eae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e2f7a16ca94eda7b25520244cae171a44d0251acb34e397d33be781935d743a0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "c482a031e7160a3fe1f4d012966222d8b71c2315e7debf139b8b0f1dd3b87f77"
-    sha256 cellar: :any,                 x86_64_linux:      "c2c0e166302d1e63139ad0deba08be964a94b42c0e1595bf513dd082e0016ef6"
+    manifest_sha256 "63e73274e8050a524794f9724e0156770d0a0d063b2bf77d254839124c1d072b"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "acafb359a7293a1eedbcfd947be28eeb8464af64174828e4189dfeb5adc29d2a"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "006073de18cd829d24b0130833f8a78a021d3e8a44cd70e47d94991cda9934b6"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bb10365f19461dffbef3cff15a4dbfad95317d2a5a72b03a5a001df87de4422d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "6724d26b6340ad9e9c656f58946385529cb927d5f9553a131ee24b20acf3ad34"
+    sha256 cellar: :any,                 x86_64_linux:      "6c373034f20dcc929ce26cb175da2520d355865af499639585113bdd493b0337"
   end
 
   depends_on "go" => :build

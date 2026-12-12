@@ -1,17 +1,18 @@
 class Opa < Formula
   desc "Open source, general-purpose policy engine"
   homepage "https://www.openpolicyagent.org"
-  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.22.4.tar.gz"
-  sha256 "4eddbf690f65d6ca440fa8c1f2ce2a3439070cdf5d42c7aa8669a9e1552fbd59"
+  url "https://github.com/open-policy-agent/opa/archive/refs/tags/v1.23.2.tar.gz"
+  sha256 "6fe0c57e423a0b1ab01c2137de34aadf4615e06132d45d2eddf78b3c348e5321"
   license "Apache-2.0"
   head "https://github.com/open-policy-agent/opa.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "62b0ec9ff4354c15f0e3042206f3b90c30768650cb9288df72ec04319b40084a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5eac4e481dfb14aac7f0b7d44e3bac37e78507786c59526004cfd42cf6819bc1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d506f9d20674dcb2c948ba2e8829dcfb3433867505e404389cdd0bfda9afd3d9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "eca39d7a2721368876b8b92b0a83a8463991b7ceecba8e865b2e4bc3a2d23219"
-    sha256 cellar: :any,                 x86_64_linux:      "faebb5eaf1b14f9c2b24cccdc0f2cb88583cdc131ae6b6d130c6bf7570d51507"
+    manifest_sha256 "ad28bc2582f4ce88122231edf32c887dd2732011b555f105d5f95b74dec11c6f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "18a5bdafafa91daafaf8cdb2441eef93a28bde20faac82378b148c054906bed9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "59e3dbd39495bba4d8728ae98f7b70a9c5cae2a415ad6884fc57a3ceec765eec"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a926ede753a9aaf701de939a1bda4928c8ec8450eeaf875637921fc36cdd0be7"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "1eb58e0e7781b4e96fd88234f856b85e12e78fbc6ae234d55e249940c6d381e6"
+    sha256 cellar: :any,                 x86_64_linux:      "4cfa35a2985f49d39c7c081d34575fb226e4813aee15574e2412693e2a1367ca"
   end
 
   depends_on "go" => :build

@@ -4,7 +4,7 @@ class Micromamba < Formula
   url "https://github.com/mamba-org/mamba/archive/refs/tags/2.10.0.tar.gz"
   sha256 "396cf6c08f16ecbc0a98b45a3f14469911aa2f6dda9c3b4ca98d010cea017835"
   license "BSD-3-Clause"
-  revision 3
+  revision 5
   compatibility_version 1
   head "https://github.com/mamba-org/mamba.git", branch: "main"
 
@@ -16,11 +16,12 @@ class Micromamba < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "57daca020ea453aa7da5c75da0f0b72d756c8ccca733068017bdf59b4674c95d"
-    sha256 cellar: :any, arm64_tahoe:       "88f3669af88e07d9d1600c0734099b08830c3fa463bf5d267354fc6da480044f"
-    sha256 cellar: :any, arm64_sequoia:     "5caa8de035f27ff9a56327b75069054fdd6b504a86eaaa8c777a584bbcebc126"
-    sha256 cellar: :any, arm64_linux:       "3a0b6001ff870aba556c96095e821605e67b369a090f1f272a109e6f5484a8d3"
-    sha256 cellar: :any, x86_64_linux:      "677bc4a83d41273ed0dc8533f0c10caa2cd6eafaf2aeaf7949589959bc3bbfe1"
+    manifest_sha256 "569bcc7160f494e3603e5ae9ea78afda1b596f032401cf9358956d6038160018"
+    sha256 cellar: :any, arm64_golden_gate: "d9b08ba2ae0e72a03993a30ba83f91ec628af84b239ffff849fe5fca88b8bd01"
+    sha256 cellar: :any, arm64_tahoe:       "72ea46627aa06a8aff0a3ed9b9a41b85868df7d279fb2826640e24cf0dca1d03"
+    sha256 cellar: :any, arm64_sequoia:     "14d6cf93b8b08beef4cb420483eebd666ca16b8c4a823c0677b9453623881cfe"
+    sha256 cellar: :any, arm64_linux:       "3540139fee2a196081dcb7bda6c1700f60693e952b70a8b9f4de3159b72c23da"
+    sha256 cellar: :any, x86_64_linux:      "04096f33cebfc2b0a1447ec5c0a58080ec4e6953ff0113a8dc2797120d681baa"
   end
 
   depends_on "cli11" => :build
@@ -65,6 +66,8 @@ class Micromamba < Formula
     version "13"
     cause "Requires C++20 `std::chrono::parse`"
   end
+
+  allow_network_access! :test
 
   def install
     args = %W[

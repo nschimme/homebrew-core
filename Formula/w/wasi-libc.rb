@@ -29,6 +29,7 @@ class WasiLibc < Formula
   end
 
   bottle do
+    manifest_sha256 "2f254d27c0a9a74320bf31b23553a89a182ad2cab36421c0c418844a44979a27"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1b7d1b3f8492a5982a0d26655ba75afbed1b823abad3adc794f2873537b0911f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b5e53927e23f5981de6b3efafffc42dc6656f8b19f2c53013474a0a97edb6528"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b5e53927e23f5981de6b3efafffc42dc6656f8b19f2c53013474a0a97edb6528"

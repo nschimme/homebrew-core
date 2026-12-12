@@ -6,6 +6,7 @@ class RobloxTs < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "6f7eec3a2bed209681b5e0a2a2113fc8b9e67fa7e6e698dd5bb95b58449c267e"
     sha256 cellar: :any_skip_relocation, all: "6d98816e699214c5748777941e369d721923661bf31c8ba67e71050aebda82cb"
   end
 

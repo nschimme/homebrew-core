@@ -4,8 +4,8 @@ class Gam < Formula
   desc "Command-line management for Google Workspace"
   homepage "https://github.com/GAM-team/GAM"
   # PyPI package has different version `7.50.0` with the github release `7.50.00`, so we use the github one here.
-  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.52.04.tar.gz"
-  sha256 "ac0436473665c7a70c4c3c8cfa6218d3b7e46c0090906249acd1c9744bc1487f"
+  url "https://github.com/GAM-team/GAM/archive/refs/tags/v7.56.02.tar.gz"
+  sha256 "3be61948d0c2a6bc3aa84d3622315dfd6fa2a6dcbfc4d1c1620f1a0b160b6a4e"
   license "Apache-2.0"
 
   livecheck do
@@ -14,11 +14,12 @@ class Gam < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f8c0f44c28830f4a968ddf2931bbd7aee72994a58fb551f02ab6ab30fd69bf2d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8a83fe6212aaf49d366421c1b0bca1f908879ee2558a2549fb8e2b7c2d0141ef"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f5185678284d5dd08d63895239ce8bc37a7d9fe1b9a296839aa92a89dec0ea59"
-    sha256 cellar: :any,                 arm64_linux:       "1215bb7a3c4430b81ca3d9c7c7bf7e014471e0e1a7b5d68cfebf6e148b2b9152"
-    sha256 cellar: :any,                 x86_64_linux:      "277f621460571112a1b4a8187baa8b84d8183416ec3b6a7f4ed0e61e6c347f6f"
+    manifest_sha256 "5668fb19b657b0c66d7ca29c2b9d00666316041cf11d71b7e2c2627ec2cb1e40"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "de5459e4f28f6f4b6b1e648cdad239228278efcc368310f28ac74e2eb749963f"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "6d3e99a7d2284a3deba7cf29a30015e229fdff0cc82a2ea483d065958fa2ed94"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9a3f6939b6e2eb6c506f70385addce6e8dcf29921332ae393e6329ce3abfea81"
+    sha256 cellar: :any,                 arm64_linux:       "4b49f8598a502e86955fda8a7141faf1dbfa27d1dc89c02c82b10abaf7d95eb3"
+    sha256 cellar: :any,                 x86_64_linux:      "d9ade11797752776ba338857972a04e075ee8d0e2a74ee33409919243749dce0"
   end
 
   depends_on "cmake" => :build # for pyscard
@@ -34,11 +35,6 @@ class Gam < Formula
   pypi_packages exclude_packages: %w[certifi cryptography],
                 extra_packages:   %w[distro jeepney secretstorage yubikey-manager]
 
-  resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
-  end
-
   resource "arrow" do
     url "https://files.pythonhosted.org/packages/b9/33/032cdc44182491aa708d06a68b62434140d8c50820a087fac7af37703357/arrow-1.4.0.tar.gz"
     sha256 "ed0cc050e98001b8779e84d461b0098c4ac597e88704a655582b21d116e526d7"
@@ -50,8 +46,8 @@ class Gam < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -65,28 +61,28 @@ class Gam < Formula
   end
 
   resource "fido2" do
-    url "https://files.pythonhosted.org/packages/ba/ea/6f08c354b7aeb8019249d46a86c2153f8218499cced4d21bf16b6d49fc16/fido2-2.2.1.tar.gz"
-    sha256 "85787428a94c3f8eaf72f0ff30afba983b559a1b1b795c93318c81b4ad4062c4"
+    url "https://files.pythonhosted.org/packages/c8/1e/e6e7aaa9845e1353e529b415a63728f905554d4b2a63bd2ce1e8d2403f6a/fido2-2.3.0.tar.gz"
+    sha256 "59e49df81d8f471966648e694be02f21a7ca2e4eb2fac3a03da6db8c54aa56d8"
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/e0/14/73688a22e91cfcfc6837a011ffa572e2ba3c348765f7bd482d8436fa9b6f/filelock-4.2.7.tar.gz"
-    sha256 "31f6f7e3a8b6f0bd89114d30c5d5218ea1cfb63e5c4aa695b7559314a209bc7f"
+    url "https://files.pythonhosted.org/packages/e6/86/a5b9ec254b90efb180e390e31a4fa50a93b714d6e4174fa9a4ee25607159/filelock-4.3.1.tar.gz"
+    sha256 "4c5ee627c401f1863ac6a0de9a14a28d3bb5f8c730b45e2fd6e5dbc79cf34b9e"
   end
 
   resource "google-api-core" do
-    url "https://files.pythonhosted.org/packages/72/ef/63d89cb580f3a42c51db53b3d151352aa61b9c87ea8cfdd8d24ee6caa09d/google_api_core-2.44.0.tar.gz"
-    sha256 "5ab9a396965c1227d7dea4581e562b7018aa2bca96d2de0be5eb70dc9c8ab3a1"
+    url "https://files.pythonhosted.org/packages/d8/6d/435b9124a9fd9f93e81c305648266221ed45c48266e19e992b659f7037b1/google_api_core-2.46.1.tar.gz"
+    sha256 "38799a020795873a0292d5a0a9d427639f35d817c42e43d67de06c7cfe4b4b4c"
   end
 
   resource "google-api-python-client" do
-    url "https://files.pythonhosted.org/packages/b6/47/077e889d3c618d971d3bce4ab198c645a607276b8d4bb151cfe78d2c92bb/google_api_python_client-2.201.0.tar.gz"
-    sha256 "d5691982abd7287f53cb0b0e0c6a9984d4103cf864ea0a88cb6e4347bbaf70de"
+    url "https://files.pythonhosted.org/packages/22/59/70df770dd367e268f0382fc98c6976d1e210e47351f263cced5b95989ee0/google_api_python_client-2.202.0.tar.gz"
+    sha256 "ae126c8e91f43c331e23dbd83bc4a8075699dd48089cebc7295f6ab2f5850fc5"
   end
 
   resource "google-auth" do
-    url "https://files.pythonhosted.org/packages/c4/38/d79ab09dcfc1e1638d887c8f65657619d3ebc454165c558ef79355971ce3/google_auth-2.62.1.tar.gz"
-    sha256 "3c8e1ce2553784ae17fd220e6f88df3281d86ab98019278f436d06dffab17a9e"
+    url "https://files.pythonhosted.org/packages/35/0e/e8125c650f126f8703feabca892277f258af7c761fd93f7d51a404e56d75/google_auth-2.63.1.tar.gz"
+    sha256 "f69f387dba9abe536fec87483a749485f2ef0c81bfa79f609d9873e57054a1a5"
   end
 
   resource "google-auth-httplib2" do
@@ -129,19 +125,14 @@ class Gam < Formula
     sha256 "37900eb8a74576bd99fc39ae1dc8409f95f965d45b56cbcb2194bb55f58a90e1"
   end
 
-  resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
-  end
-
   resource "hyperframe" do
     url "https://files.pythonhosted.org/packages/02/e7/94f8232d4a74cc99514c13a9f995811485a6903d48e5d952771ef6322e30/hyperframe-6.1.0.tar.gz"
     sha256 "f630908a00854a7adeabd6382b43923a4c4cd4b821fcb527e6ab9e15382a3b08"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jaraco-classes" do
@@ -175,8 +166,8 @@ class Gam < Formula
   end
 
   resource "modern-httplib2" do
-    url "https://files.pythonhosted.org/packages/da/22/fff7dbba7c01171da42ba745c229c8ceee87f7ba1bf20e862f9513688cd1/modern_httplib2-1.32.1.post1.tar.gz"
-    sha256 "228d9d0e24daa2ded85d6a776f801561314420584adc29d978dede90bdb39d66"
+    url "https://files.pythonhosted.org/packages/76/69/d5b7ef0c721b33700ea39eed641ea9355e6a50f9d3560806672ff3dc64a8/modern_httplib2-1.32.1.post3.tar.gz"
+    sha256 "e198eb360ced700948fd9fdccdf0da8f1c5849fb14410669aad2beb72ae76796"
   end
 
   resource "more-itertools" do
@@ -190,13 +181,13 @@ class Gam < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz"
-    sha256 "d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
+    url "https://files.pythonhosted.org/packages/7d/b0/99de1d44362c8cafb4ea383f28274fd5af2c06ca538983c912e1f9a6ec67/opentelemetry_api-1.46.1.tar.gz"
+    sha256 "070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"
   end
 
   resource "passlib" do
-    url "https://files.pythonhosted.org/packages/b6/06/9da9ee59a67fae7761aab3ccc84fa4f3f33f125b370f1ccdb915bf967c11/passlib-1.7.4.tar.gz"
-    sha256 "defd50f72b65c5402ab2c573830a6978e5f202ad0d984793c8dde2c4152ebe04"
+    url "https://files.pythonhosted.org/packages/4a/05/0c74404b2e028a949ab89eac270203dc151d3033656b60b2f71db9fea6dd/passlib-1.9.5.tar.gz"
+    sha256 "15d39a9b2044a86f341a2e443170e4e9a6d71fe0266fe28b91032a8ca723f8aa"
   end
 
   resource "pathvalidate" do
@@ -210,8 +201,8 @@ class Gam < Formula
   end
 
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz"
-    sha256 "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
+    url "https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8/protobuf-7.37.0.tar.gz"
+    sha256 "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
   end
 
   resource "pyasn1" do
@@ -288,6 +279,8 @@ class Gam < Formula
     url "https://files.pythonhosted.org/packages/1f/ab/5b0671484bcdac6cf383ba6682626ab23478889fab5fe7a1744ed78a33c4/yubikey_manager-5.9.2.tar.gz"
     sha256 "9584c7377449e6487140da6c3f13a289e618b0023c8414be91c1c212fce3c473"
   end
+
+  allow_network_access! :build
 
   def install
     # Fixes: smartcard/scard/helpers.c:28:22: fatal error: winscard.h: No such file or directory

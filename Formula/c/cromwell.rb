@@ -6,6 +6,7 @@ class Cromwell < Formula
   license "BSD-3-Clause"
 
   bottle do
+    manifest_sha256 "c1243fb0ef04a590da1ae2d3d9f68a341b8de2758845b15908bcc1e4fa8282ab"
     sha256 cellar: :any_skip_relocation, all: "65f1fe5fc374b0cce66e8ab04ad5b768549e005112207ae41d79b633457bd97b"
   end
 

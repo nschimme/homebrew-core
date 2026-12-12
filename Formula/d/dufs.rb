@@ -6,6 +6,7 @@ class Dufs < Formula
   license any_of: ["Apache-2.0", "MIT"]
 
   bottle do
+    manifest_sha256 "7018330aae625a643fe171df775f8018c6a26dbbb63e6394fabede5f15c84b00"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "6baa9d5e40b56599699c831aa4adc697219ab735584104bfe715ffad07a7ea3c"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ca0fc8ecbf366d49cdfdbc5015005a9de1b209d6c57a271c86e2b08499033ad1"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ecc87a1101986de063f156f6c5bfec989694ac966d82ab0cc993e8556d4eca8f"
@@ -29,15 +30,10 @@ class Dufs < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"dufs", bin.to_s, "-b", "127.0.0.1", "--port", port.to_s
-
-    begin
+    with_test_process(bin/"dufs", bin.to_s, "-b", "127.0.0.1", "--port", port.to_s, signal: "INT") do
       sleep 2
       read = (bin/"dufs").read
       assert_equal read, shell_output("curl localhost:#{port}/dufs")
-    ensure
-      Process.kill("SIGINT", pid)
-      Process.wait(pid)
     end
   end
 end

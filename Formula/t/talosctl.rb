@@ -1,8 +1,8 @@
 class Talosctl < Formula
   desc "CLI for out-of-band management of Kubernetes nodes created by Talos"
   homepage "https://www.talos.dev/"
-  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.6.tar.gz"
-  sha256 "7c52caa465e64e04c124be7a7580d34cd7d0ab7a4a257b6785cfc2bb1d626380"
+  url "https://github.com/siderolabs/talos/archive/refs/tags/v1.14.8.tar.gz"
+  sha256 "f825827fec827cc35b6b3ddb3d2b99dbaf3c735078c772b9497d40d6d825a695"
   license "MPL-2.0"
   head "https://github.com/siderolabs/talos.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Talosctl < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ac8c1beaa47d4837d4a666f30d8bd615d9fed5423fcd62f1f1520d2e906fb62d"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "76d250dff24c66ef4a767dfc051d362abbff43cd40e9d1774111904139c32b87"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0ffbc2cecc8b6e8c170ecd9b70f5cdc75db3ead71efe92c73e69c74782cfd2b5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "edb5bbcbcb348a988a9bcad3be080f932f09fed4b792e9239838093e54140754"
-    sha256 cellar: :any,                 x86_64_linux:      "55961574b4945f4add07737d3886673a959a80bc783d7d9911849e8407361f80"
+    manifest_sha256 "193747b221c0305bd270164ba0f8913abcda05ffc083698b94484c4e31f873a7"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c9fcafed9ae44ed05e4740fd32825293d38438eaeac3775d3442af69ce4e45e8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "49856c0effb60e9136ece8ff9cf115906b1d5e5209cd1d419956dd71a6131959"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "56f8f0c4d300e0c3bc31446034ef0fd409eb9f1eec81a2178666f6d03b8d2731"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb04777c12be31aa96ba9dbf49bfd06db4a0d10d6fc8b5cdf19879a9051f7491"
+    sha256 cellar: :any,                 x86_64_linux:      "a600f8628fe3223449063a865003de4dbcae4077d0aaa0731bc39c4002febffa"
   end
 
   depends_on "go" => :build

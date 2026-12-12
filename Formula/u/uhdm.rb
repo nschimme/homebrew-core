@@ -3,21 +3,23 @@ class Uhdm < Formula
 
   desc "Universal Hardware Data Model, modeling of the SystemVerilog Object Model"
   homepage "https://github.com/chipsalliance/UHDM"
-  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v1.88.tar.gz"
-  sha256 "e26265f46f1414e8ae4536c464aec161413d8baf423f70f824a1839cbf0ddb12"
+  url "https://github.com/chipsalliance/UHDM/archive/refs/tags/v1.96.tar.gz"
+  sha256 "5db3423d6bfdefdb6316fe668377527b7695cb61f6a32ae50cd64cbfe1afe4ae"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/chipsalliance/UHDM.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "10c394debf4b6cbb526d01dc53a7ec0f534ca921a8c165e5b6a0fd4c121022bb"
-    sha256 cellar: :any, arm64_tahoe:       "072455c89ab2716e05f8100986fb510b74f17899d3ebf7f09b556f1b1f5275ca"
-    sha256 cellar: :any, arm64_sequoia:     "36a94208474330e180b5347524a759b831e0ccf9deae8639995a88672f5087fb"
-    sha256 cellar: :any, arm64_linux:       "81a129e553aec1421148b15e1a3d73eea443c1b162e287bca857b3c48b434a44"
-    sha256 cellar: :any, x86_64_linux:      "19f096b767296de0a2663649e5b22754da424435ba9db5e990093d977436951b"
+    manifest_sha256 "d8194f5a46c5ba4ac53f5a78aca6fa87b98ec934606ed29c64390a7df54613d4"
+    sha256 cellar: :any, arm64_golden_gate: "de56e5ecad35678a39a2a64dffff5d9ec411857cf5162c432a14f490fb75216c"
+    sha256 cellar: :any, arm64_tahoe:       "b6d276f3ed75eef4487a6cd0f863f4c0f680f96182a66de1542c06987a326518"
+    sha256 cellar: :any, arm64_sequoia:     "f9cb8e3cc7d314624762f760965d0b85ac5e8e8d24b936866fc2e7258fc490d7"
+    sha256 cellar: :any, arm64_linux:       "ba56bec927cc18ce6377efca0704d6bcb9c942a2008fd65f329c736552f5697f"
+    sha256 cellar: :any, x86_64_linux:      "67554190cb788591f511dac737d652ba1dc4244df020a3effc796918b763ed94"
   end
 
   depends_on "cmake" => :build
+  depends_on "python-setuptools" => :build
   depends_on "python@3.15" => :build
   depends_on "pkgconf" => :test
   depends_on "capnp"
@@ -35,9 +37,11 @@ class Uhdm < Formula
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
   end
 
+  deny_network_access!
+
   def install
     venv = virtualenv_create(buildpath/"venv", python3)
-    venv.pip_install resources
+    venv.pip_install resources, build_isolation: false
 
     args = %W[
       -DBUILD_SHARED_LIBS=ON

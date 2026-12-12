@@ -1,17 +1,18 @@
 class AzureDev < Formula
   desc "Developer CLI that provides commands for working with Azure resources"
   homepage "https://aka.ms/azd"
-  url "https://github.com/Azure/azure-dev/archive/refs/tags/azure-dev-cli_1.39.1.tar.gz"
-  sha256 "a40439fcc3f9777e84e058406ad633a4df1aff5c3e6fd93fd0ab84f2fc2b405e"
+  url "https://github.com/Azure/azure-dev/archive/refs/tags/azure-dev-cli_1.40.2.tar.gz"
+  sha256 "44a83d2bd004941e6e82aa1ce02b275cebc4d190b958e6e65220383f2e5435fb"
   license "MIT"
   head "https://github.com/Azure/azure-dev.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9bc69f2e892f484f1bc2d752487f2935fb867a14c69e94855ebebfa9e0e91383"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9bc69f2e892f484f1bc2d752487f2935fb867a14c69e94855ebebfa9e0e91383"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9bc69f2e892f484f1bc2d752487f2935fb867a14c69e94855ebebfa9e0e91383"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9a2bd2e5e0cb0f8e7e0b75e2f955aecdb106483689406545ae864dd4cc3114fb"
-    sha256 cellar: :any,                 x86_64_linux:      "0620ec56bfea46a30541776e84ecad44a7966e38561899e70bc90b6d5a1a5bd7"
+    manifest_sha256 "a3761a8708c0b55e4a70f2b84f2576c7fe7cc0c0563e95ea82ffc0ca396b89be"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5e42c85a4e6c1920f989d2ed2522ceb7912d13e8c58aa25b9bddfbbe7e9961e8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5e42c85a4e6c1920f989d2ed2522ceb7912d13e8c58aa25b9bddfbbe7e9961e8"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5e42c85a4e6c1920f989d2ed2522ceb7912d13e8c58aa25b9bddfbbe7e9961e8"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb2845a4b15559302648924fe7334fafa49f9e1293df6d29294f34e4fbc282d6"
+    sha256 cellar: :any,                 x86_64_linux:      "17a22f96eb013eeb9bd0acca7bd8cf6ab25fee12db67387f6621662292622557"
   end
 
   depends_on "go" => :build
@@ -33,7 +34,8 @@ class AzureDev < Formula
     azd_version = if build.stable?
       "#{version} (commit 0000000000000000000000000000000000000000)"
     else
-      "#{File.read("cli/version.txt").strip} (commit #{Utils.git_head})"
+      cli_version = File.read("cli/version.txt").strip
+      "#{cli_version} (commit #{Utils.git_head})"
     end
     ldflags = %W[-X "github.com/azure/azure-dev/cli/azd/internal.Version=#{azd_version}"]
     system "go", "build", "-C", "cli/azd", *std_go_args(ldflags:, output: bin/"azd")

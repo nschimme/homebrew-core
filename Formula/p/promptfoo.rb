@@ -1,16 +1,17 @@
 class Promptfoo < Formula
   desc "Test your LLM app locally"
   homepage "https://promptfoo.dev/"
-  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.125.1.tgz"
-  sha256 "2db2ed847568f1e8f2f2391cb7cdfad901d20bf16a40f207933ad3c2ba0b49e9"
+  url "https://registry.npmjs.org/promptfoo/-/promptfoo-0.127.0.tgz"
+  sha256 "369d1f9d06583e2763c8df8604a78110b5699c6f569859a995129bebdb45f7d9"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "a19ac4da839942c8ec93b1ac8ca058e7ff90a7bbd1cf86e4c10c798f71b6bb75"
-    sha256 cellar: :any, arm64_tahoe:       "cd2c07dac51238819838590e72e984629f02263732ee3abf44e16b2363ce21c6"
-    sha256 cellar: :any, arm64_sequoia:     "fddb12e665e21f9d315bd435d0f362ba9648a2e6f3331f1d5a13cc676f28f1a2"
-    sha256 cellar: :any, arm64_linux:       "300fd1b04277268966bd9522db102769b6f34db865d07769d100723bd88c27a6"
-    sha256 cellar: :any, x86_64_linux:      "516b2b3c337cc97b666bd1cf6dce8a7aabced393c7b27b11145a3c6e2aaac936"
+    manifest_sha256 "f476c0371daaf02bff37d01e526b23463c2c65d1d6be4fb89963216a9dd555a7"
+    sha256 cellar: :any, arm64_golden_gate: "810f2d9c0f4f83d99070ea97ca36573cbddb85d27eef0ca231a86bae7c3e191f"
+    sha256 cellar: :any, arm64_tahoe:       "def8e716b8407332e199927be4a6d044ac6ec0cac9e6a21eba17ca6213eb1790"
+    sha256 cellar: :any, arm64_sequoia:     "8042e23f54f4992fc228b0cbf2d793014091ec5cdfb70cde06f8ecd633c63b12"
+    sha256 cellar: :any, arm64_linux:       "70b6d0cde5b3a876ecbf061f8c15b137993836ceaabeccf8f3f79d2cfdf42274"
+    sha256 cellar: :any, x86_64_linux:      "6fc093d6bdf98f9c2baca39ff69c1f681e94dff2afc6f5a90a88ef82c857dddb"
   end
 
   depends_on "cmake" => :build # for `libsql-js` > `libsql-ffi`

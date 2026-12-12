@@ -13,6 +13,7 @@ class DotnetAT9 < Formula
   end
 
   bottle do
+    manifest_sha256 "b17e44d76ccba2d4710e4b88aa9d9c749d1cd96d7008c3b3370a0c6c809b4c62"
     sha256 cellar: :any, arm64_golden_gate: "b249703853d4c677f043266c011e74505636f5ffc514a43ead1af950a983c9b6"
     sha256 cellar: :any, arm64_tahoe:       "3c14a61a78d45081ec616cb4fa9581fea01d04b0697bcd4d3196ad6737c77dd3"
     sha256 cellar: :any, arm64_sequoia:     "7547d7e1c6dcdfd4f1fa244311a65b303e511f850aca253619b26a1bb08d4d9c"
@@ -100,8 +101,7 @@ class DotnetAT9 < Formula
       # Deparallelize to avoid bootstrap Roslyn crashes.
       ENV.deparallelize
     else
-      icu4c_dep = deps.find { |dep| dep.name.match?(/^icu4c(@\d+)?$/) }
-      ENV.append_path "LD_LIBRARY_PATH", icu4c_dep.to_formula.opt_lib
+      ENV.append_path "LD_LIBRARY_PATH", dep("icu4c").opt_lib
     end
 
     # Work around the bootstrap SDK failing when it shuts down build servers

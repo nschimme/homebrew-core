@@ -10,6 +10,7 @@ class StrandsAgentsSops < Formula
   head "https://github.com/strands-agents/agent-sop.git", branch: "main"
 
   bottle do
+    manifest_sha256 "515ae7d259cda81d93adc80b47ffff28ae8b4108d18a918bb8dc98ef7885ada9"
     sha256 cellar: :any_skip_relocation, all: "0b8434e600febb9752fc5b0ddcbc9427cea5eca26ca1a45006c74b73751ffa5e"
   end
 

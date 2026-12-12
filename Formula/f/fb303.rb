@@ -1,18 +1,19 @@
 class Fb303 < Formula
   desc "Thrift functions for querying information from a service"
-  homepage "https://github.com/facebook/fb303"
-  url "https://github.com/facebook/fb303/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "1cd7202240e7cca34db5c57d20d8a3fffc13c99452b475fbf1d72bf5274dbaf9"
+  homepage "https://github.com/meta/fb303"
+  url "https://github.com/meta/fb303/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "20760f2b314ffba3badda72045b826009a5cf5ebf2273da89e66d2c3aa4caa42"
   license "Apache-2.0"
   compatibility_version 1
-  head "https://github.com/facebook/fb303.git", branch: "main"
+  head "https://github.com/meta/fb303.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "42e98381944f489c9fd9fe3b75feec16f6336388c997a9d2ca446855b3e921e3"
-    sha256 cellar: :any, arm64_tahoe:       "5c059f0157ace566ec99f92b22bf35deb8b20dfa947f887d0c5987356b39a634"
-    sha256 cellar: :any, arm64_sequoia:     "64549c26fb453707d375d7caf05f74eaae93cdc433f110a134a5fcc963996fd0"
-    sha256 cellar: :any, arm64_linux:       "cf042e3eac64edf6f7a03eb500cd905b56b503ed3c3c649a9c9e51974f2945eb"
-    sha256 cellar: :any, x86_64_linux:      "8014bbb8e0f59037da8874bc2ac3098838e3ec3364ea29129391e5682dab025e"
+    manifest_sha256 "217074600df74be4aa38a7e4bdca56fd0ac06925a5825816ba4eda9471edb821"
+    sha256 cellar: :any, arm64_golden_gate: "a336071e46bbd7ecbcdf149a31877e52ef6ade759dc1a7930bac1e76ef94e3d8"
+    sha256 cellar: :any, arm64_tahoe:       "1e5d30d76f9e86da35ceac308d2c2f3c362c31de8c0ed634bf5bbb598fa78330"
+    sha256 cellar: :any, arm64_sequoia:     "e1f4fcc85e3d23b05156593ff303c5f68ac1d17f0652d151053beed18cef5a21"
+    sha256 cellar: :any, arm64_linux:       "78c046b84f706df732337d446efc2120e84ad555240f1af29b8615f151c092b2"
+    sha256 cellar: :any, x86_64_linux:      "68c9bcacc01d933598caa23969d6b0cbf397f7f49ca95a4ed60821dad9c7d086"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -23,6 +24,8 @@ class Fb303 < Formula
   depends_on "folly"
   depends_on "gflags"
   depends_on "glog"
+
+  deny_network_access!
 
   def install
     shared_args = ["-DBUILD_SHARED_LIBS=ON", "-DCMAKE_INSTALL_RPATH=#{rpath}"]
@@ -66,8 +69,7 @@ class Fb303 < Formula
       ENV.append_to_cflags "-march=#{Hardware.oldest_cpu}" if Hardware::CPU.intel?
     end
 
-    openssl = folly.deps.find { |dep| dep.name.start_with?("openssl@") }
-    ENV.append_path "CMAKE_PREFIX_PATH", formula_opt_prefix(openssl.name)
+    ENV.append_path "CMAKE_PREFIX_PATH", folly.dep("openssl").opt_prefix
 
     args = OS.mac? ? [] : ["-DCMAKE_BUILD_RPATH=#{lib};#{HOMEBREW_PREFIX}/lib"]
     system "cmake", "-S", ".", "-B", ".", *args, *std_cmake_args

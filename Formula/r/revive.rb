@@ -8,6 +8,7 @@ class Revive < Formula
   head "https://github.com/mgechev/revive.git", branch: "master"
 
   bottle do
+    manifest_sha256 "c8f85c9525e7376bb45a8adb97aa95cd78f95572e4d4d4d29ba08b298e12bd04"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8904d4423c264c19996af00d262ca04615eca6c78c0979403970ac08f47569fa"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "8904d4423c264c19996af00d262ca04615eca6c78c0979403970ac08f47569fa"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "8904d4423c264c19996af00d262ca04615eca6c78c0979403970ac08f47569fa"

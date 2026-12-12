@@ -1,16 +1,17 @@
 class LettaCode < Formula
   desc "Memory-first coding agent"
   homepage "https://docs.letta.com/letta-code"
-  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.65.tgz"
-  sha256 "f1d7e4c13d5b4cefed5c58a8b9d771c5084eef75b51f409c1a412eca4918ff50"
+  url "https://registry.npmjs.org/@letta-ai/letta-code/-/letta-code-0.34.98.tgz"
+  sha256 "a8acc552ff731a32e9cfc0c5d57ee1487742390e3bd532bbf7ae29c996636cae"
   license "Apache-2.0"
 
   bottle do
-    sha256               arm64_golden_gate: "e9d26c25d2c0aa79f0f0ae19d167e239005699a53b00eaad864b7b3bbc78929f"
-    sha256               arm64_tahoe:       "86cdac43055486b005a6909400b1dc4317a4ce53857a94db387cc24a4c49ea27"
-    sha256               arm64_sequoia:     "75f04b4967f48d61626dc3b03113d8b14e649007084cb0bec3f3f2c3d304cbce"
-    sha256 cellar: :any, arm64_linux:       "00c3a6404986a5b926f136c5b91c76a64cd07ac8a29a966ba24856465988d53c"
-    sha256 cellar: :any, x86_64_linux:      "f804c6529ba91894853335055fc93b12114931c7a507319bd80b24beff1aa5a7"
+    manifest_sha256 "19edf7cc961e23b949defc55f0f0d4acd741b618a53a94a034fc89220f8836bf"
+    sha256               arm64_golden_gate: "ad08e2f8f4d905b838cff6e1b8be4b4666a22e084d84666ab92468a46e5915e0"
+    sha256               arm64_tahoe:       "65aa41dc4b0e30f4fa51b83c72a48e784bb17dfeb683c7c7a88468b8152a17eb"
+    sha256               arm64_sequoia:     "994498b527468b736083372fbeaff0ad8119b82c26c260ddd2eca15ff931025f"
+    sha256 cellar: :any, arm64_linux:       "76b13b0ce9709e80860068df20cd8e0a79eae883f7faf71923dd568b5a0cef2d"
+    sha256 cellar: :any, x86_64_linux:      "180c468a92333103594bfab6c61fa90e9156a01a2ccd398b073990be875ad4ad"
   end
 
   depends_on "pkgconf" => :build
@@ -24,8 +25,8 @@ class LettaCode < Formula
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
-    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+    sha256 "737c31b6a9f3ec5e422af22790e159d80ea5be91f2b199ed632c3dafc8b9885b"
 
     livecheck do
       url :url

@@ -1,16 +1,17 @@
 class Lfk < Formula
   desc "Terminal user interface for navigating and managing Kubernetes clusters"
   homepage "https://github.com/janosmiko/lfk"
-  url "https://github.com/janosmiko/lfk/archive/refs/tags/v0.19.18.tar.gz"
-  sha256 "f0183f42ef4a86c082cf3fc5e03f65f2e27aee2019585bfb427318deb28b8b6d"
+  url "https://github.com/janosmiko/lfk/archive/refs/tags/v0.19.24.tar.gz"
+  sha256 "430657dc9e9f1c6cf6ad787af97d00091f95b2146065719661910d18de1e59d6"
   license "Apache-2.0"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "5a54a0780c07b058ad755b819a57d6cc295673ce29af76edfa1afd1551c64145"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5a54a0780c07b058ad755b819a57d6cc295673ce29af76edfa1afd1551c64145"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5a54a0780c07b058ad755b819a57d6cc295673ce29af76edfa1afd1551c64145"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "27355975a7ba5f4868903f450b8cf49ab54d066b6a4d271d86817afffeaf77da"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6e03a70479e083e6bbc90a7a0bad9a5421be9cad6258f8bbe1ed98909b755329"
+    manifest_sha256 "dd01e04b3a67fbfee41fd1a04e7995bf5a66c6b5557f4ac8c43f24c2f1210b03"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ece5dfcc50b039b66458b9e09a9ea33bf6c2707ead3ac03531b81f03c84411ed"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ece5dfcc50b039b66458b9e09a9ea33bf6c2707ead3ac03531b81f03c84411ed"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ece5dfcc50b039b66458b9e09a9ea33bf6c2707ead3ac03531b81f03c84411ed"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "4e9cc6ba6436aa3e7d9b7c19377006cf3777799fbef52ecaae66ac37eec76cd0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "6a710d358dae797ecf9c1f18494ada490b44ccfa30af93a6a1447138fb1c082a"
   end
 
   depends_on "go" => :build

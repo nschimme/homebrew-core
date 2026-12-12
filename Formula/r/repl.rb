@@ -6,6 +6,7 @@ class Repl < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "99f0a3ee077aaa6273403e84edb9673dc3e0c68bdba78d247c0faac451f1efc1"
     sha256 cellar: :any_skip_relocation, all: "497a5e7b673fbd288181f823e1b1a7ba71770b6d3da82bd66ac100c60b0295b3"
   end
 

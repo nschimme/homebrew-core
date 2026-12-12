@@ -6,6 +6,7 @@ class OpenapiDiff < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "9936c9b940a58d924e96121f46b32af68639445da40378d6f30c7eabed431b61"
     sha256 cellar: :any_skip_relocation, all: "d6c148ec0b46df02d99c8a8e87e98ebbef0ccb9d776b13c9d2752737b5da3ba6"
   end
 

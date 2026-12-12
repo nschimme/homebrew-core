@@ -11,6 +11,7 @@ class GitReview < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "15d1fc62928897c70e3e903e561a0476e68b81e47c875e8f7a13c8f67b07813d"
     sha256 cellar: :any_skip_relocation, all: "0077cc4a5621c15d3ab6476bdf292247360b99368b61e673c6c8468ef741b081"
   end
 

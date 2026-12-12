@@ -1,17 +1,18 @@
 class NovaFairwinds < Formula
   desc "Find outdated or deprecated Helm charts running in your cluster"
   homepage "https://github.com/FairwindsOps/nova"
-  url "https://github.com/FairwindsOps/nova/archive/refs/tags/v3.12.3.tar.gz"
-  sha256 "73007e27e4b60ccb6aa3d4244e53e900f692f830571909b45cf42cbfc6b58cab"
+  url "https://github.com/FairwindsOps/nova/archive/refs/tags/v3.12.5.tar.gz"
+  sha256 "f36deefe22a9bb44a7cfe1dbdaed77c9f9441beb18b5e8ef49eabf5655b39a99"
   license "Apache-2.0"
   head "https://github.com/FairwindsOps/nova.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3f76da790e50c65efdb09e60694c6282a65d0c3fd2c6780fe8f6c67787490194"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3f76da790e50c65efdb09e60694c6282a65d0c3fd2c6780fe8f6c67787490194"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3f76da790e50c65efdb09e60694c6282a65d0c3fd2c6780fe8f6c67787490194"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "0ac1bda495e60ba06c07e557bd3c287705c1379a15b0943585c03931ac9e7df6"
-    sha256 cellar: :any,                 x86_64_linux:      "f6a2b56c38baf9de07cf782db43a96bcea8c4b68743da79a431436d1a8cf76e9"
+    manifest_sha256 "ed90b0b83b6628d06401f812058451172729ba3e85318028afe7216d870f5ef1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "425f5ee7c08948b492fb89106d37ccb86641c2066868c1d1ee790215b1d00217"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "888633ae2dc92b66dc38d5d2596b855976d3d8ec73b0bb47f94c86e39b6ecb80"
+    sha256 cellar: :any,                 x86_64_linux:      "72711e71dfd9cef6f16450d6ef7b2cee99db35fd742c32f00198ba97f69cfa08"
   end
 
   depends_on "go" => :build

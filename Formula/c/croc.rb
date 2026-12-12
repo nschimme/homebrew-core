@@ -1,17 +1,26 @@
 class Croc < Formula
   desc "Securely send things from one computer to another"
   homepage "https://github.com/schollz/croc"
-  url "https://github.com/schollz/croc/archive/refs/tags/v11.6.5.tar.gz"
-  sha256 "2558b6d44f661e4fb32d5146a6c76ce0c2af9a732baeeaf42c717e17245be8b2"
+  url "https://github.com/schollz/croc/archive/refs/tags/v11.7.2.tar.gz"
+  sha256 "c1da05749622cc3fdf9a16f793c2714fb23ce6faf8eef13607bb69b7770996d6"
   license "MIT"
   head "https://github.com/schollz/croc.git", branch: "main"
 
+  # There can be a notable gap between when a version is tagged and a
+  # corresponding release is created, so we check the "latest" release instead
+  # of the Git tags.
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "177898b9a51e06b09013dbb752cd552bfe479ac7173a7ac6da53a73cf4928df1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "27a99c7a620c2181e03d131aba202dfc0fa9941328bd4abb49760d78a1650bae"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f41ae46c48852a72442c848407a0921e6a92a492acc345c9e1f94084f8342159"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "5dea17b3a5ca28def980fab1e6beda0622d86a90f756d41d5165824c7da4febb"
-    sha256 cellar: :any,                 x86_64_linux:      "2363e7e81acdf1dd2190db5d09ec2f0105310923296b04ad0a147a65a5d3e80a"
+    manifest_sha256 "a7206cfcac16bc2af03decec3ce4fab677229a632245c5d929008262e22ec5a5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1a08a76527773537f238b2c3a3e193004b944e54004dfead2a657747771a3d47"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b1ff855bb8e6ff2519ba3faa78268c3e8835b45421f67cf2650ed16a16cf694d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0475c6ef44a40231a257162dcab4fd27c3343f4302271991e7d83db75ab3e4a4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e3366b28f166ec4f18096496ba229dee7bd75c1a0be1857cc4b22a94e9eba2d7"
+    sha256 cellar: :any,                 x86_64_linux:      "91f7096b1dd114cb6195df66221a6f71e7886a18b9c3c1ec20bd3018b43bda38"
   end
 
   depends_on "go" => :build

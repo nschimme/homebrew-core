@@ -6,6 +6,7 @@ class Worldmonitor < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "ccd6945bd01181f21eddc2c07e29bf624803fff100330df495cd89bd70f37504"
     sha256 cellar: :any_skip_relocation, all: "4c7cff57f39d131b9234df352dd500e933fa5f9cf7905207ce024a2c58a87e98"
   end
 

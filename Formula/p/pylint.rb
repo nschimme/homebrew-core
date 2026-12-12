@@ -3,20 +3,25 @@ class Pylint < Formula
 
   desc "It's not just a linter that annoys you!"
   homepage "https://pylint.readthedocs.io/en/latest/"
-  url "https://files.pythonhosted.org/packages/8f/d7/bfea980ba1ea5666c7f774627f3a7159b98a21426a081dd2f05db8eb93b3/pylint-4.1.4.tar.gz"
-  sha256 "4c9176dc6c9f1b98b742195f01899b290369d5a27b4b41d1014c17f2f96b26f1"
+  url "https://files.pythonhosted.org/packages/30/5e/5a1e8c476c1a5905cbd7bc19057e1e21bab8d24dc3e6379538ad77351728/pylint-4.2.0.tar.gz"
+  sha256 "6549f5534b6236aaa0848657a049b1a87cf95613f2bc7927aeb8301f744307d2"
   license "GPL-2.0-or-later"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "d5a9e5535f98f2135ecdfd347a4fca59ba7768cab7fe293223706a938782664e"
+    manifest_sha256 "fcaf6b0d75508be4464a52587c3c79362e756eb93a8d21693d6794c2d8ab4a58"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "52f508f3dc29fefbe84e2386d496218f328307cc5b43097a509179869f67e227"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "03ea32bbbe1c2bc37135342fb0d8f1e2fd7169d6d5cc187cbb4c27f61cdf3a02"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "03ea32bbbe1c2bc37135342fb0d8f1e2fd7169d6d5cc187cbb4c27f61cdf3a02"
   end
 
   depends_on "rust" => :build # for `isort`
   depends_on "python@3.15"
 
   resource "astroid" do
-    url "https://files.pythonhosted.org/packages/2d/87/5732fa68bf100a095cfcbd108f919220d995db99e1a7502b8119a869fd62/astroid-4.3.4.tar.gz"
-    sha256 "d515a105722b72098bbe82d430d65e635f742b6cbac3bdfaf8b7c188b87c5e39"
+    url "https://files.pythonhosted.org/packages/81/eb/733b277584a6b87059e42b97891eb34a5c347589cddd010636231ac6a5a4/astroid-4.4.1.tar.gz"
+    sha256 "952df3bf8027f232a88cbb723d76add49f3f1a6a6876052489154b835095c82b"
   end
 
   resource "dill" do
@@ -40,14 +45,16 @@ class Pylint < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d7/9a/8475be631fb33ca1466915e70fd594c42a4e84b512db650eaa14f90fe75d/platformdirs-4.14.5.tar.gz"
-    sha256 "32e9921db7385aa8169bee4fe9501923e5715ba9fb7ea3b9c69b0d8e0639f7a1"
+    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
+    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
   end
 
   resource "tomlkit" do
-    url "https://files.pythonhosted.org/packages/08/72/fc01563df95c189a9f65850096bdc205bc2fe37da6c740cd64afaf18d07e/tomlkit-0.15.2.tar.gz"
-    sha256 "83e32755ba1d20d9340bd069ee97e9f6232ba2346b63ffcba425de01f7e327a6"
+    url "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz"
+    sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

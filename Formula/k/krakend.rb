@@ -1,17 +1,18 @@
 class Krakend < Formula
   desc "Ultra-High performance API Gateway built in Go"
   homepage "https://www.krakend.io/"
-  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.4.tar.gz"
-  sha256 "6c91c6ed85092e32ff46d73a3aae6ab9b3823d511bc3eec33f6c260d77e8c8cc"
+  url "https://github.com/krakend/krakend-ce/archive/refs/tags/v3.0.7.tar.gz"
+  sha256 "6050d17af00c2c11207eeb7ab8bc430e9c82366144d055ee590b69327b11b3a4"
   license "Apache-2.0"
   head "https://github.com/krakend/krakend-ce.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c57d1d7ff4177f6df85fa217a5c13ba9580e4cb2121b8e75f476bcb076963d1c"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5babe04dc5e4d95e6c4de93453f3b41700b2d91093e9b88d23678d0d0fae2830"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bc367f620746c85de87ed31721bfac01e51cf80362652ec6c0e5c2c3e443882c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b8a383a42b37907d7982e8aef1405ce908da8acd3623494330f4dfa1e9aaa87b"
-    sha256 cellar: :any,                 x86_64_linux:      "9d3ddb6c2870fcf74c16c32d8ce1a843190bba118ea1eb166d9dd3ad57469f8e"
+    manifest_sha256 "1a70d41ad11a8ac575ae99cecc73dda47b82ed100c381f8c71d1a2cf7983ac13"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "45f088dbda77a4a22a261f9a16456c513f81bd8c8383dd08b8cb8f5129677252"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e0343940168bab3f577184f986c32ae8dabb4c199eb4e0ba5cd9b350d629cd5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "46c912577551e0da96de9d6de4113df839d0038ecb89b72599bcf5d238684a5f"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "32d6c30b055143c3f26496c39a5bb7942747487099a35d20be2a8148704e95b1"
+    sha256 cellar: :any,                 x86_64_linux:      "89e39f1aa76f7c24617663eea08791227becc6460c41e65d5c85ae04b3f874e0"
   end
 
   depends_on "go" => :build

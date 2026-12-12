@@ -9,6 +9,7 @@ class Pgcli < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "164d2bcf94c1deab6081d2f9d8c6c38bf4a16f3ed087163f5dc88bfb261e0dd7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e0a1e4963f8c8f87bf9ffb0ddfbbd9fa856650d77df38bc6132fdebdba7c3b15"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b15fcb4a3367e0b2aceeab086e5d3590f7af3d6064157be94f655f20c3c866ad"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f85c3033bab150e4b4112c74615aa7c7e84fddd88e7f459f0a2c4d78a3d0a78e"
@@ -79,13 +80,15 @@ class Pgcli < Formula
     sha256 "ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b"
   end
 
+  allow_network_access! :build
+
   def install
     venv = virtualenv_install_with_resources without: "psycopg"
 
     # Help `psycopg` find our `libpq`, which is keg-only so its attempt to use `pg_config --libdir` fails
     resource("psycopg").stage do
       inreplace "psycopg/pq/_pq_ctypes.py", "libname := find_libpq_full_path()",
-                                            "libname := '#{formula_opt_lib("libpq")/shared_library("libpq")}'"
+                                            "libname := '#{formula_opt_lib("libpq")}/#{shared_library("libpq")}'"
       venv.pip_install Pathname.pwd
     end
 

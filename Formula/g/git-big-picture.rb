@@ -9,6 +9,7 @@ class GitBigPicture < Formula
   head "https://github.com/git-big-picture/git-big-picture.git", branch: "main"
 
   bottle do
+    manifest_sha256 "72ac9313e8a706e567c5335aa1c862922c3747ec2b6cef18a5c07150bf5482be"
     sha256 cellar: :any_skip_relocation, all: "76b44e88e8497b78bfe5ea50e8f5059f0a09a0b96687d3fcdda268e727f76dd9"
   end
 

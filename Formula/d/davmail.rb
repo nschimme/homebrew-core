@@ -14,6 +14,7 @@ class Davmail < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
+    manifest_sha256 "cba09e954361acb46ab729d7a1c8491a462cc37c422b9508ebeb70d9f498a2f6"
     sha256 cellar: :any_skip_relocation, all: "c38ab83a35580e004cc1f5c7d30cfe89125a997bd0ed54057976e3bf342ae3b3"
   end
 
@@ -57,13 +58,14 @@ class Davmail < Formula
       davmail.smtpPort=#{smtp_port}
     EOS
 
-    spawn bin/"davmail", testpath/"davmail.properties"
-    sleep 10
+    with_test_process(bin/"davmail", testpath/"davmail.properties") do
+      sleep 10
 
-    system "nc", "-z", "localhost", caldav_port
-    system "nc", "-z", "localhost", imap_port
-    system "nc", "-z", "localhost", ldap_port
-    system "nc", "-z", "localhost", pop_port
-    system "nc", "-z", "localhost", smtp_port
+      system "nc", "-z", "localhost", caldav_port
+      system "nc", "-z", "localhost", imap_port
+      system "nc", "-z", "localhost", ldap_port
+      system "nc", "-z", "localhost", pop_port
+      system "nc", "-z", "localhost", smtp_port
+    end
   end
 end

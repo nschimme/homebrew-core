@@ -8,6 +8,7 @@ class SimpleTiles < Formula
   head "https://github.com/propublica/simple-tiles.git", branch: "master"
 
   bottle do
+    manifest_sha256 "4d838c8e1dfcd50e57b1dd4003c2c839d91344aaf7cde26072cd9936b93d5dde"
     sha256 cellar: :any,                 arm64_golden_gate: "67590eaf823116de987ad8832522a7bcb1bec26418363a9fed65b3cb3e64edce"
     sha256 cellar: :any,                 arm64_tahoe:       "edf9216d53cb586423cea902e868c01eed41bfc9af3950ca633d96b39bb080a1"
     sha256 cellar: :any,                 arm64_sequoia:     "9e7509c6008ad30c1ada39a3f2cae499811cb550812d139fce8e05113c694234"

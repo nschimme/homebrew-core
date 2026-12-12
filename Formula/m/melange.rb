@@ -1,8 +1,8 @@
 class Melange < Formula
   desc "Build APKs from source code"
   homepage "https://github.com/chainguard-dev/melange"
-  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.65.0.tar.gz"
-  sha256 "f7495ecfe060d9fd4ab3527086bf79030aae61d685985cddb5879682a7723a25"
+  url "https://github.com/chainguard-dev/melange/archive/refs/tags/v0.66.2.tar.gz"
+  sha256 "33d5720665bda13a5afd753e4a18ba78d1021924d15c6138a8c9a89326215170"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/melange.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Melange < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0cd0ad6cf8e688ffbbdca6daf059d00cee9f36f32302c44d621a589c318266d8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e9e72abc9b834e15465f53fb74acc7c291367dc868237fddd803158da7f2a19"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3d39870253a547f9a3dd9f75054148cf71c5d8dda55cec6e9c6c8bf6742a06c7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "4236a520723e428ff7fe661444fd189f0ca8cf1e0475fd4d223b06d43f7f83ae"
-    sha256 cellar: :any,                 x86_64_linux:      "5c3603e4f67efe767b4de14d6b9b771be1ae53d055b1baf6074b20b6ac43f806"
+    manifest_sha256 "6f2f91e54186f1daa19e68d8fe7d83499e31f04f037198d3ed1086b43c371da0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f899671aa7a0a9b648b81eba3481ed23fd5c1d5cf0e46a6159a151ee74d1ed44"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e750571968cc4c0920b84f1a20e09993497418092adca0c7802f879e18a9654e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4ce3b300aef78710158b022b1169075cdfc2c7045ca0cc187da2b1a807ebc051"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "690370342f32a27d931fc20d1deb9ecd8a567a3ca48644d9f22f530d2d028aac"
+    sha256 cellar: :any,                 x86_64_linux:      "4c9a365e58cd46b7fdf5bca34816b7b3e14825099ea2c858adda410bd3f425cb"
   end
 
   depends_on "go" => :build

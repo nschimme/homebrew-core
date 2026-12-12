@@ -1,8 +1,8 @@
 class Yorkie < Formula
   desc "Document store for collaborative applications"
   homepage "https://yorkie.dev/"
-  url "https://github.com/yorkie-team/yorkie/archive/refs/tags/v0.7.28.tar.gz"
-  sha256 "37f8d0945699786d34e2ee594c5b99b3fe3b63243354285fb29e0be08ae7dadb"
+  url "https://github.com/yorkie-team/yorkie/archive/refs/tags/v0.7.31.tar.gz"
+  sha256 "7a5e22161b319fd4df11720c88f8cf3844348a72996ed67761153e8f21c59373"
   license "Apache-2.0"
   head "https://github.com/yorkie-team/yorkie.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Yorkie < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "aba4e916cd50a006a2bcb4ab03abbc08fc1a7d45ae24a0e0188f651801c1ec2a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "66fd0014ab54ec1723804073f300c016a394141a3b6438e369187f7ce9fb75f5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a106e42a1b8b5f52e65c65b16e0b609dc1e5a618465ffdd5e71f576001c6e567"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e5a1134723cc841f015e6684c32d7d8e82765f004d10c51c20c56f572bdbc4dd"
-    sha256 cellar: :any,                 x86_64_linux:      "f7f736b5f53a901035db3b6a7aca7e877d452bb587bc36383176d8f205055a44"
+    manifest_sha256 "7b07fca6e5ead64a874e4c6c59a65b5abdc9c437a4ccdd1b4ce7bb88481ccdfe"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "dc9c6bfa739609dc1a28c0771f84df8ef3af2543021c8e4bbaf442b75025935e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9f80576ce1a4293eccff20624cd2c697954192f718312a11d730a69569fe3807"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e7edcf819e433087fb390b5315ffa2a8b7b64290e5480e74feb334c822f4ecb3"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "92964428ccf3edf05a3fd9e2eff3b9d3c5dee0fe2cdd06e023865985a536f14b"
+    sha256 cellar: :any,                 x86_64_linux:      "ede1e46bd014c24cf7a744ee78925e026b69db8da0396cdda162d5214cbdf1a0"
   end
 
   depends_on "go" => :build

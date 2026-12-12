@@ -1,8 +1,8 @@
 class MysqlAT97 < Formula
   desc "Open source relational database management system"
   homepage "https://github.com/mysql/mysql-server"
-  url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.tar.gz"
-  sha256 "9188eb1abec42b8ab8bb69948492f06258dd27e6aabd13e2d4c6197dbcde75b2"
+  url "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1.tar.gz"
+  sha256 "7f399c598797c6fc0de9a97cbd68008150396ab32cb27f8bcb9746217371237f"
   license "GPL-2.0-only" => { with: "Universal-FOSS-exception-1.0" }
   revision 1
 
@@ -13,11 +13,12 @@ class MysqlAT97 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "4baee9285088c59bc59812a620ca87918241d44876a63b8d07636f5d515cdcb1"
-    sha256 arm64_tahoe:       "d6a15c98a2d2640c85a4d05ae221394b84f85bd8e0f0f0eee2755900c42e8b83"
-    sha256 arm64_sequoia:     "a730de3637917b6d3a1e2fd5f9a719944b3a8d374f32ca62e72e7900cf6a169d"
-    sha256 arm64_linux:       "0a40fde08bee93cd33e51c3b34493d64b594ae05d2096116149e99f3592d5823"
-    sha256 x86_64_linux:      "d43ac2a550d0f37b7346b00fecb1495e8fe7e3c2350ffac0099cca11986fddef"
+    manifest_sha256 "4f9bb66adee083640856ecdd417c0e05f666ca1dbbb202ea6a62cb36c5fd78f1"
+    sha256 arm64_golden_gate: "5207856c58077f16893b3ebd9d9fa5758ddf7fba02dffc92f65fefa6731d8bd1"
+    sha256 arm64_tahoe:       "8bed673f2155857ad0183ce79842a8419caca58955727aec7dc973258124a6cf"
+    sha256 arm64_sequoia:     "8a4834f1fe1117fd8e8a02ab612daf3f23761c9ffc9dedc977a19f47ebd38d2e"
+    sha256 arm64_linux:       "f00ea5c7a8e7eb715a1daba7537399df0b5a4525f75173c847cacfd65ec379f3"
+    sha256 x86_64_linux:      "ea1006143c437ae470e642d73910d493156aff53aaad32ff94dccc92ffdcbc04"
   end
 
   keg_only :versioned_formula
@@ -77,10 +78,6 @@ class MysqlAT97 < Formula
     type :unofficial
   end
 
-  def icu4c = deps.map(&:name).find { |dep| dep.start_with?("icu4c@") }
-
-  def openssl = deps.map(&:name).find { |dep| dep.start_with?("openssl@") }
-
   def install
     # Remove bundled libraries other than explicitly allowed below.
     # `boost` and `rapidjson` must use bundled copy due to patches.
@@ -101,6 +98,8 @@ class MysqlAT97 < Formula
     # -DINSTALL_* are relative to `CMAKE_INSTALL_PREFIX` (`prefix`)
     # -DWITH_FIDO=system isn't set as feature isn't enabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     args = %W[
       -DCOMPILATION_COMMENT=Homebrew
       -DINSTALL_DOCDIR=share/doc/#{name}
@@ -112,8 +111,8 @@ class MysqlAT97 < Formula
       -DMYSQL_DATADIR=#{var}/mysql
       -DSYSCONFDIR=#{etc}
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix(openssl)}
-      -DWITH_ICU=#{formula_opt_prefix(icu4c)}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_EDITLINE=system
       -DWITH_LZ4=system
@@ -224,14 +223,12 @@ class MysqlAT97 < Formula
     ]
 
     system bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/mysql #{client_args.join(" ")} --execute='show databases;'")
       assert_match "information_schema", output
     ensure
       system bin/"mysqladmin", *client_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

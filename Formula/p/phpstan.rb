@@ -1,12 +1,13 @@
 class Phpstan < Formula
   desc "PHP Static Analysis Tool"
   homepage "https://phpstan.org/"
-  url "https://github.com/phpstan/phpstan/releases/download/2.3.6/phpstan.phar"
-  sha256 "bd5af896c8eb831e10873a4407c37ac33118dcd88de4ea77e13cd6e6702a41cc"
+  url "https://github.com/phpstan/phpstan/releases/download/2.4.0/phpstan.phar"
+  sha256 "1c11abdb3f030d51decea6c533be6d1f7145c672a06bb1213e466857c2a57b76"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "e3a5f1e49227a5ce34cfaf95460a778e5cfa94575e51c9e012429540e332e0b0"
+    manifest_sha256 "7de2ff307d8b5d13ba2dad679891fdc46570d28e62c89c6f60a4a6cc013d3920"
+    sha256 cellar: :any_skip_relocation, all: "6ec153b4376b64407f4d2d8ed266a5a19582f61eefa40f965e54d83a4afd35b1"
   end
 
   depends_on "php" => :test

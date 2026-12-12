@@ -1,8 +1,8 @@
 class Apko < Formula
   desc "Build OCI images from APK packages directly without Dockerfile"
   homepage "https://github.com/chainguard-dev/apko"
-  url "https://github.com/chainguard-dev/apko/archive/refs/tags/v1.5.1.tar.gz"
-  sha256 "6b493d2697fe0820950bb2701783b83e1c807b8967ea0ff32a081b281573cdf9"
+  url "https://github.com/chainguard-dev/apko/archive/refs/tags/v1.5.15.tar.gz"
+  sha256 "0e5c5d6753a131165e9bd0438e76e9a3658ae7eb744e2831324d3cea0d8d92fa"
   license "Apache-2.0"
   head "https://github.com/chainguard-dev/apko.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Apko < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "02f0b19a9286bf3d0e7bcda6ea2789fba6420496a14190cf1935a01774037808"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "55be9458c11f1dd86547a4652613bc0624be29efb5c8e9da7604f37cd05dd1e9"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "213dd4091c922af584589547e72c2639ec5af4d517fb1831b21004718af3885b"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bb7b1a39e4e6ad1bd186c0a84d4ac9bb745a914dc8f8f48c2a913a6c01f2c4a4"
-    sha256 cellar: :any,                 x86_64_linux:      "d8e85beaa155b2d62f0b66dca16376cf692a0f67de98ae81f2d27d7ba215e627"
+    manifest_sha256 "b31397ebefc39908898cfc0176a2efaea2e0fd654434d5c329396b39837990ed"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "18ace4914ada1e20c105a4c73081be619bb32a16f8c0641a7db59ed7a3c4d24d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9e3f59e822696c88db44c6a2ec0dab34f0b28b4bf91d1837bb57674eca3a6e8d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5cfdfbf82b2b09ef6176e7863318a99558d78edb92cf1249ce59fc60ba4f6e1e"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "2a54e78d90d34332c419a7d8b52513ea3456db178d0ac76449f47167bc94f123"
+    sha256 cellar: :any,                 x86_64_linux:      "6512be6776952fc19690f9d5aeb08e1039eed371e8dff1f1905d261438990e5d"
   end
 
   depends_on "go" => :build

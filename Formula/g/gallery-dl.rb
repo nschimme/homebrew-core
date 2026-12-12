@@ -3,17 +3,18 @@ class GalleryDl < Formula
 
   desc "Command-line downloader for image-hosting site galleries and collections"
   homepage "https://codeberg.org/mikf/gallery-dl"
-  url "https://files.pythonhosted.org/packages/6c/ed/0499729ee864503256e3892843f990a5785160b05ad3510f62fd426648dc/gallery_dl-1.32.20.tar.gz"
-  sha256 "335792dc3af065dd70ec2908f28e46a5653ff66e35a447326be620e990d7c0f3"
+  url "https://files.pythonhosted.org/packages/e7/07/970c6fef0a3cd27957932d68eb86dffcd32367068d0de1d4cb5fa8865604/gallery_dl-1.32.22.tar.gz"
+  sha256 "4f5aa4ce08a192783bae93c97107faf93541a39b5780a979ea6a2e4793f4bc91"
   license "GPL-2.0-only"
   head "https://codeberg.org/mikf/gallery-dl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "366ade69161e29e1268f30e0d874607192f626941859db9731f9554dbbced241"
-    sha256 cellar: :any, arm64_tahoe:       "8a2e52fc23f74b2bef5319035b1c2660df52feac702f047128cece4cbc9f194a"
-    sha256 cellar: :any, arm64_sequoia:     "1282f78c3a4f600a8af0e78564a5ec6840669809369ee2919daaf2dcf18146eb"
-    sha256 cellar: :any, arm64_linux:       "b144cf45e2c75cce6b4fd3e80b4d65d54530cbc225da1904ab47272b39cb955a"
-    sha256 cellar: :any, x86_64_linux:      "a546c10e98fe861be804de640ae56ec43372ad56a24fda7e9a1ee81f4518a01a"
+    manifest_sha256 "50234b595d551412f1535805964342d3b753daa273ff6a7ce60caad17631d3a1"
+    sha256 cellar: :any, arm64_golden_gate: "adb0be1dc868ae8ad6ae336831ea69b40da3588bef24838f2d8304ee429fd429"
+    sha256 cellar: :any, arm64_tahoe:       "264702190929253d262298f333cebb8761951e5bff9ea28a4e5b11455fc0b2f0"
+    sha256 cellar: :any, arm64_sequoia:     "e3499d8fd794ec7a87d7501d14bdfa12a7421f48747edf83400ae9c082cb6fe8"
+    sha256 cellar: :any, arm64_linux:       "090823812ba8cf6a2a214555cb5db4d8b348a8caa7ec8a74ef59460ee4968f75"
+    sha256 cellar: :any, x86_64_linux:      "d9b4c09568a392f0203227253b106ce028a9777a4a67316bffb7314a32a96e5c"
   end
 
   depends_on "certifi" => :no_linkage
@@ -32,13 +33,13 @@ class GalleryDl < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "jeepney" do
@@ -72,8 +73,8 @@ class GalleryDl < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "requests" do

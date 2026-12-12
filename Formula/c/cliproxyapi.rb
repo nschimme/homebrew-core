@@ -1,8 +1,8 @@
 class Cliproxyapi < Formula
   desc "Wrap Gemini CLI, Codex, Claude Code, Qwen Code as an API service"
   homepage "https://github.com/router-for-me/CLIProxyAPI"
-  url "https://github.com/router-for-me/CLIProxyAPI/archive/refs/tags/v8.0.77.tar.gz"
-  sha256 "323327eb57d3ce1e8e7e2681bc333e511da3683566f11afe3264f1c4aa990761"
+  url "https://github.com/router-for-me/CLIProxyAPI/archive/refs/tags/v8.1.21.tar.gz"
+  sha256 "4533ec075c77d5c6e23fcdbb9146c619ee8bcf8c590fd74813b7c91f442c92fe"
   license "MIT"
   head "https://github.com/router-for-me/CLIProxyAPI.git", branch: "main"
 
@@ -13,11 +13,12 @@ class Cliproxyapi < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "e17f7588e43012b868615ba041da8488c0c9c41d9a8c20f8c4c119559daf4e4e"
-    sha256 arm64_tahoe:       "69e72051dab0b3036601f039ee3f07b7e3a71f9782ca8cefea9d2d97c4f3f96a"
-    sha256 arm64_sequoia:     "fe0b55b67f1949bed0894114ee4d647d083e5831aea16a9347a9dd79f8c65e37"
-    sha256 arm64_linux:       "25bb1d87fc28c99bc444e55daa6d11be57ffc511f80aec612eeee0bc5c3b416a"
-    sha256 x86_64_linux:      "80f995412db65728461ac93a70ff7b99591e08bf01775850000483dd50206e52"
+    manifest_sha256 "df4956c33cd2fdf4e3fbcad9c84d699dc4d06e01ac2fba8b85906a7f9036787d"
+    sha256 arm64_golden_gate: "fcddda71887f8944a093236a5a6689f5592377c02fbe0074b055767bb5eeba42"
+    sha256 arm64_tahoe:       "8b0f266591f0c6e66b07cfbbec75a6e6c63863b0ad2fc10a871ff1f2a59ab816"
+    sha256 arm64_sequoia:     "c04df5b9de6131e36530e63b498b75e12a17a65bd0dcf4b211790bcea3279eb9"
+    sha256 arm64_linux:       "a42aaee1415a7c0cd267e1e37532ec444705aab67031c59049ce2c2ff63289ff"
+    sha256 x86_64_linux:      "c65bb6da12a366a64836712555d7dbcf09ef6e59870fc87372a0bbeb35f919ff"
   end
 
   depends_on "go" => :build
@@ -34,7 +35,7 @@ class Cliproxyapi < Formula
       -X main.Version=#{version}
       -X main.Commit=#{tap.user}
       -X main.BuildDate=#{time.iso8601}
-      -X main.DefaultConfigPath=#{etc/"cliproxyapi.conf"}
+      -X main.DefaultConfigPath=#{etc}/cliproxyapi.conf
     ]
 
     system "go", "build", *std_go_args(ldflags:), "cmd/server/main.go"

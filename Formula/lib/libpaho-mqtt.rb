@@ -8,6 +8,7 @@ class LibpahoMqtt < Formula
   compatibility_version 1
 
   bottle do
+    manifest_sha256 "809c3bb3dd030ab481bf5ba5207760ac5b3282d721d558f2c2c63fd90ddcd282"
     sha256 cellar: :any, arm64_golden_gate: "07546812ea899bd199fa038cfbf8c25135b66e222f9abe11435e4f9c3d82c629"
     sha256 cellar: :any, arm64_tahoe:       "a6696485cf5500d5304600d65498656d5c6a4850f1389585fe2f616a636bbee9"
     sha256 cellar: :any, arm64_sequoia:     "5a298cd63176a48ce31d8db4f7d37e9e56e1501c09a41135a85fa98528388c32"

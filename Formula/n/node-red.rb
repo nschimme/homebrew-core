@@ -6,6 +6,7 @@ class NodeRed < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "fae0dd5b52ee1e1f1549ee60dcea72d072356b2db58cd8e396b66db1d621cb80"
     sha256 cellar: :any,                 arm64_golden_gate: "8ce7c6b03c511ae21e0036037d1bdfcb815bc10c0a1d419ec7ff5e903a8da538"
     sha256 cellar: :any,                 arm64_tahoe:       "8ce7c6b03c511ae21e0036037d1bdfcb815bc10c0a1d419ec7ff5e903a8da538"
     sha256 cellar: :any,                 arm64_sequoia:     "8ce7c6b03c511ae21e0036037d1bdfcb815bc10c0a1d419ec7ff5e903a8da538"
@@ -14,6 +15,8 @@ class NodeRed < Formula
   end
 
   depends_on "node"
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args
@@ -31,17 +34,10 @@ class NodeRed < Formula
     assert_match version.to_s, shell_output("#{bin}/node-red --version")
 
     port = free_port
-    pid = fork do
-      system bin/"node-red", "--userDir", testpath, "--port", port
-    end
-
-    begin
+    with_test_process(bin/"node-red", "--userDir", testpath, "--port", port.to_s) do
       sleep 5
       output = shell_output("curl -s http://localhost:#{port}").strip
       assert_match "<title>Node-RED</title>", output
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

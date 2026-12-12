@@ -1,16 +1,17 @@
 class PiCodingAgent < Formula
   desc "AI agent toolkit"
   homepage "https://pi.dev/"
-  url "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.5.2.tgz"
-  sha256 "691bde186273b457d9d1c41d0fd47b57853b5e85ded1add1a1f6b78e66c261f4"
+  url "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.9.1.tgz"
+  sha256 "35f8dcc9b9b33cdde3411fa2ce8068a9914217a3445a5fbb33d825e68e4f3aa4"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ad68468fc268c6f97637b495fc408434a59a6e21fdc59acde6177f7945ea5e2e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ad68468fc268c6f97637b495fc408434a59a6e21fdc59acde6177f7945ea5e2e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad68468fc268c6f97637b495fc408434a59a6e21fdc59acde6177f7945ea5e2e"
-    sha256 cellar: :any,                 arm64_linux:       "0fc95fc3050cc015ff424a98658bb032231fc9dc4a09de401f289f84282e53cb"
-    sha256 cellar: :any,                 x86_64_linux:      "ef032ce971162ba59dfed7b761f9608947a97c85877b718e3314d50e2e595a79"
+    manifest_sha256 "591174c810f71270dd1a7facd9feca4af2d476f752fe10fa77579f217d29f5ba"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e398d52b18edd2602a4151f48b93fc3deeae1269589b5e3ab94d16c426a1c148"
+    sha256 cellar: :any,                 arm64_linux:       "6b54094b10e45729506f9ef423161e3d4c89f12b070339dfe4816ba927543fa0"
+    sha256 cellar: :any,                 x86_64_linux:      "26ced2e2292df60364fbc25e2c517a92204a7ecd08caed6532b3aa69dfea30f3"
   end
 
   depends_on "node"
@@ -18,6 +19,8 @@ class PiCodingAgent < Formula
   on_linux do
     depends_on "libxcb"
   end
+
+  allow_network_access! [:build, :test]
 
   def install
     system "npm", "install", *std_npm_args

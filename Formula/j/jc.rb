@@ -3,12 +3,13 @@ class Jc < Formula
 
   desc "Serializes the output of command-line tools to structured JSON output"
   homepage "https://github.com/kellyjonbrazil/jc"
-  url "https://files.pythonhosted.org/packages/d6/6b/001e082ba68c5ba0a604a6664afb66a1302539da0fdb7862f5d7a9ff0902/jc-1.26.2.tar.gz"
-  sha256 "6e57c302ce55d5862c1f7be1c2ba2baa630bea1ba690f6bb82a8c7e734b70fc1"
+  url "https://files.pythonhosted.org/packages/6a/df/91be8b7fd6b3aa4d178680b7863e6562d544f93c30395db4212901fd0472/jc-1.26.3.tar.gz"
+  sha256 "19fcfa9c3d7ad4261bf9dd4accb4a1038c82902efe2463723fd2a3f163ce1ae9"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "77e9fc9841bb12d5289f4112308848f0bd88c3c7d360b8fd7729eeb56b264e8d"
+    manifest_sha256 "953e2a92a364efbc1e13b56be0f7ba655fa165511294646dbc50a52c58578041"
+    sha256 cellar: :any_skip_relocation, all: "565dd88a98c0333036935935dfa83ac0ebd8bbea63cb0501ca6b80b7cf0982b2"
   end
 
   depends_on "libyaml"
@@ -28,6 +29,8 @@ class Jc < Formula
     url "https://files.pythonhosted.org/packages/19/70/80f3b7c10d2630aa66414bf23d210386700aa390547278c789afa994fd7e/xmltodict-1.0.4.tar.gz"
     sha256 "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

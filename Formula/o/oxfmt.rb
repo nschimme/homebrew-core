@@ -1,16 +1,17 @@
 class Oxfmt < Formula
   desc "High-performance formatting tool for JavaScript and TypeScript"
   homepage "https://oxc.rs/"
-  url "https://registry.npmjs.org/oxfmt/-/oxfmt-0.79.0.tgz"
-  sha256 "6298c21d0461876b41dca405cf96a6006a4d8170d3df3c6f4a3801fef46a424b"
+  url "https://registry.npmjs.org/oxfmt/-/oxfmt-0.82.0.tgz"
+  sha256 "234d4dc46ae015087d69b84e66ade0a0559ad1810b2198b569968b22a0bc6f5d"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "4084e2eaecf491bc10077ced5cf5a72b0b46d75d8459a27116582ed46a362930"
-    sha256 cellar: :any,                 arm64_tahoe:       "4084e2eaecf491bc10077ced5cf5a72b0b46d75d8459a27116582ed46a362930"
-    sha256 cellar: :any,                 arm64_sequoia:     "4084e2eaecf491bc10077ced5cf5a72b0b46d75d8459a27116582ed46a362930"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "24e0ae6f31a4e78f2042a274a25a69c5bede21ec0988f713b1e30cb35e9b3e2a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "d2e18905355c26c6ad9fee03d621621e96723ba5dd629d0cf1415f6b491c54a9"
+    manifest_sha256 "107ca22fd8dd038cc304a93ea119d83db709ffa84de4bc56fa7d438b66dd8135"
+    sha256 cellar: :any,                 arm64_golden_gate: "54771b7134ce1626c5dcb05697642eccee9f490d417f8566900b3c6879dd6b80"
+    sha256 cellar: :any,                 arm64_tahoe:       "54771b7134ce1626c5dcb05697642eccee9f490d417f8566900b3c6879dd6b80"
+    sha256 cellar: :any,                 arm64_sequoia:     "54771b7134ce1626c5dcb05697642eccee9f490d417f8566900b3c6879dd6b80"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "c15a0e80d58dfb323f6e9b2f46d147734f2ee454e1fed34dd641c8240b218730"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "9975c81a2cdb651857685d9d1989d4fd7aa68c012389e82e8f01edae99e1deb2"
   end
 
   depends_on "node"

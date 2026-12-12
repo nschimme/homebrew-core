@@ -1,18 +1,19 @@
 class Supermodel < Formula
   desc "Sega Model 3 arcade emulator"
   homepage "https://github.com/trzy/Supermodel"
-  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261116-git-e9e07c1.tar.gz"
-  version "0.4-20261116-git-e9e07c1"
-  sha256 "6fbbc549a705d8707b3b4ba7b3be4b2f37e417f70e014eaa2bbdb676508a027c"
+  url "https://github.com/trzy/Supermodel/archive/refs/tags/v0.4-20261211-git-a1e8fba.tar.gz"
+  version "0.4-20261211-git-a1e8fba"
+  sha256 "d9e8aa1a8ea22634c27486ac18f02eecd2570dda53dd1d976c1ddbd686585655"
   license "GPL-3.0-or-later"
   head "https://github.com/trzy/Supermodel.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "e247a14dd74a7ce9d27ccf7c5d0088e11be8300cfc7811f7b1a3dc60311a7fc0"
-    sha256 cellar: :any, arm64_tahoe:       "1e7d55d63fec7998cedf4198d094ae5414c232e48c07ffd6d9c9a84e7cc3b7ac"
-    sha256 cellar: :any, arm64_sequoia:     "3076de0912cd3fb85f62d2dc989f558609a0ebc9d2cc762963e32084b1b3275c"
-    sha256 cellar: :any, arm64_linux:       "f430becd43cbc8c0b4c7150516b7ba0e5162d37b0dfc4995dcf2ee053cc27bb5"
-    sha256 cellar: :any, x86_64_linux:      "04c9bce37ecc875e25b2e795f3367ba253fa3ebb50bff1655e7e70520216c460"
+    manifest_sha256 "094cbc50e0e9798ebc22187a9ee22c67f8f7f94766a833a0b6a40ed0ead85f38"
+    sha256 cellar: :any, arm64_golden_gate: "7ac7b69876ec28a914b79301ba3ff4a523e74475fc5657a8427f34c39d024973"
+    sha256 cellar: :any, arm64_tahoe:       "de6ae6a96705be7c09dc2d02a292d6fa931885383336a44c76e1e3d4cebbea10"
+    sha256 cellar: :any, arm64_sequoia:     "17a62048d4c86ca6e872ae830734c7ca4bdcd676130198220fc53e6852f29b50"
+    sha256 cellar: :any, arm64_linux:       "dfc42ae800543f9b41b9581551681cafcaa4e07c17b315f3643a5ea5c48b07ea"
+    sha256 cellar: :any, x86_64_linux:      "fa8dbb464ea7f7df3d969c6c755407f8128beb1dd25ca0ce6af2a8e24dbe9d5e"
   end
 
   depends_on "sdl2-compat"

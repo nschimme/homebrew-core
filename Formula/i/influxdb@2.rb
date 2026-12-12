@@ -2,8 +2,8 @@ class InfluxdbAT2 < Formula
   desc "Time series, events, and metrics database"
   homepage "https://influxdata.com/time-series-platform/influxdb/"
   url "https://github.com/influxdata/influxdb.git",
-      tag:      "v2.10.1",
-      revision: "db5102ec64d5dd3dfa87208edb054eb0721c36c9"
+      tag:      "v2.10.3",
+      revision: "1f52cb7148ecb476e6b0a9f9969b14334cf99238"
   license "MIT"
   compatibility_version 1
 
@@ -13,11 +13,12 @@ class InfluxdbAT2 < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2b620cf9bfb13f290f8ce8e7e216cd329d13d61459eea4761f0073cba6814ae9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d3969660a56361c9604b855cdf99e52451cf60a0b11f7f01a62dcd7a45f14f81"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "019f7d311265e1a68a195ff702ff5c76f9d2d6eaf0cf93330dfba1599c1c1d0a"
-    sha256 cellar: :any,                 arm64_linux:       "d696ffbd6e1ec894c9d7130272d137b58ce58ab4c628ec78abd6e9127af747ec"
-    sha256 cellar: :any,                 x86_64_linux:      "5fe0c0f2f81c81acf9676288db3389b15677070ca667b4cb797acb7c0d7590bb"
+    manifest_sha256 "1048a7c0519a9588f028673909ffede6bd4b6bb78f62c8862c86049ea05955a6"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1431f1245cddf06f47ad3bc6ed865ef2008d844ae9202462da41afb96d85cbc6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "334fc486140240cb8176cb79c1b7876911b27eff28f5a84893b1ace04bf9fb82"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "07846a070ba4c6bbe686202da97a4ac63c6fa1e9280ae676e5f4c819386642a5"
+    sha256 cellar: :any,                 arm64_linux:       "493b7c1a42c9159cde375b5dc33ffbbef998faf6aab1efa48095551c8e3f95ff"
+    sha256 cellar: :any,                 x86_64_linux:      "8e5f028a311809384e9839f7525e3123ed521c61f66260e38a32df2066c555af"
   end
 
   keg_only :versioned_formula
@@ -125,20 +126,19 @@ class InfluxdbAT2 < Formula
     influx_host = "http://localhost:#{influxd_port}"
     ENV["INFLUX_HOST"] = influx_host
 
-    influxd = fork do
-      exec "#{bin}/influxd", "--bolt-path=#{testpath}/influxd.bolt",
-                             "--engine-path=#{testpath}/engine",
-                             "--http-bind-address=:#{influxd_port}",
-                             "--log-level=error"
-    end
-    sleep 30
+    args = %W[
+      --bolt-path=#{testpath}/influxd.bolt
+      --engine-path=#{testpath}/engine
+      --http-bind-address=:#{influxd_port}
+      --log-level=error
+    ]
+    with_test_process(bin/"influxd", *args) do
+      sleep 30
 
-    # Check that the server has properly bundled UI assets and serves them as HTML.
-    curl_output = shell_output("curl --silent --head #{influx_host}")
-    assert_match "200 OK", curl_output
-    assert_match "text/html", curl_output
-  ensure
-    Process.kill("TERM", influxd)
-    Process.wait influxd
+      # Check that the server has properly bundled UI assets and serves them as HTML.
+      curl_output = shell_output("curl --silent --head #{influx_host}")
+      assert_match "200 OK", curl_output
+      assert_match "text/html", curl_output
+    end
   end
 end

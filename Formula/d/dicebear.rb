@@ -1,17 +1,17 @@
 class Dicebear < Formula
   desc "CLI for DiceBear - An avatar library for designers and developers"
   homepage "https://www.dicebear.com"
-  url "https://registry.npmjs.org/dicebear/-/dicebear-10.7.0.tgz"
-  sha256 "9fef906a168742230b3a31e90bd0708a555a7a14d06c6ebd8d13e368d3336902"
+  url "https://registry.npmjs.org/dicebear/-/dicebear-11.2.0.tgz"
+  sha256 "4fc85afa9c0b25783e4a6e236ffb7c15abf72b1d03f893a81d9ebea432bf1ee7"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "b1621a2a0b1c585bc02e4a57c24b20987bfb25b23d0334dc1fca2bb5c4f9aef7"
-    sha256 cellar: :any, arm64_tahoe:       "d626552a199dc6136d4551f129b10dfd60308e56a800add1345d9b9a78467075"
-    sha256 cellar: :any, arm64_sequoia:     "f691b220e0fa1b105c8c7b1f41ac8877f45fc42b5c131f85a78ecf80db1b846f"
-    sha256 cellar: :any, arm64_sonoma:      "ebd67b893a2e6c084328e5f06014d3f515ddf6330712d551906e0d2316ed6790"
-    sha256 cellar: :any, arm64_linux:       "ee4992c3ea57a9787ccc927af2d9ec097c81092b06a0d186d4a4a45bfe8568fa"
-    sha256 cellar: :any, x86_64_linux:      "69e77077274a8b6c499cf39570568d8f5b3f95ad07ddaeb39ece407deaf1a16a"
+    manifest_sha256 "6ca399b7e8fbc81c4a7d9a2d22a778a9dd22015b4bc7348275046369d033cbb6"
+    sha256 cellar: :any, arm64_golden_gate: "5fd4eee47eba7232945c5201a72b2682e31e37bc367e841c9afe8def1820e378"
+    sha256 cellar: :any, arm64_tahoe:       "d1e420f339b620b5fe373a3be9b53b2d169d4bb7aee8b211fdb20156aaf66851"
+    sha256 cellar: :any, arm64_sequoia:     "1706dbe5fb5fc259aa9908f796136bf406e9cd57512f08ee13cfcac4a9d5b04e"
+    sha256 cellar: :any, arm64_linux:       "5657b91173fa024b657c69c04828aa2d7e9790022555011fdf3f7e5bc3a51cb2"
+    sha256 cellar: :any, x86_64_linux:      "7d87add58e623da652af8bd2aa17f335799010fb5afc999d90dd2c5958a5148e"
   end
 
   depends_on "pkgconf" => :build
@@ -28,12 +28,22 @@ class Dicebear < Formula
   resource "node-addon-api" do
     url "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz"
     sha256 "4cd65698541b19a33f798f1dc25c02c6ed1c9d7749b8824b1a1ccecdd197c8ea"
+
+    livecheck do
+      url :url
+    end
   end
 
   resource "node-gyp" do
-    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.0.2.tgz"
-    sha256 "1b1524d914331bd01312729e31a828192d53af84e113dacb6e36afabb6c21a6d"
+    url "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
+    sha256 "15663ca4944844139023390f057e86f1897d855959ea7e96f151d4873be8c71f"
+
+    livecheck do
+      url :url
+    end
   end
+
+  allow_network_access! :build
 
   def install
     ENV["SHARP_FORCE_GLOBAL_LIBVIPS"] = "1"
@@ -47,7 +57,7 @@ class Dicebear < Formula
   end
 
   test do
-    output = shell_output("#{bin}/dicebear avataaars")
+    output = shell_output("#{bin}/dicebear create avataaars --output avataaars-0.svg 2>&1")
     assert_match "Avataaars by Pablo Stanley", output
     assert_path_exists testpath/"avataaars-0.svg"
 

@@ -1,17 +1,18 @@
 class Packslip < Formula
   desc "Signed release manifest for vendor binaries"
   homepage "https://packslip.dev"
-  url "https://github.com/jdx/packslip/archive/refs/tags/v1.11.4.tar.gz"
-  sha256 "d3fab179e103435f5c2802d259d317e3cb5214339f4c6d17f04a1c50277a5843"
+  url "https://github.com/jdx/packslip/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "402f7ae5ee7ab2be0fb4f6aac424f768b99907d05e0e1a4a4b3f91fe0a9f2adc"
   license "MIT"
   head "https://github.com/jdx/packslip.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4a31e22da499b96237bc7cbed460642c8ee339a015fa03c2324a8e780debc755"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f4f13930fd266b4244b2b234d5a3809016e9c8a81b94b8d6711560a8cc64866d"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fe26a2b55f6fcb96c9f138409dd03f42f88bbd195cb3aa585278d582384028e9"
-    sha256 cellar: :any,                 arm64_linux:       "d4bdde997d7bab5b29cd784aba31d81a9440fa900825ecc332d33b9726b31ac9"
-    sha256 cellar: :any,                 x86_64_linux:      "1e7044050931795fd190300004827ffe46e7b4b587c1f9df6852e6a78fdcc6c2"
+    manifest_sha256 "700395b11afd51ff9baca87a73fcdc11ff61c7a569ac9e2f542e24755dec354e"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "94d11f53712f7ca9e169498ecc3d98c2efc1ca4b040289e453bc0515b9c2a2f1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0db5e884d5ea63d86705d2c03351e052dd3ba18a7d58b43e0ce5fc63e645e284"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "6c4889ac7d9be2e054664a15d0af12611c94aa16ed840827407b8bd9fea11c3a"
+    sha256 cellar: :any,                 arm64_linux:       "141df2212612d4e47f3adb17714d81fd388bd616de820d6ae256932b76de977c"
+    sha256 cellar: :any,                 x86_64_linux:      "b0a9ec196c90190f520869d47fd9a15dbef80c9a9fc30a4f29298683bbb1fea6"
   end
 
   depends_on "rust" => :build

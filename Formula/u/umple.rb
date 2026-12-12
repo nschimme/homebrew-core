@@ -14,10 +14,13 @@ class Umple < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
+    manifest_sha256 "b2312d6ccca78765f41139292a34061b5a2eacb50a9a121d16b145dd56713b63"
     sha256 cellar: :any_skip_relocation, all: "2125eee7a8f7d8a4c805d1acf2a2f0049c701c6af73b1a23f9bb7eba7278ef07"
   end
 
   depends_on "openjdk"
+
+  deny_network_access!
 
   def install
     filename = File.basename(stable.url)

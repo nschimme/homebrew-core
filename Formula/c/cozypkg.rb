@@ -1,8 +1,8 @@
 class Cozypkg < Formula
   desc "CLI for managing Cozystack packages"
   homepage "https://cozystack.io"
-  url "https://github.com/cozystack/cozystack/archive/refs/tags/v1.7.1.tar.gz"
-  sha256 "c0cfe16962c2501fa6db3e6f4b925ecbd28263f55679246be46167345d1b82a1"
+  url "https://github.com/cozystack/cozystack/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "a0ad82ccddb3d5c748b06e25b1267d755f04640c0412d813ee7b46b9aba826cd"
   license "Apache-2.0"
   head "https://github.com/cozystack/cozystack.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Cozypkg < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fdf6ddaa767d82d1600dd37c4deab60ebc42cd9916c7b0bce2dc172ef44f3888"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b52f764462c07864ce3fde538c065799e8b4994ede1f4532b5541dc360fa203f"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c0a0e494c5f528082e35bcb5df57fec56c362aad5c242f6bcb8ac0dd874e46e8"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "206e2f415054db4b1d33e04f841fa06bb11ce3f10a800521fe80eed2b08f61cb"
-    sha256 cellar: :any,                 x86_64_linux:      "9a68147e2bc92ce1cf88486e483c35c2c82cb632c910a6f05b68c62f1cdb11b2"
+    manifest_sha256 "5778ba3fb6f8149591288ef51f53f91e20a5c61eef8f47a866e57e7cabf741f0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7c89b36b40551f76a132ac0dabc08b6a2bfdcdfd56fa32126de0ca032e4e05fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ab206d405f7d8f0e40367aa02a33219a78f7d28448cf5734a23cae5f4455aa46"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "2b3a8ea89a48d85e17f0d3d8f2b89e420eae8a2ac210ffd61403725cefc7a86d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "f1005449dbe8302d0e4ebff8cb210ede9d6a1c6da29e68cf60d02e3f934bd274"
+    sha256 cellar: :any,                 x86_64_linux:      "ef662ec19592f261cb1910be2ceb028708cd596560be2eddf3dc8e9e786cd4ae"
   end
 
   depends_on "go" => :build

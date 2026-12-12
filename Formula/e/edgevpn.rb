@@ -1,25 +1,34 @@
 class Edgevpn < Formula
   desc "Immutable, decentralized, statically built p2p VPN"
   homepage "https://mudler.github.io/edgevpn"
-  url "https://github.com/mudler/edgevpn/archive/refs/tags/v0.37.0.tar.gz"
-  sha256 "2ef04fe40b523cbf5d241afa8e6782f35583b0f948751f51a667e6d7751cdbc9"
+  url "https://github.com/mudler/edgevpn/archive/refs/tags/v0.37.7.tar.gz"
+  sha256 "8ee1fafd679eacda4548492f3fd777cef88a524a4d87367b72c1893c7d3057e5"
   license "Apache-2.0"
   head "https://github.com/mudler/edgevpn.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f263d494ad08bd197f86fc89b47855caae6ec9213e4067eeede1ecc849726a25"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f263d494ad08bd197f86fc89b47855caae6ec9213e4067eeede1ecc849726a25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f263d494ad08bd197f86fc89b47855caae6ec9213e4067eeede1ecc849726a25"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "39ce6a49acc0dd5912e8d6abaf1cf627cf1e8f93c06b3c387eab688e2fd24c35"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "22f2297e6f09bfc798d1ef56b4a22f88b996fc208fe461302eb74e006604b82f"
+    manifest_sha256 "058d82fe2b8c7ada848a3ff5f231d90fc7e4d155533ea2bfd0d9d6967cc2ff0c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e428684d749ffd814faf6914f1d30b5d499cc5682527fadcfdb591fc5fa00fa"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4e428684d749ffd814faf6914f1d30b5d499cc5682527fadcfdb591fc5fa00fa"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4e428684d749ffd814faf6914f1d30b5d499cc5682527fadcfdb591fc5fa00fa"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "e531ebb5fe8d19e8e7cbac698624321d1ec045fe5b1d298ece7b038159812b04"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1d67eae11d5396680903ba43e7a7b677d7f4cc4f81801e52b3faafe9972bee87"
   end
 
   depends_on "go" => :build
   depends_on "node" => :build
 
-  def install
+  deny_network_access!
+
+  def fetch
     cd "api/react-ui" do
       system "npm", "ci"
+    end
+    system "go", "mod", "download"
+  end
+
+  def install
+    cd "api/react-ui" do
       system "npm", "run", "build"
     end
 

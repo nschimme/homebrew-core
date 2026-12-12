@@ -8,6 +8,7 @@ class OpenclIcdLoader < Formula
   head "https://github.com/KhronosGroup/OpenCL-ICD-Loader.git", branch: "main"
 
   bottle do
+    manifest_sha256 "982011b96980bf655e642b9f9400aedec41306adcbcdf0ffbccc74c1237435f0"
     sha256 cellar: :any, arm64_golden_gate: "eb8d9b99642022084963c094c4a89af7cd803156b74d115202d437be3833f98f"
     sha256 cellar: :any, arm64_tahoe:       "2d2a4ed934a51e67d4493ed4374899cd31364226da96ef2f3536617e3ef02c5e"
     sha256 cellar: :any, arm64_sequoia:     "ea1f4e95d01b5d33fea1cc5f684d0ec5665541b1f4516c9b757f748487bc0747"

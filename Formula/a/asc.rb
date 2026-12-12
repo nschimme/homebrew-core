@@ -1,17 +1,18 @@
 class Asc < Formula
   desc "Fast, lightweight CLI for App Store Connect"
   homepage "https://asccli.sh"
-  url "https://github.com/rorkai/App-Store-Connect-CLI/archive/refs/tags/7.0.0.tar.gz"
-  sha256 "5c268aa0f63dec40398c4a7c6bbbf0883fe39fc93e8f7f1df7a8dd63a0487515"
+  url "https://github.com/rorkai/App-Store-Connect-CLI/archive/refs/tags/7.17.0.tar.gz"
+  sha256 "5fa67015d67055fabc61d42508d982a4e6320edd1bb20e227dc878f7281478f5"
   license "MIT"
   head "https://github.com/rorkai/App-Store-Connect-CLI.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7bc78b7b9860c0291c818e26a780a2a21b5fa69f710e17d8f1381dc1c6dc4f19"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b820c898905781954d9be08d752843d3c9dbae169ed0f36e0530b50604050e58"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5ac9131f8b47d501686c8b2707f817ff9a218e6b47c56ab2ea82c273f6ea04c6"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "eac19739dd2a33b17fee8cdb8bb6d0267da349a6fe89ec18729310ff6e630360"
-    sha256 cellar: :any,                 x86_64_linux:      "3853b3acd7beed39300680b4fff5a61ffb828e75e30ed3d672c9a016843af82f"
+    manifest_sha256 "0386490f1cb118cf1d8cbd238d2ec5116d4f8b2518d66f330f3a093e675ee096"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e9cc194c7b35cab28c308d10cc20f8ccd9fae0ee1c5bc2a7c966c80a281414f9"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b79eef3b6016d25ba7e964924489d238b5a2bebca90a6a0505eb72ec942011de"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4594d51e4dd0dd3d640ea36cd7752c730a566746771a3e9f24a4905d0fbf15ac"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "a9362ce18b11d302b49a4cc8b0c4900aee6f6ce16e691bc4c29607acb1d021f4"
+    sha256 cellar: :any,                 x86_64_linux:      "2a533d867c6f6f4b33c795d4d1fc2e71f7870fa6a2eb813e2e1e8118f1193257"
   end
 
   depends_on "go" => :build

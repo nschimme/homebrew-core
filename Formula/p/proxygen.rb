@@ -1,10 +1,10 @@
 class Proxygen < Formula
   desc "Collection of C++ HTTP libraries"
-  homepage "https://github.com/facebook/proxygen"
-  url "https://github.com/facebook/proxygen/releases/download/v2026.10.26.00/proxygen-v2026.10.26.00.tar.gz"
-  sha256 "7ef529e479989833aa2d9dd1dcd073d3a12985d549c4a1daa1067da8234e8d64"
+  homepage "https://github.com/meta/proxygen"
+  url "https://github.com/meta/proxygen/releases/download/v2026.12.07.00/proxygen-v2026.12.07.00.tar.gz"
+  sha256 "b32307d04744fb16e348277adc753a0ec962ab0f2be1ff65902f4d0c2e4eccc1"
   license "BSD-3-Clause"
-  head "https://github.com/facebook/proxygen.git", branch: "main"
+  head "https://github.com/meta/proxygen.git", branch: "main"
 
   livecheck do
     url :stable
@@ -12,11 +12,12 @@ class Proxygen < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "c22519e43daae4dcd107d50557412c4f39af219e888afc0fb2d46c3d8fe923f9"
-    sha256 cellar: :any, arm64_tahoe:       "6b583b6df2a0d632ae402f8a4e3860cede7e21903ccdf7be62fd251cd66d1ed2"
-    sha256 cellar: :any, arm64_sequoia:     "f3716443df5ba9f8df940d9028b3c4b6aa202134335b8217d86ed2a3af030688"
-    sha256 cellar: :any, arm64_linux:       "22a04a1a66867e1086d2f5f3b46e6f4cd7aadf2a4e7cead3b49cde1965eaf23d"
-    sha256 cellar: :any, x86_64_linux:      "33a44dee6f03abce35455dd79847d9b138e053df2c26012433fd5073104b2570"
+    manifest_sha256 "2aeec0aa99d1fc7baf3a64c9479255c3c7f76524202f92324480b5f6c8fd34e1"
+    sha256 cellar: :any, arm64_golden_gate: "490b05f964be7b963fa23184b28853051ddb6fa5697cdc2195cd7fe0cb5e38c4"
+    sha256 cellar: :any, arm64_tahoe:       "ff35892be7b3ee7ba55d2df6bf6abfad7b18504526cba9aa21c6c7187675859e"
+    sha256 cellar: :any, arm64_sequoia:     "303b2e4abf420e0e9f7a7037b7bfd6ce63b60a9443d82fb7fabfc3d1f2be747d"
+    sha256 cellar: :any, arm64_linux:       "6c5311530ca4dc56f0c6a5b57aed03f15b514f9751ed42a6b3029b5a320250dc"
+    sha256 cellar: :any, x86_64_linux:      "37214822a9e737d50f4602efab048f1bd5b98deea0c22eb637a28a1cc0b7f5f6"
   end
 
   depends_on "boost" => :build
@@ -45,7 +46,7 @@ class Proxygen < Formula
 
   def install
     # FIXME: shared libraries are currently broken
-    # Issue ref: https://github.com/facebook/proxygen/issues/599
+    # Issue ref: https://github.com/meta/proxygen/issues/599
     args = ["-DBUILD_SHARED_LIBS=OFF", "-DCMAKE_INSTALL_RPATH=#{rpath}"]
     if OS.mac?
       args += [
@@ -61,10 +62,9 @@ class Proxygen < Formula
 
   test do
     port = free_port
-    pid = spawn(bin/"proxygen_echo", "--http_port", port.to_s)
-    sleep 30
-    system "curl", "-v", "http://localhost:#{port}"
-  ensure
-    Process.kill "TERM", pid
+    with_test_process(bin/"proxygen_echo", "--http_port", port.to_s) do
+      sleep 30
+      system "curl", "-v", "http://localhost:#{port}"
+    end
   end
 end

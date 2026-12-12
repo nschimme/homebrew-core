@@ -10,6 +10,7 @@ class PythonBuild < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "8822c60d33c3b20e4bbe50b927c2eda34e4a8c7a901567badb4fbef4abd075a8"
     sha256 cellar: :any_skip_relocation, all: "0ac645bc5be1f048b82a65949f134ef6f6af25d972fabcd51f0f487dbaeb7633"
   end
 

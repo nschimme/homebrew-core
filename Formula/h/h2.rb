@@ -9,6 +9,7 @@ class H2 < Formula
   no_autobump! because: :incompatible_version_format
 
   bottle do
+    manifest_sha256 "bf586c1c75891bacbb7a68445ca66a12d749257293c87495fdbc5b116892c27c"
     sha256 cellar: :any_skip_relocation, all: "c311538a50ec4b368318f006d38da2e05ebc07676cc48602afaff7e96563e52d"
   end
 

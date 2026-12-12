@@ -1,35 +1,19 @@
 class Minizinc < Formula
   desc "Medium-level constraint modeling language"
   homepage "https://www.minizinc.org/"
+  url "https://github.com/MiniZinc/libminizinc/archive/refs/tags/2.11.0.tar.gz"
+  sha256 "9c88aa270864d78c4f39437533796f5bf60bf71bec78f02685742b2c44aeba26"
   license "MPL-2.0"
   revision 2
   head "https://github.com/MiniZinc/libminizinc.git", branch: "develop"
 
-  stable do
-    url "https://github.com/MiniZinc/libminizinc/archive/refs/tags/2.10.1.tar.gz"
-    sha256 "089ea94698cea94ed8396be77559b82d828437a808f5e37d10bccc9f1d39dd33"
-
-    # Prerequisite for the C++14 backport.
-    patch do
-      url "https://github.com/MiniZinc/libminizinc/commit/7eeecc2edc019f554de80be62da9ba58c31b3eca.patch?full_index=1"
-      sha256 "51966edea574e3c985ee5b58c45e3d69199e6dafa8257a2865d8fe5c63d16d7e"
-      type :backport
-    end
-
-    # Build with C++14 for compatibility with Gecode 6.5.
-    patch do
-      url "https://github.com/MiniZinc/libminizinc/commit/ced572f764dd17973b5b3bcc14af647e8751a42d.patch?full_index=1"
-      sha256 "27d20337469464471773b63a468b58f9e7c4e7c6af204e3daca8d8bd2ad58938"
-      type :backport
-    end
-  end
-
   bottle do
-    sha256 arm64_golden_gate: "6f705d0126522da0ec58721180ed0f68a24b942b448eeae957dd36b5111e92bb"
-    sha256 arm64_tahoe:       "6f75738dc5376b2e3f33010d86a70a1f3c84cb99383f1781126305a582d98a9b"
-    sha256 arm64_sequoia:     "67f0139801803b015444ee08a3072dfb7be2e0a3ae3c46d46b79a5ca21453e54"
-    sha256 arm64_linux:       "350d2829790c1151f156b1aaeb42eeb2aea60401bf3273675772a90450d8ac93"
-    sha256 x86_64_linux:      "dba1ed869600dd8f0ae4b70e456e635f673c2f0faea2752f9400142b0be96b9e"
+    manifest_sha256 "2782aabc0c1cbb8f22e570f93fd833808452f94bde88844d06a2d2ddd94cd75e"
+    sha256 arm64_golden_gate: "c9155ddcf2785388c8b1cc0c8745cd0a30302bcf1edadb150c077fb50a0a0338"
+    sha256 arm64_tahoe:       "56f1c994aad11a86bfd28074b01b10deb5056ea068d14ac9ea1eb2cea5c5cf52"
+    sha256 arm64_sequoia:     "b4383b921937daa92cc8f41d713d6e7d78f945814ba4eda43de02024cb1e9e08"
+    sha256 arm64_linux:       "b93c40304cf34af62cbc3e51682eeabbab6140f3c53c1acf8d277ea33575a1e5"
+    sha256 x86_64_linux:      "8c1fb589dc4dc4333d557aadade11ace26cd6d6df05cec1e0e8974168a85c51f"
   end
 
   depends_on "cmake" => :build
@@ -41,10 +25,42 @@ class Minizinc < Formula
   depends_on "gecode"
   depends_on "osi"
 
+  resource "tree-sitter" do
+    url "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.26.12.tar.gz"
+    sha256 "428e2b182fe38eddc100d8bd851e47c96921a69281b66abafc25ba4b0aaeeeab"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/MiniZinc/libminizinc/#{LATEST_VERSION}/cmake/targets/libminizinc_parser.cmake"
+      regex(%r{tree-sitter/archive/refs/tags/v?(\d+(?:\.\d+)+)\.t}i)
+    end
+  end
+
+  resource "tree-feller" do
+    url "https://github.com/Dekker1/tree-feller/archive/refs/tags/v0.1.1.tar.gz"
+    sha256 "4a6b463da95ec6a9a1014732df6e77dabdb5e20c95cd9005107d1d4596e92cf9"
+
+    livecheck do
+      url "https://raw.githubusercontent.com/MiniZinc/libminizinc/#{LATEST_VERSION}/cmake/targets/libminizinc_parser.cmake"
+      regex(%r{tree-feller/archive/refs/tags/v?(\d+(?:\.\d+)+)\.t}i)
+    end
+  end
+
   deny_network_access!
 
   def install
-    system "cmake", "-S", ".", "-B", "build", *std_cmake_args
+    (buildpath/"tree-sitter").install resource("tree-sitter")
+    (buildpath/"tree-feller").install resource("tree-feller")
+
+    # Avoid overlinking to `qtbase` via Gecode's exported CMake targets
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
+
+    args = %W[
+      -DMZN_USE_MIMALLOC=OFF
+      -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+      -DFETCHCONTENT_SOURCE_DIR_TREE-SITTER=#{buildpath}/tree-sitter
+      -DFETCHCONTENT_SOURCE_DIR_TREE_FELLER=#{buildpath}/tree-feller
+    ]
+    system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end

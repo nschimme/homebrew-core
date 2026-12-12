@@ -13,6 +13,7 @@ class Certgraph < Formula
   end
 
   bottle do
+    manifest_sha256 "2f5fad7b45ed99f7bea91f422fb5f83b364d510bd52e8d1dd06c85f4f57b498b"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c15573064d15a0d1608b1ee9bd7766c28acc7852a62f5c9575202fce1d6ed0f7"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c15573064d15a0d1608b1ee9bd7766c28acc7852a62f5c9575202fce1d6ed0f7"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "c15573064d15a0d1608b1ee9bd7766c28acc7852a62f5c9575202fce1d6ed0f7"

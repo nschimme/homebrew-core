@@ -23,6 +23,7 @@ class Teleport < Formula
   end
 
   bottle do
+    manifest_sha256 "ca01a3f649fa2ccb2dd42fb6e8c313dfaec9759eebf5d78543aecd75889aa7dd"
     sha256 cellar: :any, arm64_golden_gate: "9cb4711e5240aa51cfc3ffa4519a0d274189085ea57f43174171b2ec02007f27"
     sha256 cellar: :any, arm64_tahoe:       "4bd92304878fcdd59275b244e0544e113a3f16a44760797bba102fe32f6cbe3a"
     sha256 cellar: :any, arm64_sequoia:     "b6d0795370e95947875a2f542358a971186aaf7ab745e3130b8091bdb8aebd40"
@@ -42,7 +43,6 @@ class Teleport < Formula
   depends_on "libfido2"
 
   conflicts_with "etsh", because: "both install `tsh` binaries"
-  conflicts_with "tctl", because: "both install `tctl` binaries"
 
   resource "wasm-bindgen" do
     url "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-0.2.122.crate"
@@ -62,17 +62,31 @@ class Teleport < Formula
     resolves "https://github.com/gravitational/teleport/pull/69975"
   end
 
+  allow_network_access! :test
+
+  def fetch
+    # Prevent pnpm from downloading another copy due to `packageManager` feature
+    (buildpath/"pnpm-workspace.yaml").append_lines <<~YAML
+      pmOnFail: ignore
+    YAML
+
+    system "pnpm", "with", "current", "install", "--frozen-lockfile", "--ignore-scripts"
+    system "go", "mod", "download"
+    system "go", "mod", "download", "-C", "build.assets/tooling"
+    system "cargo", "fetch", "--locked" # need all targets
+    system "cargo", "fetch", *std_cargo_fetch_args, "--manifest-path", "tool/fdpass-teleport/Cargo.toml"
+
+    resource("wasm-bindgen").stage do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
+
   def install
     # Workaround to avoid patchelf corruption when cgo is required
     if OS.linux? && Hardware::CPU.arm64?
       ENV["GO_EXTLINK_ENABLED"] = "1"
       ENV.append "GOFLAGS", "-buildmode=pie"
     end
-
-    # Prevent pnpm from downloading another copy due to `packageManager` feature
-    (buildpath/"pnpm-workspace.yaml").append_lines <<~YAML
-      managePackageManagerVersions: false
-    YAML
 
     resource("wasm-bindgen").stage do
       system "cargo", "install", *std_cargo_args(root: buildpath)

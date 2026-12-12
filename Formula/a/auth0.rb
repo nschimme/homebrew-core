@@ -1,17 +1,18 @@
 class Auth0 < Formula
   desc "Build, manage and test your Auth0 integrations from the command-line"
   homepage "https://auth0.github.io/auth0-cli"
-  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.39.0.tar.gz"
-  sha256 "be98893dc831faaf0fb8772f92183d9e2a4d980b7eec6b2de72d1a5e4770f31a"
+  url "https://github.com/auth0/auth0-cli/archive/refs/tags/v1.41.0.tar.gz"
+  sha256 "40cd6fdd7008bac1b2987cd126513f976b8a51edcf3a24d09be32dd263e81ead"
   license "MIT"
   head "https://github.com/auth0/auth0-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a2e168b06068abe8902d68a6bb3d87f920d4d71b10ff921cd010c575731ba91a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a2e168b06068abe8902d68a6bb3d87f920d4d71b10ff921cd010c575731ba91a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a2e168b06068abe8902d68a6bb3d87f920d4d71b10ff921cd010c575731ba91a"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "b23d55862d934f5a5cb720f4454c83840b8c33fac6996f0fffb55ebee3b76597"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "497d2bf9659cd2e9ce882ce99352619e8f4ddf1e8498765da8a9258d03521dfa"
+    manifest_sha256 "e2908db2563af97467355c2dd0e16ac61dbc4d53f6a4ec27e2040ac8a7d7173a"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eeb3050a8fab3d57696019456216a4c241555c804ba36afdd53a3f3c7ca96277"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "982da6ceb93177907d1f9019bcdc95316f0449f6fe75da2b9b27f4965c97725b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5162f5b63d27a0c02a26747a8291a6e6d7fc76ad9a46962fb3bc916eab7ae9e3"
   end
 
   depends_on "go" => :build

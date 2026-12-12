@@ -7,6 +7,7 @@ class GoCamo < Formula
   head "https://github.com/cactus/go-camo.git", branch: "master"
 
   bottle do
+    manifest_sha256 "e576340fe8edbb2ee78427c146001346d6720fe3de31385038ff6b644585128a"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "58a649464b802dac0e5c4050fe81711b62615a9544768cd05dba663def3f312f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "5ffc650849bbf9725325b120fc17da6dd6d45cc3ab55af252575c23bbe34288f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eabaadbe864707dd5c80d4db8f23436bb8fe5d6ae56ae27adb3c49008080fff7"
@@ -34,9 +35,10 @@ class GoCamo < Formula
     assert_match version.to_s, shell_output("#{bin}/url-tool --version")
 
     port = free_port
-    spawn bin/"go-camo", "--key", "somekey", "--listen", "127.0.0.1:#{port}", "--metrics"
-    sleep 1
-    assert_match "200 OK", shell_output("curl -sI http://localhost:#{port}/metrics")
+    with_test_process(bin/"go-camo", "--key", "somekey", "--listen", "127.0.0.1:#{port}", "--metrics") do
+      sleep 1
+      assert_match "200 OK", shell_output("curl -sI http://localhost:#{port}/metrics")
+    end
 
     url = "https://golang.org/doc/gopher/frontpage.png"
     encoded = shell_output("#{bin}/url-tool -k 'test' encode -p 'https://img.example.org' '#{url}'").chomp

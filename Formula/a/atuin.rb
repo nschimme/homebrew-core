@@ -1,17 +1,18 @@
 class Atuin < Formula
   desc "Improved shell history for zsh, bash, fish and nushell"
   homepage "https://atuin.sh/"
-  url "https://github.com/atuinsh/atuin/releases/download/v18.24.8/source.tar.gz"
-  sha256 "2dda9f81e1b42c4f7107aeb7dc8d957f55b43d4b104db73d05caa72a0a675c71"
+  url "https://github.com/atuinsh/atuin/releases/download/v18.28.0/source.tar.gz"
+  sha256 "9201f05bc30f50f63600d45eb745809b078a04d1b162bcc5145391d40b01d00e"
   license "MIT"
   head "https://github.com/atuinsh/atuin.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f515113ffd35bcd9c523f7b459e58b57889bcff457f4adfb84b6c40ba797cec5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "83ba4fc19ee86f0fb84bd3bc0ff2fe4b90a2f06724cbecb2d6dca58a529aa97e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "308df06e6411b91b8fc25d0f25b1e8f50246aaad2ad58a731809f723c972921d"
-    sha256 cellar: :any,                 arm64_linux:       "a3e6a0ca04e07e0fcca16a37886683fd0df725e7eb3376008a3b2389ef296087"
-    sha256 cellar: :any,                 x86_64_linux:      "ee22b934d25387f79c46f72aa933e96a49b78a434a0a1b6207ee04948129a635"
+    manifest_sha256 "3d58696bf561a317587a438d2a2d32ac6fa232e21eb7512ba9671b8488e9d4f3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "e48e82360a6f45fe871638417c4d7ffad2bee45e02ade5e2ba3e40df95d39156"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7bba88a3be61dc661558d200c87676b024d5b5debefd9e23be4518c98d3ba640"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "401a8793a66264cf21c0c4de8bcff9d62d13a76321239a79bbfb09c53ecd6b05"
+    sha256 cellar: :any,                 arm64_linux:       "611c04251ec3e679f897f5374de866a02e1fa2467e3c3ab59db4e41c9518c6fd"
+    sha256 cellar: :any,                 x86_64_linux:      "add11879588491f3e5439c8f43b8e81a76728ec73443d2b106551a02457406eb"
   end
 
   depends_on "pkgconf" => :build

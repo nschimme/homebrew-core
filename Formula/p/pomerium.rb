@@ -1,17 +1,18 @@
 class Pomerium < Formula
   desc "Identity and context-aware access proxy"
   homepage "https://www.pomerium.com"
-  url "https://github.com/pomerium/pomerium/archive/refs/tags/v0.34.1.tar.gz"
-  sha256 "edcde54671715fce9428c94bce98c55f204ed83e5206a002793501034e1d3938"
+  url "https://github.com/pomerium/pomerium/archive/refs/tags/v0.34.3.tar.gz"
+  sha256 "7b4e5638e7af90a5dd16c6814c324671fea98ba46775d9e4eca70f13856d2e5a"
   license "Apache-2.0"
   head "https://github.com/pomerium/pomerium.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "12b85a0d1f23c90a7cea389a0b0473fffbaac8eb3e4712bdfbf7e17cf948f10b"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "56e2dd0c9e3b32e9ceefab87b910dbabf242a3a672b958e278c4ebac4872f3d3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d1dd049c7d5eb0972e9f167611b35dcb3e3e459137d061fdc583e17f27ed8b2c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "dcd665cc03aecffceec64b594bb559f3f77f12def24bb28c4c20b7b5da214296"
-    sha256 cellar: :any,                 x86_64_linux:      "762bb1aec90bcd38170040abaf1923e2e8f4635b53552bbd5b465bb55fad3fa3"
+    manifest_sha256 "d3c019425a05ae17a1e415695327a5519976a267b3b034c3b2d4df9ea9a2f4f5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c7d026d6d55f656054b9482a8ec8c19ec4007708d4da7142ba1898bb5f814963"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3fb2c504f83dd039d0ae84074fd6f69be6a136ebc63f0fb46ac21772c690fd5a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b28c1d5c24e85a81c1b133f326f6689a07170c12e81af9d5c25b0415f28b2931"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b828626e4c561a2eaaf9a82018b44b6d153b4961f2705b041e3b001f4a0ec71"
+    sha256 cellar: :any,                 x86_64_linux:      "2e5996cfc4bce9a885aa4f5f6efe5e472bb8d04e0ebf2897b6990acc2c0de245"
   end
 
   depends_on "go" => :build
@@ -70,13 +71,11 @@ class Pomerium < Formula
             body: "plain text"
     YAML
 
-    pid = spawn bin/"pomerium", "--config", testpath/"config.yaml"
-    sleep 10
-    assert_match "OK", shell_output("curl -s http://127.0.0.1:#{port}/healthz")
-    assert_match "plain text", shell_output("curl -s http://127.0.0.1:#{port}")
-    assert_match version.to_s, shell_output("#{bin}/pomerium --version")
-  ensure
-    Process.kill("SIGINT", pid)
-    Process.wait(pid)
+    with_test_process(bin/"pomerium", "--config", testpath/"config.yaml", signal: "INT") do
+      sleep 10
+      assert_match "OK", shell_output("curl -s http://127.0.0.1:#{port}/healthz")
+      assert_match "plain text", shell_output("curl -s http://127.0.0.1:#{port}")
+      assert_match version.to_s, shell_output("#{bin}/pomerium --version")
+    end
   end
 end

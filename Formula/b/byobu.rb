@@ -11,6 +11,7 @@ class Byobu < Formula
   end
 
   bottle do
+    manifest_sha256 "e450a8989543611c33b6b094a79eb97702c3e2068694e57705ce2e648d8cae70"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cee1a38018295be3e68baa8e2397b8fa4d628cd62d8194b7a60217a1ffd6db41"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cee1a38018295be3e68baa8e2397b8fa4d628cd62d8194b7a60217a1ffd6db41"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cee1a38018295be3e68baa8e2397b8fa4d628cd62d8194b7a60217a1ffd6db41"

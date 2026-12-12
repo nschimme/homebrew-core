@@ -12,6 +12,7 @@ class EasyrpgPlayer < Formula
   end
 
   bottle do
+    manifest_sha256 "8ac54e835659bfe132e1c4049a89ff2a7cad099d4d7a4d57fe1f14856be5b2f9"
     sha256 cellar: :any, arm64_golden_gate: "ca5adeb71ccbb08cf59e019751b6e2db80d7dd39f044a3c745ebb1c623fd13d2"
     sha256 cellar: :any, arm64_tahoe:       "1423705f002f0f0e9a6a379ee7417e97c5481ed7f5f5f5bd00192862ab724df8"
     sha256 cellar: :any, arm64_sequoia:     "0f6427b16319fcfa99664fb8420ed44ae64177731d2deb853bf3a7357c3b3751"

@@ -1,18 +1,19 @@
 class Rtk < Formula
   desc "CLI proxy to minimize LLM token consumption"
   homepage "https://www.rtk-ai.app/"
-  url "https://github.com/rtk-ai/rtk/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "a0959b8749c9b7872b56c63515736ae0b9e460de06f502ac12ae2052f8f59a01"
+  url "https://github.com/rtk-ai/rtk/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "7274c2ba24075b7271c35e959027af6cb9ed36aecaf1ef6adba7ffdae5fe2f91"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/rtk-ai/rtk.git", branch: "develop"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "671d7d4c002897127eccd3319eede4770c4e4a08412e51427dea4d8ae0ac72fe"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3fe888fa8d785db74c53441a893f57c13f364bebd08244979a73994866aef430"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "19252fc1505a354c075586d064f016f85b20f865588dc3d09aef0f87c9884963"
-    sha256 cellar: :any,                 arm64_linux:       "ef6d10062877e8ccbfaca731553e7f371a2366a7687b1a3ee99ff22c294b133e"
-    sha256 cellar: :any,                 x86_64_linux:      "a984bbad45d05b22647969258ac212f81fba9ef02f9622c0d466efbb42c92353"
+    manifest_sha256 "75dc76618de135ddb1611d2f9901bcbe3d199c0f9584822262ee24f8efa236b4"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "89560e59dc5e3ed11a833cca5c2dbe96d13bf8e18f21bd7d649ae908367ec3bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3addee1a08ebfbc30cb8e458262e38f79426144b2dc344cc9982538193da704"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "aaeec490c7eb63b1d092bd13ecf65a37ba56ab95281b13a64a424d2bd0b46c06"
+    sha256 cellar: :any,                 arm64_linux:       "78cb38fbbf5b003313b5e36537d3d31f1a8dd7b1936649e080de3f7c6b081a32"
+    sha256 cellar: :any,                 x86_64_linux:      "ba739dc0e121811d425c42865797c65e44f8054b7a0718094f4dcc674700835c"
   end
 
   depends_on "rust" => :build

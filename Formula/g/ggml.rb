@@ -1,18 +1,19 @@
 class Ggml < Formula
   desc "Tensor library for machine learning"
   homepage "https://github.com/ggml-org/ggml"
-  url "https://github.com/ggml-org/ggml/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "27de4df871da091112a1e4ea0e13be70f364af5da666c1246fb26fde2b21fac0"
+  url "https://github.com/ggml-org/ggml/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "ed0e3f032e719572b14b420f4c01b16ac3cc38e8164c2ed4e0f7ea126102db42"
   license "MIT"
   compatibility_version 2
   head "https://github.com/ggml-org/ggml.git", branch: "master"
 
   bottle do
-    sha256 arm64_golden_gate: "515d53e9e61802d489003e8e3f8c7b2992f21158636db51da658b5f5d223e716"
-    sha256 arm64_tahoe:       "7a83cf78032779d43574ffb3a44d3cbeb065f349c471f957b4f54c457d58a695"
-    sha256 arm64_sequoia:     "d554c59c2a99d5b50010f7b4ba34dd0934b229768f24011975e8dff9bca7af3b"
-    sha256 arm64_linux:       "6cd1e8d161e25b61ffd763e7d5b5e764049a299a1d40abbbd9ddd5c3a168bdef"
-    sha256 x86_64_linux:      "7b617ea0d553ad0ceb39e99a1105bde79948918999704bdbadd6b94f7589f5cc"
+    manifest_sha256 "37c2c2164efebb7a1ea37e1993dc620adc190006df82fb9c5cefa02dc8469a0a"
+    sha256 arm64_golden_gate: "afe6cc8b04668a1c6c7759032d24dcdc8f5785f59a38e7a234b43084aef922e9"
+    sha256 arm64_tahoe:       "06c5e7ca52e3f5e56e61a43bf7c50c7991ff63a01964d968cd06094fe2dc3cac"
+    sha256 arm64_sequoia:     "8273dadb1c28d0033cd5ea418c51782a018ca4c792be3c04f142619239f1678b"
+    sha256 arm64_linux:       "23d0ee28edda5e8d92e7a12de35909437a9d3975097c319574e3f5370193d8b4"
+    sha256 x86_64_linux:      "af6ec776b22ebdeced913e725e4d841779f4c99973ee1d3bd0deab54f4def5cf"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -41,8 +42,8 @@ class Ggml < Formula
 
   # Lengthy test so not worth installing. Shorter examples/tests haven't been ported to new DL backend
   resource "test-backend-ops.cpp", :test do
-    url "https://raw.githubusercontent.com/ggml-org/ggml/refs/tags/v1.0.0/tests/test-backend-ops.cpp"
-    sha256 "3c0e33da6840231d862ded923457acd45feabadcfef3773d3db49c2054dd34e6"
+    url "https://raw.githubusercontent.com/ggml-org/ggml/refs/tags/v1.2.0/tests/test-backend-ops.cpp"
+    sha256 "70372c64cc630f60c0edde15b2ebae11aed61a75128977456ce5d9a135f04149"
 
     livecheck do
       formula :parent

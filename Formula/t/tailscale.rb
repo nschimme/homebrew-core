@@ -2,8 +2,8 @@ class Tailscale < Formula
   desc "Easiest, most secure way to use WireGuard and 2FA"
   homepage "https://tailscale.com"
   url "https://github.com/tailscale/tailscale.git",
-      tag:      "v1.104.7",
-      revision: "cbc74fe48ef1b1649f69a4d9a602319427e25102"
+      tag:      "v1.106.5",
+      revision: "9427c4b5d01e9f0374794cfa58dd3afd987f617a"
   license "BSD-3-Clause"
 
   livecheck do
@@ -13,11 +13,12 @@ class Tailscale < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9474decfa9812ca996b0183c7ad77e218cdecafbd6a03e8d7458d1519145e6fd"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cab30e65f83a47aaea0ece351b925eefa065b8ad40c56e858c9eef89d98c240e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "72f51a3524200b18fbb593d10a8e11a69a63c6d773cff241204b4c32c0e8e214"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "bd61abfe4abdb1cdd8d223188063817618c8c5ba24e7e79f86bc86c1979abde8"
-    sha256 cellar: :any,                 x86_64_linux:      "a4c3285cd0265ee40eec032c715c7931ea5e734e677c2e3ce070c5d4aae45c31"
+    manifest_sha256 "1fdd762e505493d409cf296cae7276e86079e23b18bfb02ba9231fc2b1aab0d3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d66d6c5251382e7444ff5d9bb21538742211b31e103c710cc8cd1058a5185217"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d983d743174cc972405b71d996ac90ad9d109c0c37c7fed8afb89be90162b512"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "945fd394e7ffc0196339e0c5571cc814b5fd6be4a2df1a2063fa22042f2d24b4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fb722d90e539861a3e0dc3a21f8f5806e9038b4fda725a1fdcedfff1b8041a75"
+    sha256 cellar: :any,                 x86_64_linux:      "617a77ebd1ad9029a64eeb9bad6327a85dc84e1d681913b319b4d6f82ff6ed44"
   end
 
   depends_on "go" => :build
@@ -31,10 +32,13 @@ class Tailscale < Formula
 
   def install
     vars = Utils.safe_popen_read("./build_dist.sh", "shellvars")
+    long_version = vars.match(/VERSION_LONG="(.*)"/)[1]
+    short_version = vars.match(/VERSION_SHORT="(.*)"/)[1]
+    git_hash = vars.match(/VERSION_GIT_HASH="(.*)"/)[1]
     ldflags = %W[
-      -X tailscale.com/version.longStamp=#{vars.match(/VERSION_LONG="(.*)"/)[1]}
-      -X tailscale.com/version.shortStamp=#{vars.match(/VERSION_SHORT="(.*)"/)[1]}
-      -X tailscale.com/version.gitCommitStamp=#{vars.match(/VERSION_GIT_HASH="(.*)"/)[1]}
+      -X tailscale.com/version.longStamp=#{long_version}
+      -X tailscale.com/version.shortStamp=#{short_version}
+      -X tailscale.com/version.gitCommitStamp=#{git_hash}
     ]
     system "go", "build", *std_go_args(ldflags:), "./cmd/tailscale"
     system "go", "build", *std_go_args(ldflags:, output: bin/"tailscaled"), "./cmd/tailscaled"

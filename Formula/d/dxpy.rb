@@ -3,17 +3,18 @@ class Dxpy < Formula
 
   desc "DNAnexus toolkit utilities and platform API bindings for Python"
   homepage "https://github.com/dnanexus/dx-toolkit"
-  url "https://files.pythonhosted.org/packages/2e/3b/481347ef444726c9dc6ad6e4b4b2faee795dae89b132a4e9daeb1865abd8/dxpy-0.419.0.tar.gz"
-  sha256 "977bd62ee56bebc9fbd875243613e42229742535f03876c1cbb048aaf4a5d673"
+  url "https://files.pythonhosted.org/packages/fb/7d/8527a62f74f2603954726ccb5c3c753a30e1fcdbe058e8bdb5801b28758e/dxpy-0.422.0.tar.gz"
+  sha256 "e1b2eb9cde134733fb9d3be84da3d92bc1a6b8214a8443f0cdd1c1aaa7c9e4e7"
   license "Apache-2.0"
-  revision 2
+  revision 1
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "38dadbb49f3f288b0fe8369202513de0fd81f01eaefc3541c96db95f5b0e1838"
-    sha256 cellar: :any, arm64_tahoe:       "5d133b9989507cb3a0d66c981e9f700566fa34cb95900354b94c29409947d4e8"
-    sha256 cellar: :any, arm64_sequoia:     "9402dde5873dc7b0cb59ff82311e7a142d6c762b349fb33c45d6de9dfc372ba2"
-    sha256 cellar: :any, arm64_linux:       "d0d55aaa37996a7e88a6ab9de8391514b0b18dd48201656f3bcab9eee5bddc1e"
-    sha256 cellar: :any, x86_64_linux:      "f26b7ffef85be90a74a24148ab2f783ee4e64d610ba45b1b57209c498d37f208"
+    manifest_sha256 "a6f34bb2556ac77f9930b471da3ca5131439db46ddea9a285e17b48ddbf9b518"
+    sha256 cellar: :any, arm64_golden_gate: "07e2b2c612a01a21351bac3aab41e72ec7322ab0344c199949da369ea64bcf45"
+    sha256 cellar: :any, arm64_tahoe:       "f0f8e7833002e43ad7b790defe14e7f229cbcbfcd6368bed09952add715beb3a"
+    sha256 cellar: :any, arm64_sequoia:     "af6d1aa8ee1bf87159e0c93cf4e6e50cd11389b1d03ff758be179030ba79a35a"
+    sha256 cellar: :any, arm64_linux:       "5b09eddac3c31c6acd99dfe800a67df37245ac409a96f5a9962d7d3af0e98d62"
+    sha256 cellar: :any, x86_64_linux:      "8f35ebe617662d40be456018d4b394d644041064cb032b9caa8607a2673b22a5"
   end
 
   depends_on "aws-c-auth"
@@ -34,8 +35,8 @@ class Dxpy < Formula
   pypi_packages exclude_packages: %w[cryptography certifi websocket-client]
 
   resource "argcomplete" do
-    url "https://files.pythonhosted.org/packages/87/6f/5a73f04007ca950701765949209f068da628bd11f9c2da287278ce91e0ee/argcomplete-3.7.2.tar.gz"
-    sha256 "aad8b69a0b9969edb62db0d1752354c0d50717b10e0cbb00e2a958381b9fc6b9"
+    url "https://files.pythonhosted.org/packages/19/0d/ca63f1b8b706c70590d0a4acc9c3c94ea8ed4dd9c83b4f7af195868abe76/argcomplete-3.8.0.tar.gz"
+    sha256 "0114d634013e11ac92cc329b3a7d886c3506e98ddc7bb23c99b1782aacc8b8bd"
   end
 
   resource "awscrt" do
@@ -64,15 +65,8 @@ class Dxpy < Formula
   end
 
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/53/0c/06f8b233b8fd13b9e5ee11424ef85419ba0d8ba0b3138bf360be2ff56953/urllib3-2.7.0.tar.gz"
-    sha256 "231e0ec3b63ceb14667c67be60f2f2c40a518cb38b03af60abc813da26505f4c"
-
-    # Backport fix for OpenSSL 4 until dxpy updates urllib3 pin to allow 2.8.0
-    patch do
-      url "https://github.com/urllib3/urllib3/commit/627636551e0e0159996b0f28dd21a60372cc5b10.patch?full_index=1"
-      sha256 "6e5f13b1b60313fbd8a70d0aab58f7c6a413f641ad6fa2e5a3539e3de68bbe27"
-      type :backport
-    end
+    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
   end
 
   # Issue ref: https://github.com/dnanexus/dx-toolkit/pull/1530
@@ -86,10 +80,6 @@ class Dxpy < Formula
   end
 
   def install
-    urllib3 = resource("urllib3")
-    odie "Remove urllib3 check as version is now >= 2.8.0!" if urllib3.version >= "2.8.0"
-    odie "Restore urllib3 patch!" if urllib3.patches.empty?
-
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBCRYPTO"] = "1"
     ENV["AWS_CRT_BUILD_USE_SYSTEM_LIBS"] = "1"
     # Avoid overlinking to aws-c-* indirect dependencies

@@ -6,6 +6,7 @@ class Lnk < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "eac1edcff1111161dd81be2661d299ce0323cd482bf96ff986b592e346b962cf"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "95c47bd9a1deee0b887b7c59d8b7b77b4f63787d57a8cb36f5d4c61d04a446e3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f6134fec36469699ab98492d4e906763b8c5bdd04de45a3aafaab9e95240f10a"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f6134fec36469699ab98492d4e906763b8c5bdd04de45a3aafaab9e95240f10a"

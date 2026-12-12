@@ -11,6 +11,7 @@ class Restview < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "baf778a1a166f25f89a699445088c44a65a3b983279416364cb38aa6fac40853"
     sha256 cellar: :any_skip_relocation, all: "1748f0fcbf60c7a1b82fd8ef7fbc89e336d4dfe198d03cacc5bb484f1d2540ed"
   end
 
@@ -41,6 +42,8 @@ class Restview < Formula
     sha256 "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
   end
 
+  allow_network_access! [:build, :test]
+
   def install
     virtualenv_install_with_resources
   end
@@ -58,14 +61,10 @@ class Restview < Formula
     RST
 
     port = free_port
-    pid = spawn bin/"restview", "--listen=#{port}", "--no-browser", "sample.rst"
-    begin
+    with_test_process(bin/"restview", "--listen=#{port}", "--no-browser", "sample.rst") do
       output = shell_output("curl --silent --retry 5 --retry-connrefused 127.0.0.1:#{port}")
       assert_match "<p>Here we have a numbered list</p>", output
       assert_match "<li>Four</li>", output
-    ensure
-      Process.kill("TERM", pid)
-      Process.wait(pid)
     end
   end
 end

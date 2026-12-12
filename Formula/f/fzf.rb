@@ -8,6 +8,7 @@ class Fzf < Formula
   head "https://github.com/junegunn/fzf.git", branch: "master"
 
   bottle do
+    manifest_sha256 "40079c5fd7075e1363b7a3d184dda35820c6b0e39f8b84ba57e5baa3003c84a3"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1e342bee4a3cab8045bb510dc5b4474b58a5a73eb7e1657e3caba200b3f3b5d3"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "1e342bee4a3cab8045bb510dc5b4474b58a5a73eb7e1657e3caba200b3f3b5d3"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1e342bee4a3cab8045bb510dc5b4474b58a5a73eb7e1657e3caba200b3f3b5d3"

@@ -12,6 +12,7 @@ class Taoup < Formula
   end
 
   bottle do
+    manifest_sha256 "9521ff1b82f534d0cbfd34d2838689a0aba1e10d1c7d914b43b4b59d89e67ddd"
     sha256 cellar: :any_skip_relocation, all: "4b77515d2f39a289e75887ad37d90282f02e424c936767c9eafa146bfea836af"
   end
 

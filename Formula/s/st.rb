@@ -14,6 +14,7 @@ class St < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "eb471e3228edf6d1ef9dfe291a4de78f7649fbac8f7278269fe5e9ab3ddb9ebf"
     sha256 cellar: :any_skip_relocation, all: "dea11b6d608a0978854f5f19a0d6941086f6b970c5919dd268a003c8ef4d2181"
   end
 

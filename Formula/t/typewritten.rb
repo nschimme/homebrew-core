@@ -7,6 +7,7 @@ class Typewritten < Formula
   head "https://github.com/reobin/typewritten.git", branch: "main"
 
   bottle do
+    manifest_sha256 "d59fc038cc504b2045b1340d61724511c0b3173c0fcf7dce3207befb9bc19654"
     sha256 cellar: :any_skip_relocation, all: "8a6b8fe7ec007b83306cbb94c0d4fed1f6a39fb4f3f053cce9420e4ddbca6137"
   end
 

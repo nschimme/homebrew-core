@@ -1,8 +1,8 @@
 class Infracost < Formula
   desc "Cost estimates for Terraform, Terragrunt, and CloudFormation"
   homepage "https://www.infracost.io/docs/"
-  url "https://github.com/infracost/cli/archive/refs/tags/v2.19.1.tar.gz"
-  sha256 "922b4e01f59e23eca8679a88bd85c9317b60777fe3f8f0199ffcd58eaeac320a"
+  url "https://github.com/infracost/cli/archive/refs/tags/v2.24.0.tar.gz"
+  sha256 "878f6e17398756f2292827a48bbfdf7eefd6b631c8bb7fc2ab2c370a13ca7864"
   license "Apache-2.0"
   head "https://github.com/infracost/cli.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Infracost < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cd9729aa76d34adefb60b0b94829103e3e95610508de5a22744746439b62a859"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "cd9729aa76d34adefb60b0b94829103e3e95610508de5a22744746439b62a859"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "cd9729aa76d34adefb60b0b94829103e3e95610508de5a22744746439b62a859"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "d74553805a0ea89d37030c4e5d9f9c3a5a12ec2f6a07c4a43d4d505d48add4ea"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "5cd66e72d9918d87e38dcd0d30b73331173608b8239591dac1a9439b25d88208"
+    manifest_sha256 "fcbb95bbcc1a525eb225e80dabfb204e1f1c6ad7fca9b4df8c7d4942f9fd6ef1"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "9d2e1a43bb4748ec520ab289a699c278c415cf704aaee6c488e6ea21e55cad43"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "9d2e1a43bb4748ec520ab289a699c278c415cf704aaee6c488e6ea21e55cad43"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "9d2e1a43bb4748ec520ab289a699c278c415cf704aaee6c488e6ea21e55cad43"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8b9a779d995d461ebe971b4ba9129c1db661c2b83670f6ff48c63819d2da4eff"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "be5876895474294171365f7c0c67eacfed909288d175209105e9dd66f8d17b54"
   end
 
   depends_on "go" => :build

@@ -1,10 +1,9 @@
 class NodeAT24 < Formula
   desc "Open-source, cross-platform JavaScript runtime environment"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v24.22.3/node-v24.22.3.tar.xz"
-  sha256 "48ca3aa8a9b02133356922ef4fc80200e00598c80a4ef446f7c39a459222593d"
+  url "https://nodejs.org/dist/v24.24.0/node-v24.24.0.tar.xz"
+  sha256 "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd"
   license "MIT"
-  revision 1
   compatibility_version 1
 
   livecheck do
@@ -13,11 +12,12 @@ class NodeAT24 < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "38c22b35292f707be51e7a4ac68d298b2226dee7a4d6a50f5bcb1b0bc0a830f7"
-    sha256 arm64_tahoe:       "a1d458fc7f2ec69d7b8d1cdd96f6f85e28879ac6eab88997e2896abd98b5fad5"
-    sha256 arm64_sequoia:     "b60790ba81fa2c00a7fea8d26c476ecd4fba9be5ff6c62192996733cfb72afef"
-    sha256 arm64_linux:       "1c1ec41f9e2861ba895840cd43e58ae64ed7c42a478e576a635ba260de9d2f76"
-    sha256 x86_64_linux:      "e15c277e8dc0a694aa7d02f83e80fafea41b634fda7ba9121b899a450d6ffdad"
+    manifest_sha256 "f209fde40a9729b5d470680680f96273b9b653d5d5096b69cf023d2c958e7872"
+    sha256 arm64_golden_gate: "45cc281f9aa0f091bb8d1c607fbb9cb1f5a796b0c2854141a997beb352494bd5"
+    sha256 arm64_tahoe:       "3048ec1f801f62d66b05000b00ad2f6bf8c69c482078f8e93594abf5718b6b65"
+    sha256 arm64_sequoia:     "99f409d001a12cd64f1a1d4aa95d4d55113f7886457fbeac40e6bf8f2e8bdd94"
+    sha256 arm64_linux:       "e69cd10fcd07c678dd76e1829cebc3754271df8c21bccd4d7ced2073a5428084"
+    sha256 x86_64_linux:      "7b5a17c26b73b07cfcda0edddff74bc24f81a66bc35da0156b7d9f589670c687"
   end
 
   keg_only :versioned_formula
@@ -84,6 +84,7 @@ class NodeAT24 < Formula
       rm_r buildpath/"deps"/dep
     end
 
+    openssl = dep("openssl")
     args = %W[
       --prefix=#{prefix}
       --with-intl=system-icu
@@ -115,8 +116,8 @@ class NodeAT24 < Formula
       --shared-nghttp3-libpath=#{formula_opt_lib("libnghttp3")}
       --shared-ngtcp2-includes=#{formula_opt_include("libngtcp2")}
       --shared-ngtcp2-libpath=#{formula_opt_lib("libngtcp2")}
-      --shared-openssl-includes=#{formula_opt_include("openssl@4")}
-      --shared-openssl-libpath=#{formula_opt_lib("openssl@4")}
+      --shared-openssl-includes=#{openssl.opt_include}
+      --shared-openssl-libpath=#{openssl.opt_lib}
       --shared-simdjson-includes=#{formula_opt_include("simdjson")}
       --shared-simdjson-libpath=#{formula_opt_lib("simdjson")}
       --shared-sqlite-includes=#{formula_opt_include("sqlite")}

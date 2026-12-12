@@ -14,6 +14,7 @@ class VulkanHeaders < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "c1ebfb3529f51bfc61652091f6d3f950f0e130055cfdac7a7247cf8a718c91f1"
     sha256 cellar: :any_skip_relocation, all: "64cb4ed61848cac6cbe070562d383f6d50a402524dee42f2a19ec0546736fe10"
   end
 

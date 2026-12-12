@@ -33,6 +33,7 @@ class Alpine < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "3993052445dd28a0191fe0ffce110d202475ac1b8355ba30612c41d1a4838027"
     sha256 arm64_golden_gate: "549a45d8ece706ea30013e7f8f345422c9867af0e4410c1af1f5718df08df2a3"
     sha256 arm64_tahoe:       "62301d0e5eb9290a24fb3ab3d9117f9dccc45160fbdee0ee7a176e9d02a21f2e"
     sha256 arm64_sequoia:     "0299b3f80c9193359059909396ebf74078a263d0e0987e086741398bac68d566"
@@ -65,8 +66,9 @@ class Alpine < Formula
   def install
     ENV.deparallelize
 
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
-      --with-ssl-dir=#{formula_opt_prefix("openssl@3")}
+      --with-ssl-dir=#{openssl_prefix}
       --with-ssl-certs-dir=#{etc}/openssl@3
       --with-bundled-tools
     ]

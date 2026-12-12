@@ -14,6 +14,7 @@ class Pdal < Formula
   end
 
   bottle do
+    manifest_sha256 "7b4f52f51715e70ba0f83843797dc4d585a1ca48e1ac72b85bfbadde858b1f4c"
     sha256 cellar: :any, arm64_golden_gate: "783c15e6bf7e49253815da2726c19767f34f3653d84890039b9172a33bee8df5"
     sha256 cellar: :any, arm64_tahoe:       "e6777fb7addc89a6e76d9d7f007dd45fce8deab9d71aa9574dbfadca6ca3a8bf"
     sha256 cellar: :any, arm64_sequoia:     "cad0162986621ede8b77c6bf8428e2ec61f93f742631a750f41482df12b1bfa8"
@@ -52,6 +53,8 @@ class Pdal < Formula
     type :backport
   end
 
+  deny_network_access!
+
   def install
     args = %w[
       -DWITH_TESTS=OFF
@@ -72,7 +75,7 @@ class Pdal < Formula
       ENV.append_to_cflags "-I#{libunwind.opt_include}"
       args += %W[
         -DLIBUNWIND_INCLUDE_DIR=#{libunwind.opt_include}
-        -DLIBUNWIND_LIBRARY=#{libunwind.opt_lib/shared_library("libunwind")}
+        -DLIBUNWIND_LIBRARY=#{libunwind.opt_lib}/#{shared_library("libunwind")}
       ]
     end
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args

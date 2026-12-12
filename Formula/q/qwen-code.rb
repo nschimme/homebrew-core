@@ -1,16 +1,17 @@
 class QwenCode < Formula
   desc "AI-powered command-line workflow tool for developers"
   homepage "https://github.com/QwenLM/qwen-code"
-  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.28.0.tgz"
-  sha256 "32ca2695069210bae82410a8712d8658a7da5779ecbfcd67160adce415a4e1d9"
+  url "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.29.9.tgz"
+  sha256 "4b861be1407164ee314f5be1ff055d0a2d7f1aff2ed9e61a03985b6e5510b332"
   license "Apache-2.0"
 
   bottle do
-    sha256               arm64_golden_gate: "9285c0db1029ffb52b70170a47587c668d6c471a7d45fedc1f57a1f9ea23392f"
-    sha256               arm64_tahoe:       "9285c0db1029ffb52b70170a47587c668d6c471a7d45fedc1f57a1f9ea23392f"
-    sha256               arm64_sequoia:     "9285c0db1029ffb52b70170a47587c668d6c471a7d45fedc1f57a1f9ea23392f"
-    sha256 cellar: :any, arm64_linux:       "7509a306ebf679a430e34ef5305c6f267e127683de2548468f38568ee0235fdb"
-    sha256 cellar: :any, x86_64_linux:      "c1dfaec417d3b857671327e0a99fd23dbcd698596c906dbe7ca24b8fbb4ca358"
+    manifest_sha256 "dd6e0a51b6a9f13914f93dddf84b03daaef3d01749d1acdb54f4f0f2782228ba"
+    sha256               arm64_golden_gate: "0aacbfa1e2e979fce896001e013d64af1c9ba509ea24fe6ecf1e496c0416fc74"
+    sha256               arm64_tahoe:       "0aacbfa1e2e979fce896001e013d64af1c9ba509ea24fe6ecf1e496c0416fc74"
+    sha256               arm64_sequoia:     "0aacbfa1e2e979fce896001e013d64af1c9ba509ea24fe6ecf1e496c0416fc74"
+    sha256 cellar: :any, arm64_linux:       "4789ea08c42bd72c0d16a39e368de9fc404cf5098bba24595f51b3a47030c853"
+    sha256 cellar: :any, x86_64_linux:      "79b6acfc4556a34b65cb591ae6122dd56fb8b7b8c07eb4ae519ba5cb6342b49f"
   end
 
   depends_on "node"
@@ -19,31 +20,32 @@ class QwenCode < Formula
   # OpenTUI loads its native library by path, so keep its relocatable install name.
   preserve_rpath
 
+  allow_network_access! :build
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
 
     qwen_code = libexec/"lib/node_modules/@qwen-code/qwen-code"
 
-    # Remove incompatible pre-built binaries
-    rm_r(qwen_code/"vendor/ripgrep")
-
     os = OS.mac? ? "darwin" : "linux"
     arch = Hardware::CPU.intel? ? "x64" : "arm64"
-    qwen_code.glob("opentui-assets/@opentui/core-*").each do |dir|
-      rm_r(dir) if dir.basename.to_s != "core-#{os}-#{arch}"
-    end
 
-    (qwen_code/"node_modules/node-pty/prebuilds").glob("*").each do |dir|
-      rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}"
-    end
+    # Remove incompatible pre-built binaries
+    rm_r(qwen_code/"node_modules/@qwen-code/native-#{os}-#{arch}/vendor/ripgrep")
 
-    qwen_code.glob("vendor/landlock-run/*-linux").each do |dir|
-      rm_r(dir) if dir.basename.to_s != "#{arch}-#{os}"
-    end
+    %w[
+      node_modules/node-pty/prebuilds/*
+      node_modules/@qwen-code/audio-capture/prebuilds/*
+      opentui-assets/@opentui/core-*
+    ].flat_map { |pattern| qwen_code.glob(pattern) }.each do |dir|
+      next if [
+        "core-#{os}-#{arch}",
+        "#{os}-#{arch}",
+        "#{arch}-#{os}",
+      ].include?(dir.basename.to_s)
 
-    qwen_code.glob("node_modules/@qwen-code/audio-capture/prebuilds/*").each do |dir|
-      rm_r(dir) if dir.basename.to_s != "#{os}-#{arch}"
+      rm_r dir
     end
   end
 

@@ -8,6 +8,7 @@ class OpenclHeaders < Formula
   head "https://github.com/KhronosGroup/OpenCL-Headers.git", branch: "main"
 
   bottle do
+    manifest_sha256 "78bd87dd8a1c531ab242604407c09e9bb2f45d26ec4640b06183712c3d1812d5"
     sha256 cellar: :any_skip_relocation, all: "7f60154c2841c780503e7bef0d6ecc1c64a2fd5d54512a088b8a981eaa235c9d"
   end
 

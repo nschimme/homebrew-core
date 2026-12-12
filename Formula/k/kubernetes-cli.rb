@@ -2,8 +2,8 @@ class KubernetesCli < Formula
   desc "Kubernetes command-line interface"
   homepage "https://kubernetes.io/docs/reference/kubectl/"
   url "https://github.com/kubernetes/kubernetes.git",
-      tag:      "v1.37.2",
-      revision: "c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32"
+      tag:      "v1.37.4",
+      revision: "f1f5c455cad34a306c94bf844cc68f5feb1ee861"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/kubernetes/kubernetes.git", branch: "master"
@@ -14,11 +14,12 @@ class KubernetesCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "19fa72010a3efa84080687499c8441de281378bc24f280c412729bfaf952d1af"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2b02c5b0a81511d5a628d1d82bb4ce5f7ec4dae92e993488d4cbbffd4a38d675"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd24a83dfcae56ce91c8690d101cf9913f565d2a13414efb2b3a1ad665ba8cae"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "9d880c5141d548efbd65d1c9cebef78cf656e9530a162c45ace225df5b765fbd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "287b99637cc942686895d852bf05d4be0a87c99c6333963a0dc1c1c62a092945"
+    manifest_sha256 "1fa3151db289458d77111bfe071bdc56e8a09163995080cd1f4bec7aa0d0199c"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cc86065c7c2a9d7fed36b161eafbf3c99ad7c86ffca5ae7354fd665fbfbe43eb"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7f5c59f20623202bc6005de7063bdf1f98e92e963f0357f5bd838a9bdc416430"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "369138211707694ac9ae7b8910b97ee887033032f2ad32110820b4880a034645"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "b3deba7c6bee07a25d92e4bc4298619abbad1d9228c2f2f76353ffee77d6e1cc"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "fd7edd3d525e90a550df3fa54c5a6234c68e5bea8fc124b0c2878c1749c15460"
   end
 
   # TODO: unpin go@1.26 when Go 1.27's ML-DSA ClientHello no longer gets reset by TLS middleboxes

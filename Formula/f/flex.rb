@@ -1,17 +1,18 @@
 class Flex < Formula
   desc "Fast Lexical Analyzer, generates Scanners (tokenizers)"
   homepage "https://github.com/westes/flex"
-  url "https://github.com/westes/flex/releases/download/v2.7.1/flex-2.7.1.tar.gz"
-  sha256 "336715b27262c7eefab99ba46b06f05e54a1a39d7bc36c79b826a51bbe4fcb81"
+  url "https://github.com/westes/flex/releases/download/v2.7.20/flex-2.7.20.tar.gz"
+  sha256 "a01c4a5e5b39c924b0d1de728e846b8fe6c1984c96bd42153caec959490f85c2"
   license "BSD-2-Clause"
-  compatibility_version 1
+  compatibility_version 2
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "ca43ab5432b30c96664cab748e8ae5be0ae034ab048d88c92249a2e4f7e0dd14"
-    sha256 cellar: :any, arm64_tahoe:       "45b76e4f189a7ece4c21b69ec2a1726790ad30d005ccdfd629ceb0a4d868bb23"
-    sha256 cellar: :any, arm64_sequoia:     "9a6d8146c6b6e355126cf172cf91172ad2b95436c0d869813f10fb5ca588594d"
-    sha256               arm64_linux:       "865ecfc40ceb10a25ac9944a3f3090de088a94c672de530a73c57ad9e61946de"
-    sha256               x86_64_linux:      "8784753d1eaf57a1391ee3ec7713f32079e24122ed730d18a4285231109dcd45"
+    manifest_sha256 "f8ede1fb186b6f9973826829c8e642aa3c31843150df84ba6e29fc1da7d5fa56"
+    sha256 cellar: :any, arm64_golden_gate: "976d57008b3753c354f84d35e6047ac6be9eb7f8b13dcd732ed3e1ae6167242c"
+    sha256 cellar: :any, arm64_tahoe:       "39080c5fdedc5fb3cb583e3f344f49c8fcc8a4a982c139543f07e15c147464f1"
+    sha256 cellar: :any, arm64_sequoia:     "73e901c89b2ef2a0a66475c401896f0a5e02ea91692718eea4d82a0df2e14e9c"
+    sha256               arm64_linux:       "39e7b4337a1777a920951d6cc2dac0763207599957be1780e7400f3ecd9e26ab"
+    sha256               x86_64_linux:      "6f245f0286453e8b159d0d735d43f863c0c2f6fd7208076043528c8fca7eb113"
   end
 
   head do
@@ -46,10 +47,6 @@ class Flex < Formula
 
       system "./autogen.sh"
     end
-
-    # Fix segmentation fault during install on Ubuntu 18.04 (caused by glibc 2.26+),
-    # remove with the next release
-    ENV.append "CPPFLAGS", "-D_GNU_SOURCE" if OS.linux?
 
     system "./configure", *std_configure_args,
                           "--disable-silent-rules",

@@ -8,6 +8,7 @@ class Purr < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "19ee37a36a7aef69d23abe338f5b02750e0b9b5286cbf1dca4121472d553f28b"
     sha256 cellar: :any_skip_relocation, all: "8b49680bea9c23c42497fb937f830479971b2c5aa6a7d1fb4ba14b7a83da6baf"
   end
 
@@ -18,6 +19,8 @@ class Purr < Formula
   on_macos do
     depends_on "gnu-sed" => :build
   end
+
+  deny_network_access!
 
   def install
     # For `sed -i` usage used to remove comments

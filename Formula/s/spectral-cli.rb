@@ -6,6 +6,7 @@ class SpectralCli < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "ec7e0000ba48aa60a0b5c3838ce0d7c434e6eda7a183214591551fa2c874c2e2"
     sha256 cellar: :any_skip_relocation, all: "b734c594e640772201d207be85dc6b08a1ae7f84cc6e60062f86181a78f3c9a8"
   end
 

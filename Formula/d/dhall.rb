@@ -12,6 +12,7 @@ class Dhall < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "3cdf8fcda7f3471ec2682dd3fbc5d29468fb8c8c436a9886ac18a69dead7cded"
     sha256 cellar: :any, arm64_golden_gate: "7bb432e62b9701bb77decc834e2254d2dfc6280df24b3b2f26273849a6f20392"
     sha256 cellar: :any, arm64_tahoe:       "4dc1b8489b6a23b7c9ead22e5f14a2c0cd352006a6a98004d0df11fb066518bc"
     sha256 cellar: :any, arm64_sequoia:     "4efcb45660caf4d565e55e92b72bf91b1f6fa09c7237e09becfb718e3ebdafbd"
@@ -32,11 +33,17 @@ class Dhall < Formula
     depends_on "zlib-ng-compat"
   end
 
-  def install
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell"]
+  deny_network_access!
 
+  # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
+  def args = ["--allow-newer=base,containers,template-haskell"]
+
+  def fetch
     system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *args, *std_cabal_v2_args
+  end
+
+  def install
     system "cabal", "v2-install", *args, *std_cabal_v2_args
     man1.install "man/dhall.1"
   end

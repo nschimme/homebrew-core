@@ -7,10 +7,13 @@ class DependencyCheck < Formula
   head "https://github.com/dependency-check/DependencyCheck.git", branch: "main"
 
   bottle do
+    manifest_sha256 "ef6fc3429d7a51d555f2fad2257fb4895613fef52eec64c5a2e308a400ea02bc"
     sha256 cellar: :any_skip_relocation, all: "1afa418b76e8e058939c5136c6d9500d18ff892b85e83cbf129d0c6cc135a6cd"
   end
 
   depends_on "openjdk"
+
+  allow_network_access! :test
 
   def install
     rm(Dir["bin/*.bat"])

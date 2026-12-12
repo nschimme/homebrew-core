@@ -1,8 +1,8 @@
 class Enzyme < Formula
   desc "High-performance automatic differentiation of LLVM"
   homepage "https://enzyme.mit.edu"
-  url "https://github.com/EnzymeAD/Enzyme/archive/refs/tags/v0.0.311.tar.gz"
-  sha256 "aa179472df99b4d6b0ac5a68550dd7f7778208c5a9a96a183fe49bc1614096f9"
+  url "https://github.com/EnzymeAD/Enzyme/archive/refs/tags/v0.0.313.tar.gz"
+  sha256 "e08602654bb08701b5a0c81c6da1640bfcb1e6035256bd808aa9ac6bbf281dea"
   license "Apache-2.0" => { with: "LLVM-exception" }
   head "https://github.com/EnzymeAD/Enzyme.git", branch: "main"
 
@@ -12,18 +12,19 @@ class Enzyme < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "0639f4bd00d8e630b2e3298fde8d6a3fddfb9a1a4e8a7faa555cb9d1c81de729"
-    sha256 cellar: :any, arm64_tahoe:       "f458bf0aed3aa60a956dfc2f8738a2731a133650835b3450ea89d4c2b7cc40dc"
-    sha256 cellar: :any, arm64_sequoia:     "a166e878d4b74b65c205795f49d12b9211fab6aa8e05698fe9eb59524d9ed428"
-    sha256 cellar: :any, arm64_linux:       "21e87ad0a2ffb5c30dbad63a14c08d772d481e6b2b5966195a3792d54f4b3b04"
-    sha256 cellar: :any, x86_64_linux:      "49f6157839ed3cb2148c7a5956853f343598c2b4ddc618650ad091f8a65ff818"
+    manifest_sha256 "5d4ba617d3b52bb5093f88f868e5535c979a1c259b484346bf44bc353410e16d"
+    sha256 cellar: :any, arm64_golden_gate: "2f29b655573e1c882869b2d36946c3c8b3c8baedf5aabe6be7f7da48b41f6d90"
+    sha256 cellar: :any, arm64_tahoe:       "60a3aa763330a507225bc35c7a1f174e00abed43265e3a89e47f1218040b074d"
+    sha256 cellar: :any, arm64_sequoia:     "c46a96a9b5441b81de3286efa23ba1cc5f1468bd9ca3f35b2d2310342b911bc5"
+    sha256 cellar: :any, arm64_linux:       "10e02cf4ae93e6b636e9dbceb4bfbd12a4f0c27f2262f2dedaaa903e6efc9b7d"
+    sha256 cellar: :any, x86_64_linux:      "b6715fb7b35a0b06599780903654e6e3fcb13b761f6970c092ab2dbdd1807f8d"
   end
 
   depends_on "cmake" => :build
   depends_on "llvm"
 
   def llvm
-    deps.map(&:to_formula).find { |f| f.name.match?(/^llvm(@\d+)?$/) }
+    dep("llvm").to_formula
   end
 
   deny_network_access!

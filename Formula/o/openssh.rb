@@ -14,6 +14,7 @@ class Openssh < Formula
   end
 
   bottle do
+    manifest_sha256 "093902add8e956512d685c54736f4c4fca380614137f2d1b0a4e0cf13c7e2702"
     sha256 arm64_golden_gate: "c420fda22de5514ea105cf753099f41ff47a31fb2bb5ecd041e3debbe451373f"
     sha256 arm64_tahoe:       "5686aec4f22f807d68dc4cba6b22d32e86f0f41b5e93391a533b04bdb65ffb45"
     sha256 arm64_sequoia:     "a0bb9799d7939bf20297f1e8daae9aa1c9966858abf9ac2832574abedc67ab9d"
@@ -50,13 +51,14 @@ class Openssh < Formula
   def install
     ENV.append "CPPFLAGS", "-D__APPLE_SANDBOX_NAMED_EXTERNAL__" if OS.mac?
 
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --sysconfdir=#{etc}/ssh
       --with-ldns
       --with-libedit
       --with-kerberos5
       --with-pam
-      --with-ssl-dir=#{formula_opt_prefix("openssl@4")}
+      --with-ssl-dir=#{openssl_prefix}
       --with-security-key-builtin
     ]
 
@@ -157,8 +159,9 @@ class Openssh < Formula
     assert_match "OpenSSH_", shell_output("#{bin}/ssh -V 2>&1")
 
     port = free_port
-    spawn sbin/"sshd", "-D", "-p", port.to_s
-    sleep 2
-    assert_match "sshd", shell_output("lsof -i :#{port}")
+    with_test_process(sbin/"sshd", "-D", "-p", port.to_s) do
+      sleep 2
+      assert_match "sshd", shell_output("lsof -i :#{port}")
+    end
   end
 end

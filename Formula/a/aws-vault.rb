@@ -1,8 +1,8 @@
 class AwsVault < Formula
   desc "Securely store and access AWS credentials in development environments"
   homepage "https://github.com/ByteNess/aws-vault"
-  url "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.18.1.tar.gz"
-  sha256 "013f6199a20dc807df99ee5b84e1d6b6dbd0ba78df88eefc08b86c01d30cdd16"
+  url "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.19.5.tar.gz"
+  sha256 "a56bf86de09fba6d725846b8fa52667d6fcf0c8deb1c2d0bac95d6617e6a8ba1"
   license "MIT"
   head "https://github.com/ByteNess/aws-vault.git", branch: "main"
 
@@ -12,11 +12,12 @@ class AwsVault < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4fa9793635cb3c57727f457e5e0830f23ee35289c6a436a6efdcf03bc2359e22"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e15737b92a354cc352ed0f96881639b3b977c464a923454e5e1c438a2fa8787a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f7a03709e12654cec247d48ec09ac0efbdd395d0d355ccfb17168248a9cff26b"
-    sha256 cellar: :any,                 arm64_linux:       "6984d30fb913e478b03e14ba73205e72f6a0ed4362c510c7f21b772276732dbd"
-    sha256 cellar: :any,                 x86_64_linux:      "4961eb71ae998b20c95fe6ebc9a30789e3047c135b84d0360c76dc7fd656f9b0"
+    manifest_sha256 "c80fe776f65dbd1f4cdba5ed3ab194d5f41b966b95d6ab8610c3ec475dd99204"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8b557e5a6688ba4df3f79890c84c03850087c250b652f1d48ae7a0103e754ad5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "fcd2efff368f8930340cee3b9fced6d73349ff9c39130aea1352105da1926e06"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "33ef2a0b54413516f3668d8b3e15b001fdd14f41e0001ece9e699b32a415bc47"
+    sha256 cellar: :any,                 arm64_linux:       "58a090319f7dd95b6a1cc17797867416218bb6c798aafd9512b02deccba04561"
+    sha256 cellar: :any,                 x86_64_linux:      "f073b8095a850008c05077a67c64b14f552cc589a9029b9c479b29e174ce4fc0"
   end
 
   depends_on "go" => :build

@@ -12,6 +12,7 @@ class Mlpack < Formula
   end
 
   bottle do
+    manifest_sha256 "cd0de587a28d674d51a2610dda54c022b567a4cf0cfc9faddf3c1b012c1b60bf"
     sha256 cellar: :any, arm64_golden_gate: "6c3692744f5ede2870da3e3ee424d3e7f892c924bfeddf516072067e60d85d73"
     sha256 cellar: :any, arm64_tahoe:       "2e6b526883e1455de59704ca34e42e2775df5f78bd4d2e04497eb0b5cc9f420f"
     sha256 cellar: :any, arm64_sequoia:     "75c24e1ad876fe3a34c4c07a86cec2988c7d3d40e41b81c57f883f345cca2840"
@@ -40,6 +41,8 @@ class Mlpack < Formula
     sha256 "cbd5f0ad7a9cf4468affb36354a1d2338034f2c12473cf1a8e32053cb6914a05"
   end
 
+  deny_network_access!
+
   def install
     resources.each do |r|
       r.stage do
@@ -54,7 +57,7 @@ class Mlpack < Formula
       -DUSE_OPENMP=OFF
       -DARMADILLO_INCLUDE_DIR=#{formula_opt_include("armadillo")}
       -DENSMALLEN_INCLUDE_DIR=#{formula_opt_include("ensmallen")}
-      -DARMADILLO_LIBRARY=#{formula_opt_lib("armadillo")/shared_library("libarmadillo")}
+      -DARMADILLO_LIBRARY=#{formula_opt_lib("armadillo")}/#{shared_library("libarmadillo")}
       -DSTB_IMAGE_INCLUDE_DIR=#{include}/stb
       -DCMAKE_INSTALL_RPATH=#{rpath}
     ]

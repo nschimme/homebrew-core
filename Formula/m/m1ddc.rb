@@ -1,19 +1,22 @@
 class M1ddc < Formula
   desc "Control external displays (USB-C/DisplayPort Alt Mode) using DDC/CI on M1 Macs"
   homepage "https://github.com/waydabber/m1ddc"
-  url "https://github.com/waydabber/m1ddc/archive/refs/tags/v1.3.2.tar.gz"
-  sha256 "7d0e2a38b736177d22e5bb7205404312b11442f46cf02291c59424098572c63d"
+  url "https://github.com/waydabber/m1ddc/archive/refs/tags/v1.3.4.tar.gz"
+  sha256 "180f9d922fb41e5cf8334ab7902232110c4a31006094425393bbfbb7647d038b"
   license "MIT"
   head "https://github.com/waydabber/m1ddc.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3867b5ab27b555067acddeea26aba450679dfa2c980b1f3b96c895ed2d834019"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c5f214e6c142610187513ef1756b281a7879ca8402feea6420c9483a78ec7ed6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "e0a276f5e6d1f9f8ef3cf05a7e118fc8b72236678cb79f4ad5bd47dda8735739"
+    manifest_sha256 "8278f82db70431652d1e7e0a6c141782e825cd61394630c2f4b1d097788721e3"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c3942c00014d573408a5118ad7a54997ed16f034b8abd8a3105aa4193d881b7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "c63f1d81b017555698fe488a7d7899eaadc8db51b4a135a4bee4ab95a75ac459"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "4eb8628e29bab322d6cbc2c73a9f1de90f0cd2b0fe099ad1585fcf2eb8966809"
   end
 
   depends_on arch: :arm64
   depends_on macos: :monterey
+
+  deny_network_access!
 
   def install
     system "make"
@@ -22,7 +25,7 @@ class M1ddc < Formula
 
   test do
     # Ensure helptext is rendered
-    assert_includes shell_output("#{bin}/m1ddc help", 1), "Controls volume, luminance"
+    assert_includes shell_output("#{bin}/m1ddc help", 1), "Control an external display over DDC/CI"
 
     # Attempt getting maximum luminance (usually 100),
     # will return code 1 if a screen can't be found (e.g., in CI)

@@ -1,8 +1,8 @@
 class Autotrace < Formula
   desc "Convert bitmap to vector graphics"
   homepage "https://autotrace.sourceforge.net/"
-  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.31.11.tar.gz"
-  sha256 "da595b49d2419ef7f771533f46710c92a0267e380b8ff8a4ca8b9f2f41a76093"
+  url "https://github.com/autotrace/autotrace/archive/refs/tags/0.40.0.tar.gz"
+  sha256 "311f5c54ace697a4f151c5e653586d7b98cd38ee6baecdf6bc170014e61ad6e1"
   license all_of: ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
   head "https://github.com/autotrace/autotrace.git", branch: "master"
 
@@ -12,11 +12,12 @@ class Autotrace < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "81a33f0be76186e8d6ed2c6533a0e502d9f9747ec69424958b7fed2c51349a09"
-    sha256 cellar: :any, arm64_tahoe:       "70726ee0cc68faf87b08106363a0d89b7a82184916ba6806139f4d8fbbf86bf0"
-    sha256 cellar: :any, arm64_sequoia:     "239cf73c61aa90bc71a7581d470aad88b5aead2c6e459217807b859af999af3e"
-    sha256               arm64_linux:       "8a71cfd4c2cf335753439f535056b5e62dcb01a3905af6cab63b47ce66fbba75"
-    sha256               x86_64_linux:      "b7d2b7ca67f69ce83f9b3c9cfb28644e1453d911d382c10b1110cbba53ebb69f"
+    manifest_sha256 "18459b595ff2938aa14bd2e90e198aa8e9934aec840c744bb6dbab6d0d726fdc"
+    sha256 cellar: :any, arm64_golden_gate: "bea188c7a6fc5839c5e9b6941ec7506901fbe6013df3249e37b4030d5c342a18"
+    sha256 cellar: :any, arm64_tahoe:       "46942cdb779989c9e5f71c3fce550748f4c48ee8aaba65332a42ef5842cd5840"
+    sha256 cellar: :any, arm64_sequoia:     "4d6da353b0e04395ccc8ccf242d8104492dc26ca34406b51b57e6622ab908914"
+    sha256               arm64_linux:       "31d9eb5eee333a9bb39c9e6209f014543f19869749ef2ae4b82def1bddbe3304"
+    sha256               x86_64_linux:      "2958362275853971166caaa61b452e49cfed3acb74195ef57961f9a592c2e278"
   end
 
   depends_on "autoconf" => :build
@@ -42,6 +43,7 @@ class Autotrace < Formula
     depends_on "libomp"
     depends_on "libtool"
     depends_on "little-cms2"
+    depends_on "zstd"
   end
 
   on_linux do

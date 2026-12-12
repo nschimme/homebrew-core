@@ -12,6 +12,7 @@ class StanfordParser < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "d4651b51010fcfb2e13d4ad731bf14fa317b18d103403429fe08eb1e3b2cc50f"
     sha256 cellar: :any_skip_relocation, all: "699a16febb7fd2e483deaa44dee2fafbbe29d00343efe37d31d01d3b0fa14fe1"
   end
 

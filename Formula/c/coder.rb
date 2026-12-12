@@ -1,8 +1,8 @@
 class Coder < Formula
   desc "Tool for provisioning self-hosted development environments with Terraform"
   homepage "https://coder.com"
-  url "https://github.com/coder/coder/archive/refs/tags/v2.38.10.tar.gz"
-  sha256 "0f5d4a367d7f6410b392430fb631ffb54157e6e30c06394147f7f619451185df"
+  url "https://github.com/coder/coder/archive/refs/tags/v2.39.6.tar.gz"
+  sha256 "efb0e3fee509bf3cb719c5f1d4530462bafee834315f19cc6b85205e7f5ceeaf"
   license "AGPL-3.0-only"
   head "https://github.com/coder/coder.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Coder < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0822196817ddbde8082aa06d0a44c799ed9bd9a454bbcf420560ae11c1fff753"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a3d4e0ca52033809ed9a4619461277a20200e562645ec43d48a7bf4b71d6fbc6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "a3049235a61d747ccd76fec7003011927d14e44956d205cda82c16f2b9d837e5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "040c75eb4da80ff91279cc637cc53fc7d5f9dc4f79e4125ea4d998cddfbd2434"
-    sha256 cellar: :any,                 x86_64_linux:      "8d9d15f58622be838becb7423fbfa3b2d44c876454dc66718d6c0e7a3c2fdfc1"
+    manifest_sha256 "16c3fda7ffa15ec919aa379d7391265a63463b3ba52f5dc5a1ef4f7e5cdb6319"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "671a2a83fb03a8a36d756c23ff73f53e7007c89ea963f0aa858b91f811f6e011"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "360c1072b7ffd6a5adeda18b1bb9977d29efe423ab2a03dab55ea32a9708065e"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5d64b1eaf41ca895004acd750870add682d975fe5ac366dede4fadba6771f206"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "8ceb30dcbb23e0205c633d2ac3c997b9a67e3d0d1dc4cb34c9f2f5cfa52718b5"
+    sha256 cellar: :any,                 x86_64_linux:      "502977cfbd970347fbb720f961e4aae08fb4e10252080fc295a341aac2af3f83"
   end
 
   # TODO: unpin go@1.26 when coder supports go 1.27

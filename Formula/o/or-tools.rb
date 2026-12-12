@@ -4,8 +4,8 @@ class OrTools < Formula
   url "https://github.com/google/or-tools/archive/refs/tags/v9.15.tar.gz"
   sha256 "6395a00a97ff30af878ee8d7fd5ad0ab1c7844f7219182c6d71acbee1b5f3026"
   license "Apache-2.0"
-  revision 16
-  head "https://github.com/google/or-tools.git", branch: "stable"
+  revision 19
+  head "https://github.com/google/or-tools.git", branch: "main"
 
   livecheck do
     url :stable
@@ -13,11 +13,12 @@ class OrTools < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "db74577be8dbe1cf5ca1a08e4af189e8954b71f485abb5f4512caa6882224fbf"
-    sha256 cellar: :any, arm64_tahoe:       "f5d7654d0f585b2d1f9552381b578bdd42ca2a45a0783d77d3e7e1743077ca4c"
-    sha256 cellar: :any, arm64_sequoia:     "5faeafc6f0fba992aaeecb248909797b96d9c6fe4be152788bf0c13c9e456282"
-    sha256               arm64_linux:       "60c9450e3175761c006660b5a74f63fe4b8e7ec448efddbd85cd4f84ca5dfd10"
-    sha256               x86_64_linux:      "a4e4db6eb95acbbbfa24393f13d062d6bb357a262b21de0c38022d4c52174543"
+    manifest_sha256 "b684772d3c67fab97282a872dbcfeab9edb8d10f3c0d4248e965c3a3d9a160f2"
+    sha256 cellar: :any, arm64_golden_gate: "625f8e17b16274e0753ad570908961c8b363796885f09f17897bf5504f7434f8"
+    sha256 cellar: :any, arm64_tahoe:       "2071736c279cd0c05089497771a11a41372e340e24698f355e8ab6ebf5411292"
+    sha256 cellar: :any, arm64_sequoia:     "de42b75028d97228cbbb579fdb4c30a87a19c8f7ebcfc96c8057c8a029099a2a"
+    sha256               arm64_linux:       "9410f47b7cb1d3478bdcf111ef03f36b4c444df336dcb5d329c480e620f0603d"
+    sha256               x86_64_linux:      "1de2e054a48fea7b2a9bd80868aafa57f8ca3bba0264754109453d49416ec18e"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -33,14 +34,6 @@ class OrTools < Formula
   depends_on "scip"
 
   uses_from_macos "bzip2"
-
-  on_macos do
-    depends_on "cgl"
-    depends_on "gmp"
-    depends_on "mpfr"
-    depends_on "openblas"
-    depends_on "osi"
-  end
 
   on_linux do
     depends_on "zlib-ng-compat"
@@ -62,6 +55,8 @@ class OrTools < Formula
       -DBUILD_EXAMPLES=OFF
       -DUSE_SCIP=ON
     ]
+    args += %w[EXE SHARED].map { |type| "-DCMAKE_#{type}_LINKER_FLAGS=-Wl,-dead_strip_dylibs" } if OS.mac?
+
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"

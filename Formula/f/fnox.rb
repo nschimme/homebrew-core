@@ -1,17 +1,18 @@
 class Fnox < Formula
   desc "Fort Knox for your secrets - flexible secret management tool"
   homepage "https://fnox.jdx.dev/"
-  url "https://github.com/jdx/fnox/archive/refs/tags/v1.50.0.tar.gz"
-  sha256 "c02b71ab4c10b0d464fba0dc6ddb20bec16ae67c61d029919b50d55d39d15c05"
+  url "https://github.com/jdx/fnox/archive/refs/tags/v1.52.0.tar.gz"
+  sha256 "bb922291f9251b915623d51b8b147ff18e238aceda4466be3a5f7ea496344891"
   license "MIT"
   head "https://github.com/jdx/fnox.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "36ea322d97789f1a1b776d6cf564359ef0c993be9076202788379973115e4bd1"
-    sha256 cellar: :any, arm64_tahoe:       "0690152634092b2e93d2d20afe699537807f5b466b20b1b9a338d56571c3a164"
-    sha256 cellar: :any, arm64_sequoia:     "edf075c6db7f803ff4255196bf96e08115523dc2d8d1087f55daeaba799d3bd4"
-    sha256 cellar: :any, arm64_linux:       "2c70e6fa51ec9ff5ff8c015612e78348b83f820e43efb0c8c7fcd9daf4872c6d"
-    sha256 cellar: :any, x86_64_linux:      "45f157f047cdf929650df03d3fe0eca5c56cff9bd4d8a764124f8ecf9b88a566"
+    manifest_sha256 "33ac10a372bebd01147e166231156bb0ea005e37e8e06e0d8fa35c865187e7d5"
+    sha256 cellar: :any, arm64_golden_gate: "f4f6c847cc844f30ee273c92792e3587143dc202f5c6699eb36a208c3bfbf7a1"
+    sha256 cellar: :any, arm64_tahoe:       "a786538fe77d7bd421fb64555e62d9c594b45ad8974e837fc6aa58f2a380de43"
+    sha256 cellar: :any, arm64_sequoia:     "d10b59197cb8e8991a32e77437704856c2f095774de93981ae3f1dda13df136e"
+    sha256 cellar: :any, arm64_linux:       "defc6daa29e79237112557c1a10edfe504d6ca271559bdf49c7d104dfce6c889"
+    sha256 cellar: :any, x86_64_linux:      "840b7418a7171cba9b677ccb0c4f86d35631eeffc7f53d8028cfa4b6e4201ac4"
   end
 
   depends_on "pkgconf" => :build
@@ -40,7 +41,7 @@ class Fnox < Formula
     ENV["AWS_LC_SYS_USE_SYSTEM"] = "1" if OS.linux?
     ENV["LIBSQLITE3_SYS_USE_PKG_CONFIG"] = "1"
     ENV["OPENSSL_NO_VENDOR"] = "1"
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@4") if OS.mac?
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix if OS.mac?
 
     system "cargo", "install", *std_cargo_args
 
@@ -50,7 +51,10 @@ class Fnox < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/fnox --version")
 
-    test_key = shell_output("age-keygen")
+    # `age` 1.4.0 has switched to generating post-quantum keys by default,
+    # but as of version 1.51.0, `fnox` does not support them yet.
+    # https://github.com/jdx/fnox/discussions/248
+    test_key = shell_output("age-keygen --pq=false")
     test_key_line = test_key.lines.grep(/^# public key:/).first.sub(/^# public key: /, "").strip
     secret_key_line = test_key.lines.grep(/^AGE-SECRET-KEY-/).first.strip
 

@@ -1,16 +1,17 @@
 class ProtonPassCli < Formula
   desc "Command-line interface for Proton Pass"
   homepage "https://protonpass.github.io/pass-cli/"
-  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.7.1.tar.gz"
-  sha256 "a413bbac7d7b77e8cc465fad26aa8aed3407e48e9b8e96a903100fffc6434d94"
+  url "https://github.com/protonpass/pass-cli/archive/refs/tags/2.8.1.tar.gz"
+  sha256 "9bceade49998684a89a8464f65272d764a81845923631dc5b63e5056b8d1d50d"
   license "GPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "9722b3c2220a846359afd70eb10af4aef10c92175a2043050bbf0963d24cef4b"
-    sha256 cellar: :any, arm64_tahoe:       "c70c438d5ad8347833a08a3ffb43c79367a51dd5b7432475dd03f9d5fc7b5ad2"
-    sha256 cellar: :any, arm64_sequoia:     "1ed571b53bda14fb37e9444cdffcfd6bade098deaa523ddd3b004086ef2a464c"
-    sha256 cellar: :any, arm64_linux:       "a04eb7d2cc00aa7de2b207f6e1a2b37060cfd409f307c17043fa21db45761f15"
-    sha256 cellar: :any, x86_64_linux:      "d4e51ea915808145242d9c13580ba0dffd53d159f55fdd5d73b7625d9c10b433"
+    manifest_sha256 "2b0ff25a8b4d40783b855a0124508d63a1e6d329566ee8b4320b555d6713fdf4"
+    sha256 cellar: :any, arm64_golden_gate: "f534ca2d7c6262334695f8e406b7f05a2190be6093de183813b35bee66a9b019"
+    sha256 cellar: :any, arm64_tahoe:       "541001912a14537bd481894d9c3986f64922465e06438fceadb6358c19b8a400"
+    sha256 cellar: :any, arm64_sequoia:     "5da8ec892582136acb6f7f7e026fb602f0af95a2d0b8ef27ebc30852223b0162"
+    sha256 cellar: :any, arm64_linux:       "3e5abca7f5235658ca2c7c6195aaa516d57825bf5c629051c16cd21ae3c3d69c"
+    sha256 cellar: :any, x86_64_linux:      "ca9647932b1c54463e705e3c56ea0836456252dcb9dda44f55e4f38e934080ab"
   end
 
   depends_on "pkgconf" => :build
@@ -41,13 +42,9 @@ class ProtonPassCli < Formula
     # Most operations require an authenticated session or keyring access.
     ENV["PROTON_PASS_KEY_PROVIDER"] = "fs"
     output_log = testpath/"output.log"
-    pid = spawn bin/"pass-cli", "login", [:out, :err] => output_log.to_s
-    sleep 5
-    assert_match "Waiting for authentication to complete", output_log.read
-  ensure
-    if pid
-      Process.kill "TERM", pid
-      Process.wait pid
+    with_test_process(bin/"pass-cli", "login", [:out, :err] => output_log.to_s) do
+      sleep 5
+      assert_match "Waiting for authentication to complete", output_log.read
     end
   end
 end

@@ -1,8 +1,8 @@
 class Phpunit < Formula
   desc "Programmer-oriented testing framework for PHP"
   homepage "https://phpunit.de"
-  url "https://phar.phpunit.de/phpunit-13.4.7.phar"
-  sha256 "da5986f40f1408a175421587fdbf9339713b29cf7c9abeef395ee0f78ebc1a49"
+  url "https://phar.phpunit.de/phpunit-13.5.2.phar"
+  sha256 "1e7392ca29b4e0caec0a8a7891947e671dd3620204e2b3f38056fdea846c93a8"
   license "BSD-3-Clause"
 
   livecheck do
@@ -12,7 +12,8 @@ class Phpunit < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "158f723092853bfedc7d96a4b025aaae7d5ebc2f7a1b4d5fbaddf1042ddb6258"
+    manifest_sha256 "004666e32c8f062654ff2e20a523187b4c275d86ff27090e075f74dae31561e8"
+    sha256 cellar: :any_skip_relocation, all: "d279e1cf8a1a64f96a8ba6a224bafcc30df81902b15b3e23397981bd2741b97b"
   end
 
   depends_on "php" => :test
@@ -117,6 +118,9 @@ class Phpunit < Formula
 
     PHP
     assert_match(/^OK \(3 tests, 3 assertions\)$/,
-      shell_output("#{bin}/phpunit --bootstrap src/autoload.php tests/EmailTest.php"))
+      shell_output("#{bin}/phpunit " \
+                   "--do-not-record-test-run-history " \
+                   "--bootstrap src/autoload.php " \
+                   "tests/EmailTest.php"))
   end
 end

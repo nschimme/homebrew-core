@@ -12,6 +12,7 @@ class Highlight < Formula
   end
 
   bottle do
+    manifest_sha256 "e04b4b39dcbe539a167752d514a5a146e1a387d1b1f73c921e8ae43b4e3a7c7b"
     sha256 arm64_golden_gate: "25ab003f609075f3f80cde8c4481bc5f7df7ed066a99dbb315224abf7e361d01"
     sha256 arm64_tahoe:       "9be8d982574fd2c34401e23df2392694cac7992cd009b92020989606447ca847"
     sha256 arm64_sequoia:     "d345dcaea7b36d45d79c8ab4fcc34498b35ce8c76467a9375ba82316eb43fb90"
@@ -22,6 +23,8 @@ class Highlight < Formula
   depends_on "boost" => :build
   depends_on "pkgconf" => :build
   depends_on "lua"
+
+  deny_network_access!
 
   def install
     conf_dir = etc/"highlight/" # highlight needs a final / for conf_dir

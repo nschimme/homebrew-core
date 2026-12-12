@@ -3,12 +3,13 @@ class Termaid < Formula
 
   desc "Render Mermaid diagrams in the terminal"
   homepage "https://github.com/fasouto/termaid"
-  url "https://files.pythonhosted.org/packages/2c/fe/dd5d89c1d5ac2795e8f82fe0686dcadd370dacb6020f6b45c51ea547c0ab/termaid-0.12.1.tar.gz"
-  sha256 "4bbdac66ba795c26fe1d4028d65bea77beca41daebe4095f706ebd0ecf6b0482"
+  url "https://files.pythonhosted.org/packages/61/ca/88239187a49a0795db44ebd0e996d45c1dd80204f079daf9d09e2a724f0f/termaid-0.16.0.tar.gz"
+  sha256 "511f7b7340bb8e0d962a80792854d6e6467cdfd2597da57d9b69e8430f290738"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, all: "97ee065db98d9b45056dbfb5e0cca80571998a6017b205e1db341c83b8b2308b"
+    manifest_sha256 "efbdffbd0e8f283fe8be65fd0a09c034e4a3d118466d7e16cdb17f179ce18aaa"
+    sha256 cellar: :any_skip_relocation, all: "b308b31dcc61fb8c69de9895b64cdcc9fe6e1d9c3aebcc07fc414a620c4d1b22"
   end
 
   depends_on "python@3.15"

@@ -1,8 +1,8 @@
 class Grokj2k < Formula
   desc "JPEG 2000 Library"
   homepage "https://github.com/GrokImageCompression/grok"
-  url "https://github.com/GrokImageCompression/grok/releases/download/v20.4.25/source-full.tar.gz"
-  sha256 "50b73aa372436366691b3e67caf57ab7fc19543e6aa15eeea597f8a412d15567"
+  url "https://github.com/GrokImageCompression/grok/releases/download/v21.3.1/source-full.tar.gz"
+  sha256 "f7c582897f5851d12f32e31f357ef21542668ea3fe8a7e3ba998b39e76f62819"
   license "AGPL-3.0-or-later"
   head "https://github.com/GrokImageCompression/grok.git", branch: "master"
 
@@ -12,15 +12,17 @@ class Grokj2k < Formula
   end
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "648199786a2bddd3746bfd2fdb63cd1cd1218694a7fcfd71d771bcd7f484c083"
-    sha256 cellar: :any, arm64_tahoe:       "406818515e028509cab004560776b9fff026032bfd6ca9066454ea125590b0d4"
-    sha256 cellar: :any, arm64_sequoia:     "452ec54c7d4cbfd6ee9dde9aab0e471d9f258f9aa7e4d8a3ea5a9c3a87e9e230"
-    sha256 cellar: :any, arm64_linux:       "eaacedeb18cecb5480138fde3564879f55c4a87c9ceb870c016c2227c3417b8d"
-    sha256 cellar: :any, x86_64_linux:      "f7f58491be182d3f37435a208a1cfb089dd76d1dcdc13477846e8be778ed3a7e"
+    manifest_sha256 "a91b7b17946174ba53b94ff6b0abec27d8adff627707934565dded230f534afb"
+    sha256 cellar: :any, arm64_golden_gate: "c8c9118f5c0d0c023c64978762de9234097e7326f0c1693baffe0b9a8267e986"
+    sha256 cellar: :any, arm64_tahoe:       "8aa66c3cffbf91d1f5712ebb1ef138435fa050524913b1a7252054d836beff2d"
+    sha256 cellar: :any, arm64_sequoia:     "57295406edf4fa6f2f3544b29fe234a4954eefedba83618541d0112d316e3a17"
+    sha256 cellar: :any, arm64_linux:       "fc9a2ca9a5ba147fe514058403f0cb485bf46afbbf108fcf26d1167814e4161a"
+    sha256 cellar: :any, x86_64_linux:      "c5268f3f9738186df2d57dd3dd5710fcbe5a555ee56df128174e88f0c8c55e36"
   end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "rust" => :build
   depends_on "exiftool" => :test
   depends_on "fmt"
   depends_on "jpeg-turbo"
@@ -56,6 +58,12 @@ class Grokj2k < Formula
 
   allow_network_access! :test
 
+  def fetch
+    cd "mercury" do
+      system "cargo", "fetch", *std_cargo_fetch_args
+    end
+  end
+
   def install
     # Ensure we use Homebrew libraries
     %w[liblcms2 libpng libtiff libz].each { |l| rm_r(buildpath/"thirdparty"/l) }
@@ -67,6 +75,7 @@ class Grokj2k < Formula
       -DGRK_BUILD_LCMS2=OFF
       -DGRK_BUILD_LIBPNG=OFF
       -DGRK_BUILD_LIBTIFF=OFF
+      -DGRK_BUILD_PYTHON_SWIG=OFF
       -DSPDLOG_FMT_EXTERNAL=ON
     ]
 

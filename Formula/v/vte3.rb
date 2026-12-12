@@ -1,18 +1,18 @@
 class Vte3 < Formula
   desc "Terminal emulator widget used by GNOME terminal"
   homepage "https://wiki.gnome.org/Apps/Terminal/VTE"
-  url "https://download.gnome.org/sources/vte/0.84/vte-0.84.1.tar.xz"
-  sha256 "aca1caa8478aebcdbb1d67897fb3511eb7601debae6810e16a15b6fa25f31ac8"
+  url "https://download.gnome.org/sources/vte/0.84/vte-0.84.3.tar.xz"
+  sha256 "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d"
   license "LGPL-2.0-or-later"
-  revision 5
   compatibility_version 1
 
   bottle do
-    sha256 arm64_golden_gate: "ea41edadbf22c5362a4813b6826d17ab16597f3df6a9596fad4827e8a362cfcf"
-    sha256 arm64_tahoe:       "3d071d8efbb972c9b4c4d84cfa6ca72457f63a454321763e5f821366aa00b88d"
-    sha256 arm64_sequoia:     "647b1ca3109ec14b03fe186136e103afb2ef730c48284209dfb764fcce4e14eb"
-    sha256 arm64_linux:       "9a4fc101a54d1bf6f06cebe7ba70a2e6d09353b08ec94f88cb5b9846e16105f1"
-    sha256 x86_64_linux:      "04e5d09d3cba7c8cde4fa5ad88cb6c72d92b40a0079c57c68f8202f97431e3bc"
+    manifest_sha256 "d7b3bd9c80cdc09c36e6791380152988631686782d2075fa3768759648198522"
+    sha256 arm64_golden_gate: "4a5ae5a923ba6800f95033078a5d8a2cbffa3454306288f287315c98bb092be3"
+    sha256 arm64_tahoe:       "a0737bc33df949abc07e4e185dc52796150d5026372212fff6fd47a5573c0f51"
+    sha256 arm64_sequoia:     "5e51883d708d85e083cb7370da34e0d6ec7fd977cd97696f3f3f778e28a3f9a2"
+    sha256 arm64_linux:       "937974c3d9db8eafa64951445ed052c4180dbbcb58819fac614a1477ce2c2871"
+    sha256 x86_64_linux:      "40cd50249e52390f7153128fd4002a38b3eaca6c6f2c8d43d06d6b3ab28b5300"
   end
 
   depends_on "fast_float" => :build
@@ -60,6 +60,8 @@ class Vte3 < Formula
     version "13"
     cause "Requires C++23 std::out_ptr"
   end
+
+  deny_network_access!
 
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"

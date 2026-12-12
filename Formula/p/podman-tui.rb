@@ -9,6 +9,7 @@ class PodmanTui < Formula
   no_autobump! because: :bumped_by_upstream
 
   bottle do
+    manifest_sha256 "1a49fd34d163c9443e20c32b2c2604326ff9fd174c3fd5cf560a4253f4b0be8c"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d81002f5595efd25aab4539662c23117eeb9ce6cc6c34fd798184e03b8180220"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d81002f5595efd25aab4539662c23117eeb9ce6cc6c34fd798184e03b8180220"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d81002f5595efd25aab4539662c23117eeb9ce6cc6c34fd798184e03b8180220"

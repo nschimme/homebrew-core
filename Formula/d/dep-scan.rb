@@ -6,13 +6,15 @@ class DepScan < Formula
   url "https://files.pythonhosted.org/packages/db/3d/a296ae232f0e911617e2b7ef5dad49bdbebf1ff6a6bf66fdfdc4441e33b9/owasp_depscan-6.3.2.tar.gz"
   sha256 "fa35ab1b6cbcf8ade312edd8e8d5ed87b5f599938253eb413b5372e8ade4bf2e"
   license "MIT"
+  revision 2
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "97068f229d4396bede760ba474b0f764ff0a1e15279080bcace05c590f2633f7"
-    sha256 cellar: :any, arm64_tahoe:       "a65ec6c1fdfb4f2244150d17d1a52b9c92b8317836ac7eb48d0d015cc02e6776"
-    sha256 cellar: :any, arm64_sequoia:     "acda365609ab5f994c5271cbed021762beae1f475415da9d780ef76450e56721"
-    sha256 cellar: :any, arm64_linux:       "ca249a4df14bc0f699faba029a790c1f26c50665f7638761615b09d41e7898fc"
-    sha256 cellar: :any, x86_64_linux:      "76e99b11041362431b00ca70f9cdda91033f60bb8c8a0bd3a9424c1216c24ab8"
+    manifest_sha256 "cf2f83fbdcae23aeae0a3fcdec536d6be423f56047333229ca09289a4068c592"
+    sha256 cellar: :any, arm64_golden_gate: "a7adf23fd787410f1ce1145f19a9692a9b5c0ea33279c952c1be002a6b2a93e6"
+    sha256 cellar: :any, arm64_tahoe:       "eb7ed28cd02d4212c5898dee50ca559f2bfd731eb20d3b2fe03af270be203d5d"
+    sha256 cellar: :any, arm64_sequoia:     "b375ebf7ef7ca466cac60ec37f1ea83f0482bd3b5017be1582d98471987585b7"
+    sha256 cellar: :any, arm64_linux:       "3a82af466b3bfc82f6caf145f28e6f9b98275f3db720bc37bee50603e643e54b"
+    sha256 cellar: :any, x86_64_linux:      "a476a74639a21a8f6d9e92316de4a3292235c7acafaa016f4328083034da2ea8"
   end
 
   depends_on "rust" => :build
@@ -24,7 +26,8 @@ class DepScan < Formula
   depends_on "sqlite" # APSW needs a newer version of SQLite than what macOS ships with.
 
   pypi_packages package_name:     "owasp-depscan[server]",
-                exclude_packages: %w[certifi pydantic rpds-py]
+                exclude_packages: %w[certifi orjson pydantic rpds-py],
+                extra_packages:   "meteorjson"
 
   resource "aiofiles" do
     url "https://files.pythonhosted.org/packages/41/c3/534eac40372d8ee36ef40df62ec129bee4fdb5ad9706e58a29be53b2c970/aiofiles-25.1.0.tar.gz"
@@ -42,8 +45,20 @@ class DepScan < Formula
   end
 
   resource "appthreat-vulnerability-db" do
-    url "https://files.pythonhosted.org/packages/b0/06/a11fb38afa25fe72301b3f4397259b141d541b74073b9bebae4465ead86b/appthreat_vulnerability_db-6.7.7.tar.gz"
-    sha256 "3647041b5647f36aa33ad91869f12f4b6c644bd38b4c2d26998d49d120c31f7a"
+    url "https://files.pythonhosted.org/packages/47/a8/7d16e51874ced5a3a3e914e38319cd5304d52119ff64f7a5833096f6609b/appthreat_vulnerability_db-6.7.8.tar.gz"
+    sha256 "deea01856f1fd228e0466d108defd14787b9e85d527b2245d6c66702c3402027"
+
+    # orjson has unpatched critical vulnerabilities, so we use its fork meteorjson instead.
+    # https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+    # TODO: This is only a stopgap measure.
+    # Check if upstream (appthreat-vulnerability-db) has mitigated this.
+    # https://github.com/AppThreat/vulnerability-db/issues/336
+    patch do
+      file "Patches/dep-scan/appthreat-vulnerability-db-no-orjson.patch"
+      type :unofficial
+      resolves "CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189",
+               "CVE-2026-120505", "CVE-2026-120506"
+    end
   end
 
   resource "apsw" do
@@ -62,8 +77,8 @@ class DepScan < Formula
   end
 
   resource "charset-normalizer" do
-    url "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
-    sha256 "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+    url "https://files.pythonhosted.org/packages/c2/c3/cae6d3bdefd96a941ffc247c714ac4babc488a69012e11c058f6c17c6c47/charset_normalizer-3.5.3.tar.gz"
+    sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
 
   resource "click" do
@@ -112,8 +127,8 @@ class DepScan < Formula
   end
 
   resource "email-validator" do
-    url "https://files.pythonhosted.org/packages/f5/22/900cb125c76b7aaa450ce02fd727f452243f2e91a61af068b40adba60ea9/email_validator-2.3.0.tar.gz"
-    sha256 "9fc05c37f2f6cf439ff414f8fc46d917929974a82244c20eb10231ba60c54426"
+    url "https://files.pythonhosted.org/packages/c0/4d/f5e9d9de19f4b8f9e33d802fe3efb0ef96e88d4d6d45d604f335bef2f1ef/email_validator-2.4.0.tar.gz"
+    sha256 "be487bc50bc3bd832a98515a55a15649d9bec06d954fa178663190714b6c4ee1"
   end
 
   resource "flask" do
@@ -157,8 +172,8 @@ class DepScan < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
+    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
   end
 
   resource "itsdangerous" do
@@ -201,19 +216,24 @@ class DepScan < Formula
     sha256 "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
   end
 
-  resource "oras" do
-    url "https://files.pythonhosted.org/packages/c5/d2/dc4a3eb07ac779455dbfbc85cd396025ad72450ed7673a323c685cfb6774/oras-0.2.43.tar.gz"
-    sha256 "761f2b518fce50e5e9482975363ff0230f63fc65f84c09510fbcc301782a047c"
+  resource "meteorjson" do
+    url "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz"
+    sha256 "0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd"
   end
 
-  resource "orjson" do
-    url "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz"
-    sha256 "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+  resource "oras" do
+    url "https://files.pythonhosted.org/packages/c0/92/45719088d695714259d768a286639b3563e931db8e46e3820427ca6040e8/oras-0.2.44.tar.gz"
+    sha256 "4bc8ebf56f324f5ca8e2278e4ceaa906ffb5e5030d198b80c073e8338e54acf5"
   end
 
   resource "packageurl-python" do
     url "https://files.pythonhosted.org/packages/f5/d6/3b5a4e3cfaef7a53869a26ceb034d1ff5e5c27c814ce77260a96d50ab7bb/packageurl_python-0.17.6.tar.gz"
     sha256 "1252ce3a102372ca6f86eb968e16f9014c4ba511c5c37d95a7f023e2ca6e5c25"
+  end
+
+  resource "packaging" do
+    url "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
+    sha256 "c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"
   end
 
   resource "priority" do
@@ -227,8 +247,8 @@ class DepScan < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "quart" do
@@ -252,8 +272,8 @@ class DepScan < Formula
   end
 
   resource "semver" do
-    url "https://files.pythonhosted.org/packages/0e/50/2932d6434608c7d954d0d4f4b71b697260e3b40c802425fc84c1eed12440/semver-3.1.1.tar.gz"
-    sha256 "149b26cabada6f63212f97e94505d21578cb1d280cf714827f328d5e70765fea"
+    url "https://files.pythonhosted.org/packages/1c/4c/2a055b8b795e8df3c21f72a2a2ba0fb5e3b740d70d271add8738f1c67036/semver-3.2.1.tar.gz"
+    sha256 "0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"
   end
 
   resource "toml" do

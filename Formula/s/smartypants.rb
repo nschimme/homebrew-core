@@ -12,6 +12,7 @@ class Smartypants < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "c29314a7a4028c62bedc3c6c0c9a382b48ca1cb1b5959162eef6131b075c476e"
     sha256 cellar: :any_skip_relocation, all: "3de13f7bf233a663c066ff5a8b1a27ba3ceb278ac9c1e750f7f70d1723572dc4"
   end
 

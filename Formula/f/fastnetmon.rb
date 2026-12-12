@@ -4,14 +4,15 @@ class Fastnetmon < Formula
   url "https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v1.2.9.tar.gz"
   sha256 "5ecc10791af04fc1fd720a9a113060668426aa798d5b6c3921364213a31a5e9b"
   license "GPL-2.0-only"
-  revision 15
+  revision 16
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "f95d3a968d469fdd122aacb36a308cce239d1350758ea510a2b858034a6b88e9"
-    sha256 cellar: :any, arm64_tahoe:       "d81099209c20e5e451657a9521580cf78c5d747c62212e6b92e2e9090ccc1175"
-    sha256 cellar: :any, arm64_sequoia:     "0c6aefe22d27b9fa63a23e840992f58f7d42e7c6b4b4ef8b4467c5147187ad82"
-    sha256               arm64_linux:       "7edd6283c3251299d5e5f977566239e4478786aec42793c63ab1bca084c1e22e"
-    sha256               x86_64_linux:      "43ffa8f999c13b3b11f80cef9f27d09439606a34e3528eda66e209a782e48179"
+    manifest_sha256 "63f3b1424357f059b4ddbf83a2de086fb61f3e8452b5e1d321956e6bcf6aea2c"
+    sha256 cellar: :any, arm64_golden_gate: "5171a0aea5cad33ed596bbad8ced72a1bef6c8c37c5a4b0db22ea77f7e2af5b0"
+    sha256 cellar: :any, arm64_tahoe:       "79af6b5aefdca3a2e0534a1300ab49a1ef358241f2910ba79cc711c69e6f3b3a"
+    sha256 cellar: :any, arm64_sequoia:     "bf165844099701863ebad9daa20830d05983cc68d74e30cddd59f089f46eab5a"
+    sha256               arm64_linux:       "8065df4008949729e7a027b9d390c4ca879143a4b584ee056cacdcb7d5d9abb5"
+    sha256               x86_64_linux:      "3e66702b8df660fe83e4ea7c8c6bfce09b4862e2bfb68d16dc462db501557d70"
   end
 
   depends_on "cmake" => :build
@@ -32,6 +33,8 @@ class Fastnetmon < Formula
     depends_on "elfutils"
     depends_on "libbpf"
   end
+
+  allow_network_access! :test
 
   def install
     system "cmake", "-S", "src", "-B", "build",
@@ -63,14 +66,12 @@ class Fastnetmon < Formula
     cp etc/"fastnetmon.conf", testpath
     inreplace "fastnetmon.conf", %r{/tmp/(fastnetmon(?:_ipv6)?\.dat)}, testpath/"\\1"
 
-    pid = spawn opt_sbin/"fastnetmon", "--configuration_file", testpath/"fastnetmon.conf", "--log_to_console"
-    sleep 60
-
-    assert_path_exists testpath/"fastnetmon.dat"
-    assert_path_exists testpath/"fastnetmon_ipv6.dat"
-    assert_match "Incoming traffic", (testpath/"fastnetmon.dat").read
-    assert_match "Incoming traffic", (testpath/"fastnetmon_ipv6.dat").read
-  ensure
-    Process.kill "SIGTERM", pid
+    with_test_process(sbin/"fastnetmon", "--configuration_file", testpath/"fastnetmon.conf", "--log_to_console") do
+      sleep 60
+      assert_path_exists testpath/"fastnetmon.dat"
+      assert_path_exists testpath/"fastnetmon_ipv6.dat"
+      assert_match "Incoming traffic", (testpath/"fastnetmon.dat").read
+      assert_match "Incoming traffic", (testpath/"fastnetmon_ipv6.dat").read
+    end
   end
 end

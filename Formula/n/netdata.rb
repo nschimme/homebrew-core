@@ -1,9 +1,10 @@
 class Netdata < Formula
   desc "Diagnose infrastructure problems with metrics, visualizations & alarms"
   homepage "https://www.netdata.cloud/"
-  url "https://github.com/netdata/netdata/releases/download/v2.12.3/netdata-v2.12.3.tar.gz"
-  sha256 "6eb14deed1d7611c8f8969b2954432e91e631b2e45f762421873044561d80dd9"
+  url "https://github.com/netdata/netdata/releases/download/v2.13.0/netdata-v2.13.0.tar.gz"
+  sha256 "510db7699c76c44f3d4bcebec854d5a29ecdc3cf3bfadfe78e27ee7ea87f8491"
   license "GPL-3.0-or-later"
+  revision 1
 
   livecheck do
     url :stable
@@ -12,11 +13,12 @@ class Netdata < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "e674ec976ddb3aec07111a64e0869e8ba5ef62df2450405737c356ca146bb1a5"
-    sha256 arm64_tahoe:       "d86d4371bbe751004f09eca5340e84830a521a3728dffcfcffcce6b13f6d0591"
-    sha256 arm64_sequoia:     "37bfd5dc7ce1f0dcc89296558b6513f08b3699ba99923479b8db060a5b01793b"
-    sha256 arm64_linux:       "d351e2c09d6a7849147e0711dd63ce87874d0b4e8b1d968a1409902a8bb08017"
-    sha256 x86_64_linux:      "0f0b915c68690a55d03c360a3737d3d8e507513a5dc4206bb32f5eba61fac17f"
+    manifest_sha256 "46139c06edaf8f0b8e76a13e40b9306229b5dd4f66f09cffc7f4b1d12aab080a"
+    sha256 arm64_golden_gate: "e714510275e304d4575d76003a76bb577149c7fd11588815858c99d750b27909"
+    sha256 arm64_tahoe:       "d3ac511abc56df7ddff182465d2e226f65f688c36162dc4bda05133f797e271c"
+    sha256 arm64_sequoia:     "77acc61c9fb94d288431c92925566c6597ee424d479e8ceea70765a465223cb5"
+    sha256 arm64_linux:       "070b6f30496e1c5a12c393675d895eaf0abd2961b21f09bed3dd9328fca28f9b"
+    sha256 x86_64_linux:      "4443dde35a361540686edf9909bbea98a171cb8fe703234435a7d7586a12a8af"
   end
 
   depends_on "cmake" => :build
@@ -25,6 +27,7 @@ class Netdata < Formula
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "abseil"
+  depends_on "brotli"
   depends_on "dlib"
   depends_on "json-c"
   depends_on "libuv"
@@ -41,7 +44,6 @@ class Netdata < Formula
   on_linux do
     depends_on "bison" => :build
     depends_on "flex" => :build
-    depends_on "brotli"
     depends_on "elfutils"
     depends_on "freeipmi"
     depends_on "libcap"
@@ -64,19 +66,22 @@ class Netdata < Formula
     end
 
     # Install files using Homebrew's directory layout rather than relative to root.
-    inreplace "packaging/cmake/Modules/NetdataEBPFLegacy.cmake", "DESTINATION usr/", "DESTINATION "
-    inreplace "CMakeLists.txt" do |s|
-      s.gsub! %r{(\s"?(?:\$\{NETDATA_RUNTIME_PREFIX\}/)?)usr/}, "\\1"
-      s.gsub! %r{(\s"?)(?:\$\{NETDATA_RUNTIME_PREFIX\}/)?etc/}, "\\1#{etc}/"
-      s.gsub! %r{(\s"?)(?:\$\{NETDATA_RUNTIME_PREFIX\}/)?var/}, "\\1#{var}/"
-      # Fix not to use `fetchContent` for `dlib` library
-      # Issue ref: https://github.com/netdata/netdata/issues/20147
-      s.gsub! "netdata_bundle_dlib()", "find_package(dlib REQUIRED)"
-      s.gsub! "netdata_add_dlib_to_target(netdata)", ""
+    inreplace "CMakeLists.txt", "set(BINDIR usr/sbin)", "set(BINDIR sbin)"
+    inreplace %w[InstallLayout Options SystemFiles].map { |m| "packaging/cmake/Modules/Netdata#{m}.cmake" },
+              '"usr/', '"'
+    inreplace "packaging/cmake/Modules/NetdataInstallLayout.cmake" do |s|
+      s.gsub! '"etc/', "\"#{etc}/"
+      s.gsub! '"var/', "\"#{var}/"
+      s.gsub! %r{\$\{NETDATA_RUNTIME_PREFIX\}/(\$\{(?:CACHE|CONFIG|LOG|VARLIB)_DEST\})}, "\\1"
     end
 
+    # Fix not to use `fetchContent` for `dlib` library
+    # Issue ref: https://github.com/netdata/netdata/issues/20147
+    inreplace "CMakeLists.txt", "netdata_bundle_dlib()", "find_package(dlib REQUIRED)"
+    inreplace "packaging/cmake/Modules/NetdataDaemon.cmake", "netdata_add_dlib_to_target(netdata)", ""
+
     args = %w[
-      -DBUILD_FOR_PACKAGING=ON
+      -DNETDATA_PACKAGE_KIND=deb
       -DENABLE_PLUGIN_NFACCT=OFF
       -DENABLE_PLUGIN_XENSTAT=OFF
     ]

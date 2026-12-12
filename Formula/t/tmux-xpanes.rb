@@ -6,6 +6,7 @@ class TmuxXpanes < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "03fefe2b1300cf31851099a1618ba2b266d68d198c8b92e910e18a44c5ba49fe"
     sha256 cellar: :any_skip_relocation, all: "2be02befe36fe61aef1786514521572e2e4d48edbb828bc7154b1dafa629d0c4"
   end
 

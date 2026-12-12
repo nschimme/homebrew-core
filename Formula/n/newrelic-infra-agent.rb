@@ -2,8 +2,8 @@ class NewrelicInfraAgent < Formula
   desc "New Relic infrastructure agent"
   homepage "https://github.com/newrelic/infrastructure-agent"
   url "https://github.com/newrelic/infrastructure-agent.git",
-      tag:      "2.0.2",
-      revision: "acae469489d1da401fa5466631f451bcf716dc5e"
+      tag:      "2.2.2",
+      revision: "43ede73df33e8776c3cd58a42acc2aa72af6435b"
   license "Apache-2.0"
   head "https://github.com/newrelic/infrastructure-agent.git", branch: "master"
 
@@ -15,11 +15,12 @@ class NewrelicInfraAgent < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b61013efcb6dcbc5d0737cf7881f10c5a041463d2ec193c6c0640751295e4735"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0c989ab75a0e26620881a4ee33a6612ae2de9eff34582a50e2b8119b08df4fc0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5b1f60bc5b628f3d0fbb8a87e6cfc6cf9975a48b77c4b491a8fb66040859f223"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "e54d87ab12a76fc11f18452233cc98f93de3df83e4567d28f36ad79b30eae12a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "1d9ad9f033ab9ac78d999420f36af1ba8705c69cc70f00430bd0d4bc160e7442"
+    manifest_sha256 "0e7114b529f903f87d64a852a80579fb5cc776c08341ebef8570428ef4fc664f"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "a20d4adab747cfe40a135cbaf64b45cb89ac2f558b39c3505ebbb9036ffc72b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "47195edda85ee53eba85098a91d97e3e08a049f0deebd2e9961b5db3b3596af3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ecb33972f9341da0bcde64338f7542078a818d8a50330f5b97ec3ae1fa0e8290"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "fff6738f06099eb76e57d45077f66df87a2a52a495b346036e1a4fd8cede4f3d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "249ded24da8c97a4c2d72971be88588beb0234d59bae2aadc1eab62672fa3315"
   end
 
   depends_on "go" => :build

@@ -1,9 +1,10 @@
 class Lldb < Formula
   desc "Next generation, high-performance debugger"
   homepage "https://lldb.llvm.org/"
-  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
-  sha256 "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da"
+  url "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz"
+  sha256 "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
   license "Apache-2.0" => { with: "LLVM-exception" }
+  revision 1
   compatibility_version 1
   head "https://github.com/llvm/llvm-project.git", branch: "main"
 
@@ -12,11 +13,12 @@ class Lldb < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "9b3ca76ffcb19d01246904d4205d4f76168ac8f6b0ee800be3c1e8f410815f12"
-    sha256 arm64_tahoe:       "440571f9d7f30ea761f9392d946d293d1261760edbc9a9fa2d4e0225ec2eb6a2"
-    sha256 arm64_sequoia:     "4d80273d2060e73158d2326145cc5c06b412739476c1a3e05fbf073ba7bd87fe"
-    sha256 arm64_linux:       "94917b9c04d7b5f1a8b9357d6cc6900eaeb9601d377d8fd6fa9afcd73a49654b"
-    sha256 x86_64_linux:      "7994f70642cd6001b01a5d4f2c1e90191f0be1982bf471af82c2bc04cab0aae1"
+    manifest_sha256 "bcb31c44be4c8cb5d1ea79acebc94cd05053c446667c665b3937aeb9f7ee4a32"
+    sha256 arm64_golden_gate: "b7f93623a49841dade061b53654ca2d5ce9e7fafd019df6b467c4eea93b99cc4"
+    sha256 arm64_tahoe:       "24835eb74c8270681e3ebaf75fd13a725415e8a0477afa530c99ca658ecb16f3"
+    sha256 arm64_sequoia:     "70a9d2f4eaa9e4d82a5b3d1fbb36ec5985ba1cf8790168afe25bc92b89e3e7d5"
+    sha256 arm64_linux:       "58859de10251fa623809e4fa7dac6453ea8e9177f762ed723a35d4c3764b94d1"
+    sha256 x86_64_linux:      "d13e651225ec068e4925980bca05694eb91ea713a93215b945c1b7988ae1b180"
   end
 
   keg_only :provided_by_macos
@@ -46,6 +48,7 @@ class Lldb < Formula
   def install
     # Features are set ON/OFF to avoid auto-detection impacting reproducibility.
     # See https://lldb.llvm.org/resources/build.html#optional-dependencies
+    llvm_lib = formula_opt_lib(name.sub("lldb", "llvm"))
     args = %W[
       -DLLDB_ENABLE_CURSES=ON
       -DLLDB_ENABLE_LIBEDIT=ON
@@ -57,7 +60,7 @@ class Lldb < Formula
       -DLLDB_INCLUDE_TESTS=OFF
       -DLLDB_USE_SYSTEM_DEBUGSERVER=ON
       -DLLVM_BUILD_UTILS=ON
-      -DLLVM_DIR=#{formula_opt_lib(name.sub("lldb", "llvm"))}/cmake/llvm
+      -DLLVM_DIR=#{llvm_lib}/cmake/llvm
       -DLLVM_ENABLE_LTO=ON
     ]
 

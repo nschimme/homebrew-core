@@ -12,6 +12,7 @@ class RubyAT34 < Formula
   end
 
   bottle do
+    manifest_sha256 "3ce4c1c578af224f0253f9eb585ee07f952c9142dfa2533decec9da8fbb02377"
     sha256 arm64_golden_gate: "9dde7c232336b11b6958d10ed98e6488e969be718ce49135770fb3116166c9a7"
     sha256 arm64_tahoe:       "f04341646b014b6ec65633b754eadd415a436c860ffe7fe69fac9723db03ec05"
     sha256 arm64_sequoia:     "6147cec61a99720b93147f4b4efa522ee72ac59ad832271da50e4a92c0652dcb"
@@ -58,7 +59,7 @@ class RubyAT34 < Formula
     HOMEBREW_PREFIX/"lib/ruby/gems/#{api_version}/bin"
   end
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
+  def openssl = dep("openssl").name
 
   def install
     # otherwise `gem` command breaks

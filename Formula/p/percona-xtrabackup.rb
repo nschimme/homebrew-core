@@ -1,9 +1,10 @@
 class PerconaXtrabackup < Formula
   desc "Open source hot backup tool for InnoDB and XtraDB databases"
   homepage "https://www.percona.com/software/mysql-database/percona-xtrabackup"
-  url "https://downloads.percona.com/downloads/Percona-XtraBackup-9.7/Percona-XtraBackup-9.7.2-2/source/tarball/percona-xtrabackup-9.7.2-2.tar.gz"
-  sha256 "b7d2e4fa7407a000d26870022ac382ae5187523dcecd83037f35d7374be58064"
+  url "https://downloads.percona.com/downloads/Percona-XtraBackup-9.7/Percona-XtraBackup-9.7.2-3/source/tarball/percona-xtrabackup-9.7.2-3.tar.gz"
+  sha256 "9b810d2e4135315314880718f6c30266e48b33aa7cd17f36ca8f943072bef1d2"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     url "https://www.percona.com/wp-admin/admin-ajax.php", post_form: {
@@ -19,11 +20,12 @@ class PerconaXtrabackup < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "f9dc496432fbff606528af3acd5d1120e56c5640534d8a127cac863d19b6153a"
-    sha256 arm64_tahoe:       "d92a1a4a4df80b9add4eeace8b6b24d42393fe19b098af5077fbb9973bb4a5b5"
-    sha256 arm64_sequoia:     "e1856d613879a8bb08cb17bdcb5142b167ed4b6512ac06c4d3ed2bdf8fbb13b4"
-    sha256 arm64_linux:       "f0f2e1151b1f92d80bc4e4fa839e231cc83d9b5ec37edd7310dcfafa05cfae9d"
-    sha256 x86_64_linux:      "fd8010b6991d96a8c121cd62c145a1d660ab2488eb19cbe73f46f0289cd1a4db"
+    manifest_sha256 "110a9cb0b2acb4375ffb44fc1927e0c531fb69a023dd3ac5dcef837c8aa48f43"
+    sha256 arm64_golden_gate: "11d964f5c1d9ac6ff5fea9dbc6ac882e9b9107756731404354cf748e5d17c1a7"
+    sha256 arm64_tahoe:       "de70aec9a56b2ca0a1a328a7d915e5dae9f1e6c31ece7c5a87781e3859653ea7"
+    sha256 arm64_sequoia:     "f6b8ce3250a94246cfe5d1e72520327d3c0ede8b66a604f9e2d35d796a7f087e"
+    sha256 arm64_linux:       "eb83df098cd61521f1dcf05a658d255c8ce2f284f2df3c18a1dad1d41910d44a"
+    sha256 x86_64_linux:      "04ddcab926000296967fd93b4c5d7655982366c20000968e4763e930606220a8"
   end
 
   depends_on "bison" => :build # needs bison >= 3.0.4
@@ -84,9 +86,10 @@ class PerconaXtrabackup < Formula
     # Avoid installing manpages that conflict with MySQL / Percona Server
     inreplace "CMakeLists.txt", /^\s*ADD_SUBDIRECTORY\(man\)$/, ""
 
-    icu4c = deps.map(&:to_formula).find { |f| f.name.match?(/^icu4c@\d+$/) }
     # -DWITH_FIDO=system isn't set as feature isn't enabled and bundled copy was removed.
     # Formula paths are set to avoid HOMEBREW_HOME logic in CMake scripts
+    openssl_prefix = dep("openssl").opt_prefix
+    icu4c_prefix = dep("icu4c").opt_prefix
     cmake_args = %W[
       -DBUILD_CONFIG=xtrabackup_release
       -DCOMPILATION_COMMENT=Homebrew
@@ -95,8 +98,8 @@ class PerconaXtrabackup < Formula
       -DWITH_MAN_PAGES=ON
       -DINSTALL_MYSQLTESTDIR=
       -DBISON_EXECUTABLE=#{formula_opt_bin("bison")}/bison
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
-      -DWITH_ICU=#{icu4c.opt_prefix}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
+      -DWITH_ICU=#{icu4c_prefix}
       -DWITH_SYSTEM_LIBS=ON
       -DWITH_EDITLINE=system
       -DWITH_LZ4=system
@@ -142,8 +145,7 @@ class PerconaXtrabackup < Formula
     assert_match "Failed to connect to MySQL server", output
 
     system mysql_bin/"mysqld", *mysqld_args, "--initialize-insecure"
-    pid = spawn(mysql_bin/"mysqld", *mysqld_args)
-    begin
+    with_test_process(mysql_bin/"mysqld", *mysqld_args) do
       sleep 5
       output = shell_output("#{bin}/xtrabackup #{xtrabackup_args.join(" ")} 2>&1")
       refute_match "[ERROR]", output
@@ -151,7 +153,6 @@ class PerconaXtrabackup < Formula
       assert_path_exists testpath/"backup/xtrabackup_info"
     ensure
       system mysql_bin/"mysqladmin", *mysqladmin_args, "shutdown"
-      Process.kill "TERM", pid
     end
   end
 end

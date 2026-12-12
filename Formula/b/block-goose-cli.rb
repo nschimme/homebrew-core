@@ -1,8 +1,8 @@
 class BlockGooseCli < Formula
   desc "Open source, extensible AI agent that goes beyond code suggestions"
   homepage "https://goose-docs.ai/"
-  url "https://github.com/aaif-goose/goose/archive/refs/tags/v1.60.1.tar.gz"
-  sha256 "f8745160e5c36190d6d0b69377fb8a5bd1aa2961f1b0a6a289218b5c11cdf7c7"
+  url "https://github.com/aaif-goose/goose/archive/refs/tags/v1.63.0.tar.gz"
+  sha256 "30edca24e78d1f656249e2c232ecef3b579e60982ef8cfad9e6d1abf891f6683"
   license "Apache-2.0"
   head "https://github.com/aaif-goose/goose.git", branch: "main"
 
@@ -12,11 +12,12 @@ class BlockGooseCli < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "fcc37931a692a807150458a75d3a2edaaa53cd114e0a7bb069a2883aeadbe504"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "e774840036510fcc494b96840823af942c6060e6e257c8b9ab242efe90889586"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac6ba12290bd133009937e3613ed6cbd2de1d9977f39d40ca59389f04c57ff40"
-    sha256 cellar: :any,                 arm64_linux:       "bd5a5b9dfcf06b29440b5e80291e31ad6d87f3ea5014c550a9cd4d3afb5fe652"
-    sha256 cellar: :any,                 x86_64_linux:      "4f81b1da5322441b8262088dd82819cbce67203991b67a1e65037224afedc51c"
+    manifest_sha256 "5ca64a0be8bb7019add83c8bd124a9b7c8552caac228221c46077e50c4bbfe79"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d799f6320d583d36f76972ed335d3ece2c023b93815d8d5f8e48740ed463fb55"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "4a2fbc7ed457fa86ac5efcfc2fb69854ee1355cb434b6d443ff504f0e4629be7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5dcf49f9babeea356ba4e1ee503650c6ec43db1e367cc05c8243321abfa09774"
+    sha256 cellar: :any,                 arm64_linux:       "ac561189a2d6525a18e4324bf23c8b91928cfa9dd7fde3869de164d4154464b3"
+    sha256 cellar: :any,                 x86_64_linux:      "bb2159cb07a19f1880e8ee3d2adbdce15553435299642b42eeaae09780d2c788"
   end
 
   depends_on "cmake" => :build

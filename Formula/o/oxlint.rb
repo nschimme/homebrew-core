@@ -1,8 +1,8 @@
 class Oxlint < Formula
   desc "High-performance linter for JavaScript and TypeScript written in Rust"
   homepage "https://oxc.rs/"
-  url "https://github.com/oxc-project/oxc/archive/refs/tags/oxlint_v1.94.0.tar.gz"
-  sha256 "b1db39aa7bbd784855c0633c0f402239bd3b6423ddbe27417a41180a1ab5a41e"
+  url "https://github.com/oxc-project/oxc/archive/refs/tags/oxlint_v1.97.0.tar.gz"
+  sha256 "f2e9f6481b096b977d4d0135af18a1ab8bcff3ae2b179ca6009a2a6b091ffc21"
   license "MIT"
   head "https://github.com/oxc-project/oxc.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Oxlint < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "04416414178def27a841411ae48d33370bd9e5c97a1e3b9c8af366e99d10d8f2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "328d48a748e844772353f14e70751b3793ab265ff2392666bf706f14bf76b4cd"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcc9927d1be97b258e6007b6256c55bc22ae95f6b9beb88e01afb78a02832b4b"
-    sha256 cellar: :any,                 arm64_linux:       "96a3418be1058446264881163c1e98b9e343c4498e5302f7347851e560ef00fa"
-    sha256 cellar: :any,                 x86_64_linux:      "ed85c9cf5360f68bba7e59cb9294335cdd2bbb079165220757a43ab735466963"
+    manifest_sha256 "b64b4f7fa0e69561484a3a27d7173221c89acb488f6b4cf5cb6227a3919cde53"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "da199dab76959b6c522f1effb3f81022f9e76e7bd6dba2f609215c821adc676d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "20cc99d11b3c8e0349c567f7bbfb6d228790f6615e711d9bd8d09a1254f5f8d0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ac1c372fbe7d4d9bdc55689558540d12f84e58ad4e8ed4ae2c449eb80f4f0f04"
+    sha256 cellar: :any,                 arm64_linux:       "50d9ffa66d1474e96a071936288608f4ddc0299f836c2c618afa7fe89340644e"
+    sha256 cellar: :any,                 x86_64_linux:      "2e572c206223fd38212e1182e921267bb7508cf0c3a227485000989ba6ae176c"
   end
 
   depends_on "rust" => :build

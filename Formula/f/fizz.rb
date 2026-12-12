@@ -1,18 +1,19 @@
 class Fizz < Formula
   desc "C++14 implementation of the TLS-1.3 standard"
   homepage "https://github.com/facebookincubator/fizz"
-  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "3f481c7157e91ff3dbede77290db539355f297db73f74593c81bf7c602229ebe"
+  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.12.07.00.tar.gz"
+  sha256 "ea44831c58e569a04bb331e510846f91000537d3b52e175a8be21c6746ef4ca7"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/facebookincubator/fizz.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "d1267d8783b062c17a8df55f4a68abb9bc0186778db1fbbd90347413013c95fc"
-    sha256 cellar: :any, arm64_tahoe:       "f0eb9774bf079da29203cc66b8587c556fbe7723d766a22743fefb197ace0d58"
-    sha256 cellar: :any, arm64_sequoia:     "c34e4f729e65c23fa8181e54bac64bb91ac72e1b315264869354e309f96b1131"
-    sha256 cellar: :any, arm64_linux:       "201a84563e1827617fddfd7007e6691a87757b8b951820a6ff42361c421ad35a"
-    sha256 cellar: :any, x86_64_linux:      "ff3dcee7eecd494aa4d2ff26ae6da968dd0055a887581e12a634e203db32a90b"
+    manifest_sha256 "99d9c556a189e69f9538a985eeeb1507470e73ed177b80bb4b9379e6fc87c029"
+    sha256 cellar: :any, arm64_golden_gate: "4f39273e8553571bc8766794c518074e8ea09d31a8bae04146df0046a94028df"
+    sha256 cellar: :any, arm64_tahoe:       "b19adc8edd07f98dc0718bb578777c01b61bea70c9865e8307a13419314f9007"
+    sha256 cellar: :any, arm64_sequoia:     "a8ec1e5e7b945005cf67b18bb4fe3310e4bd50b6314cd41a674115ca79cd74d3"
+    sha256 cellar: :any, arm64_linux:       "5e723f634413e41f2cff5e531dad3c5963a680db23d557832bf9ad9ee9468458"
+    sha256 cellar: :any, x86_64_linux:      "3fb8f2b15fbabf6bcc81b78cd5bf7ed59bc735855b9b9ca1db5d6064c14744f5"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -85,7 +86,8 @@ class Fizz < Formula
 
     ENV.delete "CPATH"
 
-    args = ["-DCMAKE_PREFIX_PATH=#{formula_opt_prefix("openssl@4")}"]
+    openssl_prefix = dep("openssl").opt_prefix
+    args = ["-DCMAKE_PREFIX_PATH=#{openssl_prefix}"]
     args << "-DCMAKE_BUILD_RPATH=#{lib};#{HOMEBREW_PREFIX}/lib" if OS.linux?
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     system "cmake", "--build", "build"

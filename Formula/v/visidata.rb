@@ -8,6 +8,7 @@ class Visidata < Formula
   license "GPL-3.0-or-later"
 
   bottle do
+    manifest_sha256 "55dc56f62d3a1f7915d3b1a9e5605b91e259ab3e1977ac6d63a432a5de672844"
     sha256 cellar: :any_skip_relocation, all: "1b214353a03642fa1a91a7315500e026fa5d7084edbd8f185a54ae094c9699c0"
   end
 
@@ -44,6 +45,8 @@ class Visidata < Formula
     url "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz"
     sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
+
+  allow_network_access! :build
 
   def install
     virtualenv_install_with_resources

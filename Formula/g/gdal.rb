@@ -1,10 +1,9 @@
 class Gdal < Formula
   desc "Geospatial Data Abstraction Library"
   homepage "https://gdal.org/en/stable/"
-  url "https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.gz"
-  sha256 "5e0c388d83da2d686cc00a40272882432cdb54edff43d4af173e532844a0a0ea"
+  url "https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.gz"
+  sha256 "5322358853bffd5d62f1123cfffb54197cfef71fb750fc5b5d549ad795f005ca"
   license "MIT"
-  revision 7
   compatibility_version 2
 
   livecheck do
@@ -13,11 +12,12 @@ class Gdal < Formula
   end
 
   bottle do
-    sha256 arm64_golden_gate: "679a8015e90480dec96876b25cb17388f2339ee45c5b22f04e6f664cc3ab7046"
-    sha256 arm64_tahoe:       "911f155bd8c2599f6dd986e1ec681f9eac66ab16276b20276358cea4de62d9b4"
-    sha256 arm64_sequoia:     "87bdf577304f6fd7280dcb12ac83931998ba98c9b6934b7aa3d4ce4105e6b306"
-    sha256 arm64_linux:       "264bb1627b53cbd622c58a021e159800bda28acc289798c0ddbafdd61a3da7be"
-    sha256 x86_64_linux:      "546593d0de0869a8a64a02a512e8711386b2ec9451f3db6e6128d48fbdf582fe"
+    manifest_sha256 "9d1ee94bc2940fb38bd63bba80c40b5f6fce915aef817e8fa729d538b127f7b9"
+    sha256 arm64_golden_gate: "8ddf0e6e143a60702e6462d1740ca30d7a7041fb83b1e3193ce7dade3203a76b"
+    sha256 arm64_tahoe:       "0bb6b900f570900567fb9647b680ffaa8ed497726343cbd548e4d5295bd7b184"
+    sha256 arm64_sequoia:     "bbab3ead2c499e3bd646b38389fcfcbaa405b6e0c209427d0fe1a7e78c82101a"
+    sha256 arm64_linux:       "2389b6748486524bb88dc74ec04f3c99f588411d48e8ed8aec7eb289bba99c18"
+    sha256 x86_64_linux:      "3f212f3e65677883c8da3b620dd967aa1f73c0d6e21ec620214a621b2dffb7e4"
   end
 
   head do
@@ -108,7 +108,8 @@ class Gdal < Formula
 
     osgeo_ext = site_packages/"osgeo"
     rpaths = [rpath, rpath(source: osgeo_ext)]
-    ENV.append "LDFLAGS", "-Wl,#{rpaths.map { |rp| "-rpath,#{rp}" }.join(",")}"
+    linker_rpaths = rpaths.map { |rp| "-rpath,#{rp}" }.join(",")
+    ENV.append "LDFLAGS", "-Wl,#{linker_rpaths}"
     # keep C++ standard in sync with `abseil.rb`
     args = %W[
       -DENABLE_PAM=ON

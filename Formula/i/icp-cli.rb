@@ -1,17 +1,18 @@
 class IcpCli < Formula
   desc "Development tool for building and deploying canisters on ICP"
   homepage "https://dfinity.github.io/icp-cli/"
-  url "https://github.com/dfinity/icp-cli/archive/refs/tags/v1.8.0.tar.gz"
-  sha256 "85e37d5140f20e79a8300bea4f72ede53eb16a2de978605c511592489880ce26"
+  url "https://github.com/dfinity/icp-cli/archive/refs/tags/v1.10.0.tar.gz"
+  sha256 "52c0033a2d7a4bcea2bb974744a3cab4867ac6a1f02d2f9d10f5d454e05b65d1"
   license "Apache-2.0"
   head "https://github.com/dfinity/icp-cli.git", branch: "main"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "6a356049d2aee13601aef8087460405f5a4758b27e602f96dbb9649fb29c4696"
-    sha256 cellar: :any, arm64_tahoe:       "92b321d635a00feaa17be3e37352bf7d7644d9a329e8416413ee9ca10d35aee5"
-    sha256 cellar: :any, arm64_sequoia:     "c3e199dc813e9de16acd93eb3e22cca0fe8987ac1bef9a17a3969ed9e9a2bd28"
-    sha256 cellar: :any, arm64_linux:       "d55f2cf0674a5b53c103023f3c799f2e8a9c0bb2e8d95a62fc44e52d6363677a"
-    sha256 cellar: :any, x86_64_linux:      "04fdc734e697fb9d7115ad107a5e0cab27baa5684d573ee52619f437cf1611b9"
+    manifest_sha256 "64375cdd34666f8badc7ae3c601bf05136b2fa2bbc3232ed10a388ad169f886a"
+    sha256 cellar: :any, arm64_golden_gate: "af294982174459a8e66b481b9a4bb2fb72f2d993c9413ba0576bf7d5117a6ca4"
+    sha256 cellar: :any, arm64_tahoe:       "1c84843e732006ae14491c8d6baeacb0bb59e716281028ef3f8e3fd8eacad944"
+    sha256 cellar: :any, arm64_sequoia:     "a9d773caaa594c46ef8f7234c5eff8af9905d6a687b0e104a1b8ec64418ae181"
+    sha256 cellar: :any, arm64_linux:       "18815a24e77480a32b16e06329db4895fb11fe3ec0e6fe6fa5c4e48362bb5631"
+    sha256 cellar: :any, x86_64_linux:      "9bd7dcadac05a8bbb35c133a87a184c74fe98a2b0e0a68bd0ba6bb9aab733b31"
   end
 
   depends_on "lld" => :build # for `wasm-ld`
@@ -58,8 +59,6 @@ class IcpCli < Formula
 
   deny_network_access!
 
-  def openssl = deps.map(&:name).find { |d| d.match?(/^openssl(@\d+(\.\d+)*)?$/) }
-
   def fetch
     system "cargo", "fetch", *std_cargo_fetch_args
     cd "crates/icp-cli/recover-cycles-canister" do
@@ -69,7 +68,7 @@ class IcpCli < Formula
 
   def install
     ENV["ICP_CLI_BUILD_DIST"] = "homebrew-core"
-    ENV["OPENSSL_DIR"] = formula_opt_prefix(openssl)
+    ENV["OPENSSL_DIR"] = dep("openssl").opt_prefix
     ENV["CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_LINKER"] = "wasm-ld"
     ENV.append_to_rustflags "--sysroot #{HOMEBREW_PREFIX}"
 

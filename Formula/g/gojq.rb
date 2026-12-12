@@ -8,6 +8,7 @@ class Gojq < Formula
   head "https://github.com/itchyny/gojq.git", branch: "main"
 
   bottle do
+    manifest_sha256 "c5b2040385d52a30de65b38ddbadbf6cfecdd699f33722c7ca37d36683563e25"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "f967ca6adea7be805164edec6f8dcefb754ea58e1ebd36593c403e4c77bc30fb"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "f967ca6adea7be805164edec6f8dcefb754ea58e1ebd36593c403e4c77bc30fb"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "f967ca6adea7be805164edec6f8dcefb754ea58e1ebd36593c403e4c77bc30fb"

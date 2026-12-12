@@ -6,6 +6,7 @@ class ContentfulCli < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "b2422e2e6f7bd39c9460d180c645de34bf167e5fad2dd1192df26d31b1f25f39"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "eebf606c30412bbbf555108b60e4f068fbb63907b21f173ecab0941d2864ab10"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "eebf606c30412bbbf555108b60e4f068fbb63907b21f173ecab0941d2864ab10"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "eebf606c30412bbbf555108b60e4f068fbb63907b21f173ecab0941d2864ab10"
@@ -14,6 +15,8 @@ class ContentfulCli < Formula
   end
 
   depends_on "node"
+
+  allow_network_access! :build
 
   def install
     # The npm release is already transpiled; do not install its native build-only compiler.

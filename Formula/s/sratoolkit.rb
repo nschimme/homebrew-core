@@ -23,6 +23,7 @@ class Sratoolkit < Formula
   end
 
   bottle do
+    manifest_sha256 "151a16434b1fdb5f44a124a47c03abe906a124ca3368919b17d64dbbc2707ab7"
     sha256 cellar: :any,                 arm64_golden_gate: "c3ce8ec61a97cdaafaf0347df1e8496dc51c7acdfb32eb0f5cae316210b65ca6"
     sha256 cellar: :any,                 arm64_tahoe:       "ea15253c72d8bfbac1caaefac0cf90bc48d6a215af38d5d0b8af0cae50be524d"
     sha256 cellar: :any,                 arm64_sequoia:     "2eb1898cc5afb9fb2e81c1f56a25cdea78385d8a1236721723f36a2223a59c66"

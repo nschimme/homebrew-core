@@ -1,9 +1,8 @@
 class Sccache < Formula
   desc "Used as a compiler wrapper and avoids compilation when possible"
   homepage "https://github.com/mozilla/sccache"
-  # TODO: Migrate to `openssl@4` after https://github.com/mozilla/sccache/issues/2780 is resolved
-  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "2da079033cd19fd8e2a09f56f9a7d9d1a72d591ff3acdc47d95b920145cf2671"
+  url "https://github.com/mozilla/sccache/archive/refs/tags/v0.21.0.tar.gz"
+  sha256 "9c4e1b4f0da88a35b4018141d8331535b538a662027d8138b39d1f8099df7027"
   license "Apache-2.0"
   head "https://github.com/mozilla/sccache.git", branch: "main"
 
@@ -13,18 +12,19 @@ class Sccache < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "b6bfdee03ac342b05651bd8dfd5ed432ec777c3546a4b30b9551b07d548998c1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "7270ad53a598948172dc7603d84bddb80efdced568ea5707fb5b4942cf8aedc4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "afe7d11a3ef2dc181b849c73815abeeb13d478768c566b9b1f935dd8711bcd8b"
-    sha256 cellar: :any,                 arm64_linux:       "4e916202f37c48ee3c0c30b83d3a77ec0ee30ce42409597569a099cbf0575b3c"
-    sha256 cellar: :any,                 x86_64_linux:      "18964bb16d5f0df652ddc0705fdd1687e7c884fa4314a1f1b905bd475879dafc"
+    manifest_sha256 "edc7f1247d868ffb981ff78525c1058e695a17ce3f92e96b54a2b72a0b3a13c9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "d92be9bcd8e40763bfbb084136ca41c3a5c7895df2db2882cfeb775918fab92d"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "adc6f057d117789a69d11c2499f6933022894aba921b8d740c735e2df845728a"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3de147b02da621233ff502b4f6c7fbb789dedef1c186626d2fa1b4ad51de6a17"
+    sha256 cellar: :any,                 arm64_linux:       "04ec011cf8d36f97727d00a5b2a6b0d78040c9cd13480abc4a6979e013df6d2f"
+    sha256 cellar: :any,                 x86_64_linux:      "c950b443546442c9f8db8b12a0a50c7bcfbbb253f47f41562918a745070a8fa6"
   end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
 
   on_linux do
-    depends_on "openssl@3" # Uses Secure Transport on macOS
+    depends_on "openssl@4" # Uses Secure Transport on macOS
   end
 
   # `test do` block starts a local sccache server

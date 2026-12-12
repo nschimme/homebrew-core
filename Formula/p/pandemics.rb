@@ -7,6 +7,7 @@ class Pandemics < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "77742d74cf268e8fea2ed84111c175b1cae4ca44e7c33915c1b72dc95aa109b8"
     sha256 cellar: :any_skip_relocation, all: "56f5dfc850d49885e631d590e330b5555985312ec11a483ac8001b3ca9f5be46"
   end
 

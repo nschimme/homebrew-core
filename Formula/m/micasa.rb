@@ -6,6 +6,7 @@ class Micasa < Formula
   license "Apache-2.0"
 
   bottle do
+    manifest_sha256 "0bdc91c7850aaeacde6914a86456b4b3f048838a88a434b3a24ebbdaecd0c8b4"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3afb0919e7cb736e73bc0b0c40ca38d865a5fb771de0e068cdd50a10c67018f6"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "3afb0919e7cb736e73bc0b0c40ca38d865a5fb771de0e068cdd50a10c67018f6"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3afb0919e7cb736e73bc0b0c40ca38d865a5fb771de0e068cdd50a10c67018f6"

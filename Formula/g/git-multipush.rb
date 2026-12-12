@@ -8,6 +8,7 @@ class GitMultipush < Formula
 
   bottle do
     rebuild 2
+    manifest_sha256 "cfd08732560b9c4257093be027ae16a1fe616495b311c91e0b561de9a43541fa"
     sha256 cellar: :any_skip_relocation, all: "74cbae277a623c4ffc3d8b597734d05741cc549a2021de8c25eef4fc9ac4aa25"
   end
 

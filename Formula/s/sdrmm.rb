@@ -1,16 +1,17 @@
 class Sdrmm < Formula
   desc "Modular, client-server software-defined radio"
   homepage "https://github.com/Newspicel/sdrminusminus"
-  url "https://github.com/Newspicel/sdrminusminus/releases/download/v2.4.4/sdrmm-2.4.4-src.tar.gz"
-  sha256 "d90b9d5cb4a665cf9f0125071652368ceb0a57225b0fb784bb207cedb7628b30"
+  url "https://github.com/Newspicel/sdrminusminus/releases/download/v2.5.3/sdrmm-2.5.3-src.tar.gz"
+  sha256 "ea263101accda0d5fddb24a368246f69ba4b9cb436596c279ba4101c58ce2db7"
   license "AGPL-3.0-or-later"
 
   bottle do
-    sha256 cellar: :any, arm64_golden_gate: "87c2352059327c2875b4d0faa362924f8e52d3e85da15b9c0181477e2597779e"
-    sha256 cellar: :any, arm64_tahoe:       "f4a658da4e095835bf10ac8ec35ceaaac85a721b77321f9c0b7fe96bc0bf5b13"
-    sha256 cellar: :any, arm64_sequoia:     "81a4f5b2c61343f575750053e348a2093d4b7a95b7219125c866e8b27ea54ed5"
-    sha256 cellar: :any, arm64_linux:       "6d9bfc91a3ed8acc9764d64194751fadef03de639375b97fe92a689f9a69ab99"
-    sha256 cellar: :any, x86_64_linux:      "b67852d0231180c02a449134d466253bf09e3365fbef442d7275e628d54c69d1"
+    manifest_sha256 "a3b2613fe59fde7d98b79169323aa78ee5c24021c24606986730300944af1a90"
+    sha256 cellar: :any, arm64_golden_gate: "f0dcb0507bc72e7d1bf11ea79c8bef85c3558c4be469d502a2a6cc31cecf1d1e"
+    sha256 cellar: :any, arm64_tahoe:       "98a355ab01b24dc1c2f6534e64dda20134fb18dfb6abdebcb739dbaf953b079e"
+    sha256 cellar: :any, arm64_sequoia:     "248125d5cef5b478786e0a3f00f8bad0f499fb79a26be10a6502ced976e6252c"
+    sha256 cellar: :any, arm64_linux:       "d1fc360cf275d442ccdabaa351590f4a12812dc324c9614648174d3e2ef1cc67"
+    sha256 cellar: :any, x86_64_linux:      "8258025c9429d5d93053b79a59d13f09ce511e51339775cfca92fbdb793d7c6e"
   end
 
   depends_on "cmake" => :build

@@ -10,6 +10,7 @@ class OscCli < Formula
 
   bottle do
     rebuild 1
+    manifest_sha256 "111f871553f62b0c245cb2daffde6fecd85256a782e1b2ae1dae4730b1f59fee"
     sha256 cellar: :any_skip_relocation, all: "c302da506def984034f833df3da284ebdfcf8ada9fcfe34569efc142ca3a3b2b"
   end
 

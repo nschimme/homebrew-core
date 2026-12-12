@@ -7,6 +7,7 @@ class Gittuf < Formula
   head "https://github.com/gittuf/gittuf.git", branch: "main"
 
   bottle do
+    manifest_sha256 "29ebe6e47351dca7140121e81edcf356ec73c7bfe60779027428f3f62b91df63"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "0bb9ef84ce28d3933c1fc0e62d60d4f41f9bdd10b9bbc4ed9dbcd9330252803d"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0bb9ef84ce28d3933c1fc0e62d60d4f41f9bdd10b9bbc4ed9dbcd9330252803d"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0bb9ef84ce28d3933c1fc0e62d60d4f41f9bdd10b9bbc4ed9dbcd9330252803d"

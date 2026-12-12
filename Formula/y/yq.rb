@@ -13,6 +13,7 @@ class Yq < Formula
   end
 
   bottle do
+    manifest_sha256 "98e521e242da29f1cfe05eb72a6a7e30e71380294c06c73e2386871066ba60c7"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ebcabd62fd524873c22ed5b86efaed3ed60d1563f89e1896be436ecc08efec3f"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "ebcabd62fd524873c22ed5b86efaed3ed60d1563f89e1896be436ecc08efec3f"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ebcabd62fd524873c22ed5b86efaed3ed60d1563f89e1896be436ecc08efec3f"

@@ -1,13 +1,12 @@
 class CeresSolver < Formula
   desc "C++ library for large-scale optimization"
-  homepage "http://ceres-solver.org/"
+  homepage "https://ceres-solver.org/"
   license "BSD-3-Clause"
   revision 6
   compatibility_version 1
 
   stable do
-    url "https://distfiles.macports.org/ceres-solver/ceres-solver-2.2.0.tar.gz"
-    mirror "http://ceres-solver.org/ceres-solver-2.2.0.tar.gz"
+    url "https://ceres-solver.org/ceres-solver-2.2.0.tar.gz"
     sha256 "48b2302a7986ece172898477c3bcd6deb8fb5cf19b3327bc49969aad4cede82d"
 
     depends_on "gflags"
@@ -23,11 +22,12 @@ class CeresSolver < Formula
   end
 
   livecheck do
-    url "http://ceres-solver.org/installation.html"
+    url "https://ceres-solver.org/installation.html"
     regex(/href=.*?ceres-solver[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
   bottle do
+    manifest_sha256 "f1b2f43bfa4ea0cea36c1caa5942465bf1145595be1d3b859856e0f5319722c5"
     sha256 cellar: :any,                 arm64_golden_gate: "9d27f4a4963615280f74b88bfc54b46fc2245f39ed76822f6f6e5f27dc71001f"
     sha256 cellar: :any,                 arm64_tahoe:       "8bca5dac2f24d423391151bf8fb69c53b119eb94e5ba899f95fe961cac036ee7"
     sha256 cellar: :any,                 arm64_sequoia:     "05cf5a6bb6673ae173ed0832fdd1fa8fcfe5a7fd4db1947510f0f61501d94984"
@@ -44,11 +44,10 @@ class CeresSolver < Formula
   end
 
   depends_on "cmake" => [:build, :test]
-  depends_on "eigen"
+  depends_on "eigen" => :no_linkage
   depends_on "metis"
   depends_on "openblas"
   depends_on "suite-sparse"
-  depends_on "tbb"
 
   deny_network_access!
 
@@ -58,7 +57,7 @@ class CeresSolver < Formula
     system "cmake", "-S", ".", "-B", "homebrew-build",
                     "-DBUILD_SHARED_LIBS=ON",
                     "-DBUILD_EXAMPLES=OFF",
-                    "-DLIB_SUFFIX=''",
+                    "-DCMAKE_DISABLE_FIND_PACKAGE_TBB=ON", # avoid unused TBB linkage
                     *std_cmake_args
     system "cmake", "--build", "homebrew-build"
     system "cmake", "--install", "homebrew-build"
@@ -68,7 +67,7 @@ class CeresSolver < Formula
   test do
     cp pkgshare/"examples/helloworld.cc", testpath
     (testpath/"CMakeLists.txt").write <<~CMAKE
-      cmake_minimum_required(VERSION 3.10)
+      cmake_minimum_required(VERSION 4.0)
       project(helloworld)
       find_package(Ceres REQUIRED COMPONENTS SuiteSparse)
       add_executable(helloworld helloworld.cc)

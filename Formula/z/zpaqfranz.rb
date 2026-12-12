@@ -1,8 +1,8 @@
 class Zpaqfranz < Formula
   desc "Deduplicating command-line archiver and backup tool"
   homepage "https://github.com/fcorbelli/zpaqfranz"
-  url "https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/65.21.tar.gz"
-  sha256 "2e2d5b9476f9b84a0c4ca55d199682e5e06980de21a233c2714f6e91df198efe"
+  url "https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/66.4.tar.gz"
+  sha256 "9cf877e143779de0d64f086df76c55526024f832c263d43df6d5ab43b4761b5d"
   license all_of: [:public_domain, "MIT", "Zlib", "Unlicense", "BSD-2-Clause", "Apache-2.0"]
   head "https://github.com/fcorbelli/zpaqfranz.git", branch: "main"
 
@@ -14,11 +14,12 @@ class Zpaqfranz < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "391cf6d1d9d96972a8e97fd03c333054edda2f67285f9d603f5532d5627fd019"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "a0503e70a48a9f9dbaa7660c18b1d4849fc33797f8b9396c5d97dd13fcb47650"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "58da9751a8cce539dfc7624d3a9ffb642e092ac50dc3a23ec80c83574052d010"
-    sha256 cellar: :any,                 arm64_linux:       "5c208eb987ea579789cd443a368ee813bb3576a651a5437efbe650676fe67eeb"
-    sha256 cellar: :any,                 x86_64_linux:      "3f6bcf423fdcc0573f7e04ca890ca5bdcb2e07716503dd1ad64b5c830110e5cf"
+    manifest_sha256 "23a0486e3a38b5b30223389192ada5a88c0c708a6b59915138624184973fe0e9"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "1c92cb92e8ccced14bb322dcce606c55363ee276aa63389e5849a59d662fe9d5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "87d4bd3fabceeca8c40a3959fcf73d306bfbd0dd8eb3e81369dfa3c51d77d738"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ad5822d9dbc263a703bdc996ae6c05bf2557332f0ba1c90f0ae718d973672360"
+    sha256 cellar: :any,                 arm64_linux:       "dc46509c6a9830669972e512fb32eb686bbb1b1a61c99b9f71dc5ac029956b2d"
+    sha256 cellar: :any,                 x86_64_linux:      "3d1875167f1f210fa251f78ecea9892ea09911ec2ede27a3643ecfd94bd16f6f"
   end
 
   deny_network_access!

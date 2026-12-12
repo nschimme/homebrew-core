@@ -1,18 +1,19 @@
 class Ttl < Formula
   desc "Modern traceroute/mtr-style TUI with hop stats and ASN/geo enrichment"
   homepage "https://github.com/lance0/ttl"
-  url "https://github.com/lance0/ttl/archive/refs/tags/v0.26.0.tar.gz"
-  sha256 "cb646a4a6dce6d5a4cd6913559a04a04a67fa06de539fba9314aaf51cf28275a"
+  url "https://github.com/lance0/ttl/archive/refs/tags/v0.27.2.tar.gz"
+  sha256 "8e14952e2e1de73a2fd58a717aed6549a952ae10aa270f4aee1e8d12a252d581"
   license "MIT"
 
   head "https://github.com/lance0/ttl.git", branch: "master"
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "01fdbc89f70227cb381c8aea20993e32c74dd399fe49b96525877cb649a2712a"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "540482f91198db1b75c439836879ae38e6f6a5fba3eb0f2ed9e7cc317e233836"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "10939ac76a96b9358d1abe0d56d6591e144ebee334c424c822e65cb1ec5135a1"
-    sha256 cellar: :any,                 arm64_linux:       "af46357a80bf9d081bc0cffb7a9b946cd131ccd1aab372f4fb3b3f5f053b00a7"
-    sha256 cellar: :any,                 x86_64_linux:      "8d2fe0ab62d49214a4c3229b5bd4e93a0e8827f05c778d75f540ca71ffdcc22e"
+    manifest_sha256 "4924a5b062905a2d211e61139fa092d0a051cd754ed6338cf60ab26a3ac2b130"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "080c959d7883454bf0032ffea2848274b2dafe3cfa39276b258ac995d564780b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "87a6a232fd546c3e43bf33379426542f050359a571c2a49faea8a9f533dd084b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "dcfe59908c6e9a8de1e20eb3a44f72fa4ff4beec7ee4f0d694d8bf6deed57deb"
+    sha256 cellar: :any,                 arm64_linux:       "c13507034b92fa6503d04a3916739e7f5ea490ee90927b63fa76aaf250ac32e6"
+    sha256 cellar: :any,                 x86_64_linux:      "d31fbc230a693a3f43ced0bd6dfe39e9f078c3aa83e39d6b864a8149f52c48f0"
   end
 
   depends_on "rust" => :build

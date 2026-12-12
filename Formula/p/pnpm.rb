@@ -1,8 +1,8 @@
 class Pnpm < Formula
   desc "Fast, disk space efficient package manager"
   homepage "https://pnpm.io/"
-  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.21.0.tar.gz"
-  sha256 "bd6ddc516a5250de1236ee04cbaba0075667d8dbb754760ccaa47f6d0c477052"
+  url "https://github.com/pnpm/pnpm/archive/refs/tags/v12.29.0.tar.gz"
+  sha256 "b625af82df0424c4e5ce68de25417c2b35de4fba5980d70112e00bac04a2f946"
   license "MIT"
   compatibility_version 1
   head "https://github.com/pnpm/pnpm.git", branch: "main"
@@ -15,11 +15,12 @@ class Pnpm < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "8106094eb7695944891e5d8b93cafec557a78d1875e04be614df0b4fe1983be1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "beac22925f14b207365329fc0e75b90a2a3410ce17fac8fba4fc767703f9ee11"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "bd5b1d8e3b9ede708786099e992187a228ebc79752d24f885b2bf762839e90fc"
-    sha256 cellar: :any,                 arm64_linux:       "3922324f82b607a0627825f6627a28e33f908931b4bf3a6d847c8c1df41a0dba"
-    sha256 cellar: :any,                 x86_64_linux:      "d6a24b8efbf4c6f961e9ee68ce14389aa86be34c88920fb11b45a803d3535ab7"
+    manifest_sha256 "24c97bfb837a3240619349a53b3758e5e991f35ede0419c8e9d9a2ecb57b0b77"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "59901ee546c9747a37141c8309d364b904d5437e7918662f17afb06bb49d2e6b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "282b6976a60b3cc7486f417abf262899435a7a95f9c4a2ec87e8bfd830b1ecdd"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "1f85569282985d239ba16ff83b497beff74fba7e48abbc4811ff236b0a0a7723"
+    sha256 cellar: :any,                 arm64_linux:       "919d9f482048c3b351db3cfb26fa134d70190468be2d375864c45d68128c04e1"
+    sha256 cellar: :any,                 x86_64_linux:      "27d5f767f3e26e796b6e504ded1fa9141846b5247fe4cb9438be15cee2742c67"
   end
 
   depends_on "esbuild" => :build

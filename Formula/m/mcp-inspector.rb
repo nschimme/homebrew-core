@@ -1,16 +1,17 @@
 class McpInspector < Formula
   desc "Visual testing tool for MCP servers"
   homepage "https://modelcontextprotocol.io/docs/tools/inspector"
-  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.15.0.tgz"
-  sha256 "cea18749b290e23d8b8b790c8ba79ee19870b398db3d4492d544a61373f697f1"
+  url "https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-2.19.0.tgz"
+  sha256 "3c5512bcbce51de3c0c7a158519d2361a86b7a26ff58a7b311d8632ff246c88c"
   license "MIT"
 
   bottle do
-    sha256 cellar: :any,                 arm64_golden_gate: "23c7a9d43af939a96922b6c31279b945e0bd0e1f9f831dcc8c4649ed59e4df04"
-    sha256 cellar: :any,                 arm64_tahoe:       "4deb7916721fafdedc52c9a4f9e15ce84892961fb7c1aaf4bd960a904a8a92dc"
-    sha256 cellar: :any,                 arm64_sequoia:     "9cd637d3d1e5f7b80837b411a70241c029d1c5a39677b18f604acdf8bf8bf9a0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:       "7b6f9835e5b388a543bf4276bfa84b0a758d91f231c8c4e80e32c3c01a6ca4b0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:      "01043ea453c067121245998515fb8c539da4b8292a448e6a42e4f239e75bc6b8"
+    manifest_sha256 "affc4bd7389d3ce39b00fa8c2084f94bf57cdc664ed21dfe9f7f045012c4220c"
+    sha256 cellar: :any,                 arm64_golden_gate: "42712810e875b395f7ba695d842ac6dd17332b8d3f695ead9f1712835304741a"
+    sha256 cellar: :any,                 arm64_tahoe:       "4afafc716f781a38ac3920dc327e7773f18c1d7f634aac31ede78ab259f552b3"
+    sha256 cellar: :any,                 arm64_sequoia:     "dce6ad0848fb55faf676805b1656ca4270faed87c288eb9e43eaff1871db93bb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:       "938c6d99316f35651a410458b1157ac75a9f1b0d26887c179a3a7ac7c9a644c8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:      "c30c9f08a88a4b7edd6506157e90d7af0d384e473fcde8079f06f18d988cd597"
   end
 
   depends_on "node"
@@ -73,11 +74,10 @@ class McpInspector < Formula
     ENV["CLIENT_PORT"] = port.to_s
 
     read, write = IO.pipe
-    fork do
-      exec bin/"mcp-inspector", out: write
-    end
-    sleep 3
+    with_test_process(bin/"mcp-inspector", out: write) do
+      sleep 3
 
-    assert_match "Starting MCP inspector...", read.gets
+      assert_match "Starting MCP inspector...", read.gets
+    end
   end
 end

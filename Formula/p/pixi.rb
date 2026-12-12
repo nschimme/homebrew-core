@@ -1,8 +1,8 @@
 class Pixi < Formula
   desc "Package management made easy"
   homepage "https://pixi.sh"
-  url "https://github.com/prefix-dev/pixi/archive/refs/tags/v0.84.2.tar.gz"
-  sha256 "45bb2eb57c8b499962c2ed9a1683b3f120624318bcda4c4511fbd07a887a6ee6"
+  url "https://github.com/prefix-dev/pixi/archive/refs/tags/v0.86.0.tar.gz"
+  sha256 "20bc6933bbf2cea1294ae82ba159493d91826c5c84aaf7dbcda2ce81def8ebc2"
   license "BSD-3-Clause"
   head "https://github.com/prefix-dev/pixi.git", branch: "main"
 
@@ -15,11 +15,12 @@ class Pixi < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "ae3c7aa1ba6cb9da65ce6305b3ff032a61d4c9beb279464cb9b6ff9cde266f13"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "b211fca0944599b1c41a698d7ee1e8d19aea4ac1981f818738bdf21ea0f0a3f1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "3fe062ccf14166f5c43cf20c847fad7254d2e3b4a6a731f3004267df06ac545e"
-    sha256 cellar: :any,                 arm64_linux:       "f0ec4c11dac2a87d8f619d6fe0d4fed6c05a24f81356a287d257abe6451610ec"
-    sha256 cellar: :any,                 x86_64_linux:      "dde1f38a925f75780e02318efa079a529b31f81b51a0c2f03cb293c5c96f2722"
+    manifest_sha256 "a57fd948dc4a0c5c3c5fdeff647030174eaec29ff7a02fb379fe3eac9aa2b36d"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "2472638571d3cc31b6eee956d7cf94a2f0938fab44c821eaca93422258793fe7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d5150386150eba9b3707a0d3c04666dd0178b3fda68d8e175acf62578c7ad10d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "0c5afd4df1054aaf8bb0806732e158375fb054253a3cb72beb681a1bb3c0ceaf"
+    sha256 cellar: :any,                 arm64_linux:       "6806c07c61b24c61504e40368b6bce587bbf787993a01308432ceeacfdd38799"
+    sha256 cellar: :any,                 x86_64_linux:      "d146f673118bb931f11605993be7aa9befdbaba8c7940981174eb2d89f2111af"
   end
 
   depends_on "cmake" => :build

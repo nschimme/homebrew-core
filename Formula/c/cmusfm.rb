@@ -7,6 +7,7 @@ class Cmusfm < Formula
   revision 1
 
   bottle do
+    manifest_sha256 "21a3d7e7152a6fb096a8ecabcf38cc89984202167134456c4826d364aad9fab6"
     sha256 cellar: :any_skip_relocation, arm64_golden_gate: "c468424e8ac997b4023e2c7e4ec625080c97f2c9ddeadfc70736537abfeb0d9b"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2ef65ce1fc192ca63fb9cf3e93bfe02e506d64e5ae3c0055bc78577a4426c621"
     sha256 cellar: :any_skip_relocation, arm64_sequoia:     "d9fbdb03148c3656857bbdfc833bd0514abaa472b75ffe143a0e042481758d17"
@@ -24,6 +25,8 @@ class Cmusfm < Formula
   on_linux do
     depends_on "openssl@4"
   end
+
+  deny_network_access!
 
   def install
     system "autoreconf", "--force", "--install", "--verbose"

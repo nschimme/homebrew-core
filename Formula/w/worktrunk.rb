@@ -1,8 +1,8 @@
 class Worktrunk < Formula
   desc "CLI for Git worktree management, designed for parallel AI agent workflows"
   homepage "https://worktrunk.dev"
-  url "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.82.0.tar.gz"
-  sha256 "c4ecdcbd05236bc5455c203813c73ab4598e231e6deecbd00961d3c9b04a1dc5"
+  url "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.85.0.tar.gz"
+  sha256 "fd775156bd8b44ba09b810b3525c5917540316d7ecfba9564f0dbd6f345c07d2"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/max-sixty/worktrunk.git", branch: "main"
 
@@ -12,11 +12,12 @@ class Worktrunk < Formula
   end
 
   bottle do
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "54a8cbf2c4816d398e04acdc1720fb520126c794385ae0d47a65ef50b2d7f76e"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "d95eaaf5b23a9024a294cba46a78a5f5ab969e2ec9820c87449daac6b6da1692"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5665f9139c1a4bdfed5ef42ae7e58c5a466ac31f0a2869f6d6f1deadc5a64dbd"
-    sha256 cellar: :any,                 arm64_linux:       "7f6c0a3b742cdb4f8ca25e135d54a32cd51ed162bbb2f98c81d779bc64673991"
-    sha256 cellar: :any,                 x86_64_linux:      "8913e851cce42cde15b4b7c2bd8a4c11bbb0f756ac94d39ce3599e4cc7285fce"
+    manifest_sha256 "fe82a869544c65d956bb52da9b61fe7a35b735e619ba9544d19a5ff651c2f6c0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "3bb8f0706723fc007449a3514cc07eae918d05eb94df60f7357287254b60e0c0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "865533c4a33c3857ef7c8e224f1b9ba700c3335d0f81b482716023d887e55715"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "5dbd137dbdfe2f187020cc53a1849c63a9fa4ec7f2b9dd0ad3ad071b76b3a01c"
+    sha256 cellar: :any,                 arm64_linux:       "5330b7099d9558422a19f9770b4f2cb311af765bd6a7e4cbb8379fd4d8b3b16d"
+    sha256 cellar: :any,                 x86_64_linux:      "04703b06a8917cf60e18b0612244d00ac73e67fe9b40a13d714368e1bdcb66ba"
   end
 
   depends_on "rust" => :build

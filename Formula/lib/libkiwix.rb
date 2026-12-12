@@ -7,6 +7,7 @@ class Libkiwix < Formula
   revision 1
 
   bottle do
+    manifest_sha256 "d910dc3c8f3555cd7ce03d10bff1df2d68a465267fb5c627c1e13ee2abcfb7eb"
     sha256 cellar: :any, arm64_golden_gate: "3e1d04dffbd54f59317d6da825cd0d61f59c212fde33a53e8bae3576bfc78d1c"
     sha256 cellar: :any, arm64_tahoe:       "f32925d681d9b06efcc3294fc75589aecf814500c111f3fa734b7f05f6fc2934"
     sha256 cellar: :any, arm64_sequoia:     "930af927b39e421dca7198e4321af5c1ab046ccd2153b7149231f828d0033ffd"

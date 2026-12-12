@@ -6,6 +6,7 @@ class ZshHistoryEnquirer < Formula
   license "MIT"
 
   bottle do
+    manifest_sha256 "48f57d61f1988e1645770c3c182bf33123af109e13407e9dae295110b0907f02"
     sha256 cellar: :any_skip_relocation, all: "60dedf5a5d359d96f5bdb7ce3bfbf3e87c145b95082781a364e39437b17fea86"
   end
 
